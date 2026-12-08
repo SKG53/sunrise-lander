@@ -24,6 +24,7 @@ import { Route as NeverpullEventSignupRouteImport } from './routes/neverpull.eve
 import { Route as NeverpullFaqRouteImport } from './routes/neverpull.faq'
 import { Route as NeverpullFindRouteImport } from './routes/neverpull.find'
 import { Route as NeverpullHbeRouteImport } from './routes/neverpull.hbe'
+import { Route as NeverpullNewlinesRouteImport } from './routes/neverpull.newlines'
 import { Route as NeverpullOghomeRouteImport } from './routes/neverpull.oghome'
 import { Route as NeverpullOghomeFysRouteImport } from './routes/neverpull.oghome-fys'
 import { Route as NeverpullProductsRouteImport } from './routes/neverpull.products'
@@ -36,6 +37,7 @@ import { Route as NeverpullSpinTestRouteImport } from './routes/neverpull.spin-t
 import { Route as NeverpullTryfreecanRouteImport } from './routes/neverpull.tryfreecan'
 import { Route as ApiPublicNewsletterRouteImport } from './routes/api/public/newsletter'
 import { Route as ApiPublicSpinWheelHubspotRouteImport } from './routes/api/public/spin-wheel-hubspot'
+import { Route as NeverpullNewlinesSlugRouteImport } from './routes/neverpull.newlines_.$slug'
 import { Route as NeverpullProductsSlugRouteImport } from './routes/neverpull.products_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -113,6 +115,11 @@ const NeverpullHbeRoute = NeverpullHbeRouteImport.update({
   path: '/neverpull/hbe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NeverpullNewlinesRoute = NeverpullNewlinesRouteImport.update({
+  id: '/neverpull/newlines',
+  path: '/neverpull/newlines',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NeverpullOghomeRoute = NeverpullOghomeRouteImport.update({
   id: '/neverpull/oghome',
   path: '/neverpull/oghome',
@@ -175,6 +182,11 @@ const ApiPublicSpinWheelHubspotRoute =
     path: '/api/public/spin-wheel-hubspot',
     getParentRoute: () => rootRouteImport,
   } as any)
+const NeverpullNewlinesSlugRoute = NeverpullNewlinesSlugRouteImport.update({
+  id: '/neverpull/newlines_/$slug',
+  path: '/neverpull/newlines/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NeverpullProductsSlugRoute = NeverpullProductsSlugRouteImport.update({
   id: '/neverpull/products_/$slug',
   path: '/neverpull/products/$slug',
@@ -197,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/neverpull/faq': typeof NeverpullFaqRoute
   '/neverpull/find': typeof NeverpullFindRoute
   '/neverpull/hbe': typeof NeverpullHbeRoute
+  '/neverpull/newlines': typeof NeverpullNewlinesRoute
   '/neverpull/oghome': typeof NeverpullOghomeRoute
   '/neverpull/oghome-fys': typeof NeverpullOghomeFysRoute
   '/neverpull/products': typeof NeverpullProductsRoute
@@ -209,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/neverpull/tryfreecan': typeof NeverpullTryfreecanRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/spin-wheel-hubspot': typeof ApiPublicSpinWheelHubspotRoute
+  '/neverpull/newlines/$slug': typeof NeverpullNewlinesSlugRoute
   '/neverpull/products/$slug': typeof NeverpullProductsSlugRoute
 }
 export interface FileRoutesByTo {
@@ -227,6 +241,7 @@ export interface FileRoutesByTo {
   '/neverpull/faq': typeof NeverpullFaqRoute
   '/neverpull/find': typeof NeverpullFindRoute
   '/neverpull/hbe': typeof NeverpullHbeRoute
+  '/neverpull/newlines': typeof NeverpullNewlinesRoute
   '/neverpull/oghome': typeof NeverpullOghomeRoute
   '/neverpull/oghome-fys': typeof NeverpullOghomeFysRoute
   '/neverpull/products': typeof NeverpullProductsRoute
@@ -239,6 +254,7 @@ export interface FileRoutesByTo {
   '/neverpull/tryfreecan': typeof NeverpullTryfreecanRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/spin-wheel-hubspot': typeof ApiPublicSpinWheelHubspotRoute
+  '/neverpull/newlines/$slug': typeof NeverpullNewlinesSlugRoute
   '/neverpull/products/$slug': typeof NeverpullProductsSlugRoute
 }
 export interface FileRoutesById {
@@ -258,6 +274,7 @@ export interface FileRoutesById {
   '/neverpull/faq': typeof NeverpullFaqRoute
   '/neverpull/find': typeof NeverpullFindRoute
   '/neverpull/hbe': typeof NeverpullHbeRoute
+  '/neverpull/newlines': typeof NeverpullNewlinesRoute
   '/neverpull/oghome': typeof NeverpullOghomeRoute
   '/neverpull/oghome-fys': typeof NeverpullOghomeFysRoute
   '/neverpull/products': typeof NeverpullProductsRoute
@@ -270,6 +287,7 @@ export interface FileRoutesById {
   '/neverpull/tryfreecan': typeof NeverpullTryfreecanRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/spin-wheel-hubspot': typeof ApiPublicSpinWheelHubspotRoute
+  '/neverpull/newlines_/$slug': typeof NeverpullNewlinesSlugRoute
   '/neverpull/products_/$slug': typeof NeverpullProductsSlugRoute
 }
 export interface FileRouteTypes {
@@ -290,6 +308,7 @@ export interface FileRouteTypes {
     | '/neverpull/faq'
     | '/neverpull/find'
     | '/neverpull/hbe'
+    | '/neverpull/newlines'
     | '/neverpull/oghome'
     | '/neverpull/oghome-fys'
     | '/neverpull/products'
@@ -302,6 +321,7 @@ export interface FileRouteTypes {
     | '/neverpull/tryfreecan'
     | '/api/public/newsletter'
     | '/api/public/spin-wheel-hubspot'
+    | '/neverpull/newlines/$slug'
     | '/neverpull/products/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -320,6 +340,7 @@ export interface FileRouteTypes {
     | '/neverpull/faq'
     | '/neverpull/find'
     | '/neverpull/hbe'
+    | '/neverpull/newlines'
     | '/neverpull/oghome'
     | '/neverpull/oghome-fys'
     | '/neverpull/products'
@@ -332,6 +353,7 @@ export interface FileRouteTypes {
     | '/neverpull/tryfreecan'
     | '/api/public/newsletter'
     | '/api/public/spin-wheel-hubspot'
+    | '/neverpull/newlines/$slug'
     | '/neverpull/products/$slug'
   id:
     | '__root__'
@@ -350,6 +372,7 @@ export interface FileRouteTypes {
     | '/neverpull/faq'
     | '/neverpull/find'
     | '/neverpull/hbe'
+    | '/neverpull/newlines'
     | '/neverpull/oghome'
     | '/neverpull/oghome-fys'
     | '/neverpull/products'
@@ -362,6 +385,7 @@ export interface FileRouteTypes {
     | '/neverpull/tryfreecan'
     | '/api/public/newsletter'
     | '/api/public/spin-wheel-hubspot'
+    | '/neverpull/newlines_/$slug'
     | '/neverpull/products_/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -381,6 +405,7 @@ export interface RootRouteChildren {
   NeverpullFaqRoute: typeof NeverpullFaqRoute
   NeverpullFindRoute: typeof NeverpullFindRoute
   NeverpullHbeRoute: typeof NeverpullHbeRoute
+  NeverpullNewlinesRoute: typeof NeverpullNewlinesRoute
   NeverpullOghomeRoute: typeof NeverpullOghomeRoute
   NeverpullOghomeFysRoute: typeof NeverpullOghomeFysRoute
   NeverpullProductsRoute: typeof NeverpullProductsRoute
@@ -393,6 +418,7 @@ export interface RootRouteChildren {
   NeverpullTryfreecanRoute: typeof NeverpullTryfreecanRoute
   ApiPublicNewsletterRoute: typeof ApiPublicNewsletterRoute
   ApiPublicSpinWheelHubspotRoute: typeof ApiPublicSpinWheelHubspotRoute
+  NeverpullNewlinesSlugRoute: typeof NeverpullNewlinesSlugRoute
   NeverpullProductsSlugRoute: typeof NeverpullProductsSlugRoute
 }
 
@@ -503,6 +529,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NeverpullHbeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/neverpull/newlines': {
+      id: '/neverpull/newlines'
+      path: '/neverpull/newlines'
+      fullPath: '/neverpull/newlines'
+      preLoaderRoute: typeof NeverpullNewlinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/neverpull/oghome': {
       id: '/neverpull/oghome'
       path: '/neverpull/oghome'
@@ -587,6 +620,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSpinWheelHubspotRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/neverpull/newlines_/$slug': {
+      id: '/neverpull/newlines_/$slug'
+      path: '/neverpull/newlines/$slug'
+      fullPath: '/neverpull/newlines/$slug'
+      preLoaderRoute: typeof NeverpullNewlinesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/neverpull/products_/$slug': {
       id: '/neverpull/products_/$slug'
       path: '/neverpull/products/$slug'
@@ -613,6 +653,7 @@ const rootRouteChildren: RootRouteChildren = {
   NeverpullFaqRoute: NeverpullFaqRoute,
   NeverpullFindRoute: NeverpullFindRoute,
   NeverpullHbeRoute: NeverpullHbeRoute,
+  NeverpullNewlinesRoute: NeverpullNewlinesRoute,
   NeverpullOghomeRoute: NeverpullOghomeRoute,
   NeverpullOghomeFysRoute: NeverpullOghomeFysRoute,
   NeverpullProductsRoute: NeverpullProductsRoute,
@@ -625,6 +666,7 @@ const rootRouteChildren: RootRouteChildren = {
   NeverpullTryfreecanRoute: NeverpullTryfreecanRoute,
   ApiPublicNewsletterRoute: ApiPublicNewsletterRoute,
   ApiPublicSpinWheelHubspotRoute: ApiPublicSpinWheelHubspotRoute,
+  NeverpullNewlinesSlugRoute: NeverpullNewlinesSlugRoute,
   NeverpullProductsSlugRoute: NeverpullProductsSlugRoute,
 }
 export const routeTree = rootRouteImport

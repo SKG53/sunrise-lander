@@ -1,0 +1,103 @@
+/* From savorsunrise.com src/components/NewLinesPicker.css (New Lines build), scoped
+   under the New Lines page wrappers (.nl-pdp / .nl-pick). */
+/* "More to Sip" picker (NewLinesPicker.tsx), bottom of /products. Cards reuse
+   products.css p-flavor-card / p-flavor-meta / p-flavor-cta; the line bar
+   mirrors .p-switcher-bar. No sale styling. */
+:is(.nl-pdp, .nl-pick) .nl-picker {
+  position: relative;
+  padding: calc(var(--base) * 1.8) 0 calc(var(--base) * 2);
+  border-top: 1px solid rgba(26, 26, 26, 0.08);
+}
+:is(.nl-pdp, .nl-pick) .nl-anchor { position: absolute; top: 0; }
+:is(.nl-pdp, .nl-pick) .nl-picker-head { text-align: center; }
+:is(.nl-pdp, .nl-pick) .nl-picker-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.28);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  margin-bottom: calc(var(--base) * 0.2);
+}
+:is(.nl-pdp, .nl-pick) .nl-picker-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 1.15);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--near-black);
+  margin: 0;
+}
+
+:is(.nl-pdp, .nl-pick) .nl-mark-toggle {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--base) * 0.2);
+  margin-top: calc(var(--base) * 0.6);
+}
+:is(.nl-pdp, .nl-pick) .nl-mark-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.26);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: calc(var(--base) * 0.2) calc(var(--base) * 0.5);
+  border-radius: 9999px;
+  border: 1.5px solid var(--near-black);
+  background: transparent;
+  color: var(--near-black);
+  cursor: pointer;
+  transition: background 160ms ease-out, color 160ms ease-out;
+}
+:is(.nl-pdp, .nl-pick) .nl-mark-pill:hover { background: rgba(26, 26, 26, 0.05); }
+:is(.nl-pdp, .nl-pick) .nl-mark-pill.is-active { background: var(--near-black); color: var(--cream); }
+
+:is(.nl-pdp, .nl-pick) .nl-line-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1.5px solid var(--near-black);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: calc(var(--base) * 0.5) auto calc(var(--base) * 0.7);
+  max-width: calc(var(--base) * 14);
+}
+:is(.nl-pdp, .nl-pick) .nl-line-tab {
+  padding: calc(var(--base) * 0.32) calc(var(--base) * 0.2);
+  background: transparent;
+  border: none;
+  border-right: 1.5px solid var(--near-black);
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.34);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #5a5a5a);
+  cursor: pointer;
+  transition: background 200ms ease-out, color 200ms ease-out;
+}
+:is(.nl-pdp, .nl-pick) .nl-line-tab:last-child { border-right: none; }
+:is(.nl-pdp, .nl-pick) .nl-line-tab:hover { background: rgba(26, 26, 26, 0.04); }
+:is(.nl-pdp, .nl-pick) .nl-line-tab.is-active { background: var(--near-black); color: var(--cream); }
+
+:is(.nl-pdp, .nl-pick) .nl-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--base) * 0.4);
+  max-width: calc(var(--base) * 20);
+  margin: 0 auto;
+}
+:is(.nl-pdp, .nl-pick) .nl-card-grid .nl-card {
+  border: 2px solid var(--flavor-color);
+}
+:is(.nl-pdp, .nl-pick) .p-flavor-can.nl-card-can {
+  background: var(--flavor-color);
+}
+:is(.nl-pdp, .nl-pick) .nl-card-descriptor { color: var(--flavor-color, var(--green-accent)); }
+
+@media (max-width: 768px) {
+  :is(.nl-pdp, .nl-pick) .nl-picker { padding: 40px 0 48px; }
+  :is(.nl-pdp, .nl-pick) .nl-mark-pill { font-size: 11px; padding: 9px 14px; }
+  :is(.nl-pdp, .nl-pick) .nl-line-bar { grid-template-columns: 1fr; max-width: 320px; }
+  :is(.nl-pdp, .nl-pick) .nl-line-tab { border-right: none; border-bottom: 1.5px solid var(--near-black); font-size: 13px; padding: 12px; }
+  :is(.nl-pdp, .nl-pick) .nl-line-tab:last-child { border-bottom: none; }
+}

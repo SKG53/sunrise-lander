@@ -5,6 +5,10 @@
 //   2. Deal landing pages (green)  — /neverpull/tryfreecan, /neverpull/buy1get2,
 //                                    /neverpull/buy3get2
 //   3. Customer pages (purple)     — /neverpull/review, /neverpull/account-test
+//   4. Products (navy)             — New Lines (Energy / Tea / Kava) test pages:
+//                                    the "More to Sip" picker + 12 product pages
+//                                    under /neverpull/newlines (Dec 8 2026),
+//                                    listed by mark (lib/newLines.ts).
 // Path: /neverpull/spin-test  (srbev.com is site-wide noindex; this route also
 // carries its own noindex and is not linked from anywhere).
 //
@@ -18,6 +22,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type CSSProperties } from "react";
 import { SpinWheelV2 } from "../components/SpinWheelV2";
+import { LINES, MARKS, MARK_ORDER, NEW_LINE_PAGES, pickerHref, productHref } from "../lib/newLines";
 import "./spin-test.css";
 
 export const Route = createFileRoute("/neverpull/spin-test")({
@@ -43,7 +48,25 @@ type Item =
         | "/neverpull/review"
         | "/neverpull/account-test";
       label: string;
-    };
+    }
+  // New Lines test pages: plain links (the product routes take a slug).
+  | { kind: "href"; href: string; label: string }
+  // Sub-heading inside a group (full-width line above the next buttons).
+  | { kind: "subhead"; label: string };
+
+// "Products" group: the picker, then each mark's six product pages in
+// picker order (Energy, Tea, Kava).
+const NEW_LINE_ITEMS: Item[] = [
+  { kind: "href", href: pickerHref(), label: "More to Sip · All 12" },
+  ...MARK_ORDER.flatMap((m): Item[] => [
+    { kind: "subhead", label: MARKS[m].name },
+    ...NEW_LINE_PAGES.filter((p) => p.mark.key === m).map((p): Item => ({
+      kind: "href",
+      href: productHref(p.slug),
+      label: [LINES[p.flavor.line].name, p.flavor.variety, p.flavor.flavor].filter(Boolean).join(" · "),
+    })),
+  ]),
+];
 
 const GROUPS: { title: string; note: string; color: string; items: Item[] }[] = [
   {
@@ -74,6 +97,12 @@ const GROUPS: { title: string; note: string; color: string; items: Item[] }[] = 
       { kind: "page", to: "/neverpull/review", label: "Review Request" },
       { kind: "page", to: "/neverpull/account-test", label: "Customer Accounts" },
     ],
+  },
+  {
+    title: "Products",
+    note: "Energy, Tea and Kava. Open a new page.",
+    color: "#21285A",
+    items: NEW_LINE_ITEMS,
   },
 ];
 
@@ -122,6 +151,13 @@ function SpinTestPage() {
                 <button key={it.label} type="button" className="st-btn" onClick={() => open(it.mode)}>
                   {it.mode === "wheel" && launch !== null ? "Reopen Spin & Save" : it.label}
                 </button>
+              ) : it.kind === "subhead" ? (
+                <p key={it.label} className="st-subhead">{it.label}</p>
+              ) : it.kind === "href" ? (
+                <a key={it.href} href={it.href} className="st-btn">
+                  {it.label}
+                  <span className="st-arrow" aria-hidden="true">→</span>
+                </a>
               ) : (
                 <Link key={it.label} to={it.to} className="st-btn">
                   {it.label}

@@ -1,0 +1,10 @@
+/* New Lines test pages on srbev.com: the few lander-only adjustments.
+   Everything else is the main-site styling (nl-pdp-base.css, nl-pick-base.css,
+   NewLineProductPage.css, NewLinesPicker.css). */
+
+/* No announcement bar on these pages, so the sticky header sits at the top. */
+:is(.nl-pdp, .nl-pick) .site-header { top: 0; }
+
+/* The picker is the whole page here (on the main site it closes /products):
+   no divider above it. */
+.nl-pick .nl-picker { border-top: 0; }

@@ -1,0 +1,191 @@
+/* From savorsunrise.com src/components/NewLineProductPage.css (New Lines build), scoped
+   under the New Lines page wrappers (.nl-pdp / .nl-pick). */
+/* New Lines product page (NewLineProductPage.tsx). Everything else comes from
+   the seltzer page's pd- classes (products_.$slug.css); these rules only add
+   the placeholder panel, the mark, pills, and the ingredients + Facts band. */
+
+/* ── Cream placeholder panel (no label images yet) ─────────────────────── */
+:is(.nl-pdp, .nl-pick) .nl-placeholder {
+  width: 74%;
+  aspect-ratio: 9 / 16;
+  max-height: 88%;
+  background: var(--cream);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(26, 26, 26, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:is(.nl-pdp, .nl-pick) .pd-hero-can .nl-placeholder img.nl-placeholder-mark,
+:is(.nl-pdp, .nl-pick) .pd-related-can .nl-placeholder img.nl-placeholder-mark,
+:is(.nl-pdp, .nl-pick) .nl-placeholder img.nl-placeholder-mark {
+  width: 78%;
+  height: auto;
+  object-fit: contain;
+}
+:is(.nl-pdp, .nl-pick) .nl-placeholder--card { border-radius: 6px; box-shadow: 0 6px 16px rgba(26, 26, 26, 0.16); }
+:is(.nl-pdp, .nl-pick) .pd-hero-can.nl-hero-can { display: flex; align-items: center; justify-content: center; }
+
+/* ── Hero meta ─────────────────────────────────────────────────────────── */
+:is(.nl-pdp, .nl-pick) .nl-hero-mark {
+  display: block;
+  width: 40%;
+  min-width: 150px;
+  height: auto;
+  margin: 0 0 calc(var(--base) * 0.4);
+}
+:is(.nl-pdp, .nl-pick) .pd-hero-descriptor.nl-hero-descriptor {
+  line-height: 1.35;
+  max-width: 100%;
+}
+:is(.nl-pdp, .nl-pick) .nl-pills {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 calc(var(--base) * 0.5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--base) * 0.16);
+}
+:is(.nl-pdp, .nl-pick) .nl-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.24);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--flavor-color, var(--near-black));
+  padding: calc(var(--base) * 0.12) calc(var(--base) * 0.3);
+  border-radius: 9999px;
+  line-height: 1.1;
+}
+
+/* ── What's Inside center (placeholder until can images exist) ─────────── */
+:is(.nl-pdp, .nl-pick) .nl-inside-can {
+  width: 100%;
+  max-width: calc(var(--base) * 5.2);
+  aspect-ratio: 9 / 16;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:is(.nl-pdp, .nl-pick) .nl-inside-can .nl-placeholder { width: 74%; }
+
+@media (max-width: 768px) {
+  :is(.nl-pdp, .nl-pick) .nl-hero-mark { width: 55%; }
+  :is(.nl-pdp, .nl-pick) .nl-pill { font-size: 11px; }
+}
+
+/* ── Header mark (SiteHeader swaps it in on these pages) ────────────────── */
+/* Sized so the mark's "SUNRISE" line sits near the SUNRISE wordmark's visual
+   height and the header keeps its seltzer-page height. */
+:is(.nl-pdp, .nl-pick) .nl-header-mark-link { display: inline-flex; align-items: center; line-height: 0; }
+:is(.nl-pdp, .nl-pick) img.nl-header-mark {
+  display: block;
+  height: calc(var(--base) * 1.0);
+  width: auto;
+  max-width: 46vw;
+  object-fit: contain;
+}
+:is(.nl-pdp, .nl-pick) .mobile-menu-head img.nl-header-mark { height: 40px; }
+@media (max-width: 768px) {
+  :is(.nl-pdp, .nl-pick) img.nl-header-mark { height: 40px; max-width: 52vw; }
+}
+
+/* ── Product line + kava blend pill (above the flavor name) ─────────────── */
+:is(.nl-pdp, .nl-pick) .nl-hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) * 0.25);
+  margin: 0 0 calc(var(--base) * 0.18);
+}
+:is(.nl-pdp, .nl-pick) .nl-line-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.62);
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1;
+}
+:is(.nl-pdp, .nl-pick) .nl-variety-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.3);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--cream);
+  background: var(--variety-color, var(--near-black));
+  padding: 0.5em 0.9em 0.5em 1.05em;
+  border-radius: 9999px;
+}
+:is(.nl-pdp, .nl-pick) .nl-variety-pill svg { flex: 0 0 auto; }
+:is(.nl-pdp, .nl-pick) .nl-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Cards (More flavors + /products picker). */
+:is(.nl-pdp, .nl-pick) .nl-card-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+:is(.nl-pdp, .nl-pick) .nl-line-label--card {
+  font-size: calc(var(--base) * 0.24);
+  letter-spacing: 0.24em;
+}
+:is(.nl-pdp, .nl-pick) .nl-variety-pill--card {
+  font-size: calc(var(--base) * 0.18);
+  letter-spacing: 0.12em;
+  padding: 0.45em 0.75em 0.45em 0.9em;
+}
+
+/* ── What's Inside: even columns ─────────────────────────────────────────
+   Same look as the seltzer pages, but every ingredient box is one width and
+   both columns share the same row grid, so names line up straight down each
+   side and straight across from each other. */
+:is(.nl-pdp, .nl-pick) .nl-page .pd-inside-col {
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-content: center;
+  gap: calc(var(--base) * 0.45);
+}
+:is(.nl-pdp, .nl-pick) .nl-page .pd-inside-ing {
+  width: calc(var(--base) * 5.6);
+  max-width: 100%;
+  align-self: start;
+}
+:is(.nl-pdp, .nl-pick) .nl-page .pd-inside-col-left { justify-items: end; }
+:is(.nl-pdp, .nl-pick) .nl-page .pd-inside-col-right { justify-items: start; }
+:is(.nl-pdp, .nl-pick) .nl-page .pd-inside-center { padding: 0 calc(var(--base) * 0.4); }
+
+@media (max-width: 768px) {
+  :is(.nl-pdp, .nl-pick) .nl-hero-kicker { gap: 10px; }
+  :is(.nl-pdp, .nl-pick) .nl-line-label { font-size: 24px; }
+  :is(.nl-pdp, .nl-pick) .nl-variety-pill { font-size: 12px; }
+  :is(.nl-pdp, .nl-pick) .nl-line-label--card { font-size: 10px; }
+  :is(.nl-pdp, .nl-pick) .nl-variety-pill--card { font-size: 9px; }
+  :is(.nl-pdp, .nl-pick) .nl-page .pd-inside-trifecta { align-items: stretch; }
+  :is(.nl-pdp, .nl-pick) .nl-page .pd-inside-col { gap: 18px; grid-auto-rows: 1fr; }
+  :is(.nl-pdp, .nl-pick) .nl-page .pd-inside-ing { width: 100%; align-self: center; }
+  :is(.nl-pdp, .nl-pick) .nl-page .pd-inside-col-left,
+  :is(.nl-pdp, .nl-pick) .nl-page .pd-inside-col-right { justify-items: center; }
+  :is(.nl-pdp, .nl-pick) .nl-page .pd-inside-center { padding: 0; }
+  /* Phones: narrower center panel so the longest names (Ashwagandha,
+     Lemon Balm Extract) fit their column without touching it. */
+  :is(.nl-pdp, .nl-pick) .nl-page .pd-inside-trifecta { grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); gap: 12px; }
+  :is(.nl-pdp, .nl-pick) .nl-inside-can { max-width: 112px; }
+  :is(.nl-pdp, .nl-pick) .nl-page .pd-inside-ing-name { font-size: 10.5px; letter-spacing: 0.05em; hyphens: manual; }
+}

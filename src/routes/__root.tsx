@@ -1,4 +1,4 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
@@ -6,6 +6,7 @@ import sunriseCss from "../styles/sunrise-shell.css?url";
 import { useCartSync } from "../hooks/useCartSync";
 import { AnnouncementBar } from "../components/AnnouncementBar";
 import { SpinWheel } from "../components/SpinWheel";
+import { isNewLinePath } from "../lib/newLines";
 
 // Sitewide Organization JSON-LD (schema.org). Minimal, factual fields only —
 // no postal address (the only address on file is the BIAB production entity,
@@ -145,11 +146,17 @@ function RootComponent() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
+  // New Lines test pages (/neverpull/newlines/*, lib/newLines.ts): no
+  // announcement bar or Spin & Save there, as on the main site. Decided from
+  // the router location, so it matches on the server and nothing flashes.
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const newLine = isNewLinePath(pathname);
+
   return (
     <>
-      <AnnouncementBar />
+      {!newLine && <AnnouncementBar />}
       <Outlet />
-      <SpinWheel />
+      {!newLine && <SpinWheel />}
     </>
   );
 }

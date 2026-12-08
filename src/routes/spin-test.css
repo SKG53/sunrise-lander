@@ -113,3 +113,14 @@
     justify-content: center;
   }
 }
+
+/* Sub-heading inside a group (Products: one per mark). Full row. */
+.st-buttons .st-subhead {
+  width: 100%;
+  margin: 8px 0 -2px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--st-color);
+}

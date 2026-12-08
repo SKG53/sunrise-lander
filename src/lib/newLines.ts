@@ -5,8 +5,10 @@
 // public page; reached only from the Test Hub (/neverpull/spin-test, group
 // "Products").
 //
-//   /neverpull/newlines           "More to Sip" picker (all 12)
-//   /neverpull/newlines/<slug>    one product page per mark + flavor
+//   /neverpull/newlines           "Products" page: drinks picker (all 12)
+//                                 + Merchandise (shirts, hoodies)
+//   /neverpull/newlines/<slug>    one product page per mark + flavor, and
+//                                 per mark + merch item (MERCH below)
 //
 // Built as if live on the main site today (founder, Dec 8): no other products,
 // prices, store data, COAs, age wording or links to the seltzers; the picker
@@ -230,13 +232,15 @@ export const productHref = (slug: string) => `${NL_BASE}/${slug}`;
 /** The picker; `line` opens that tab (#energy / #tea / #kava). */
 export const pickerHref = (line?: LineKey) => (line ? `${NL_BASE}#${line}` : NL_BASE);
 
-/** True on the picker and the 12 product pages. */
+/** True on the Products page, the 12 drink pages and the merch pages. */
 export function isNewLinePath(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
   const p = pathname.replace(/\/+$/, "");
   if (p === NL_BASE) return true;
   const m = p.match(/^\/neverpull\/newlines\/([^/?#]+)$/);
-  return !!m && NEW_LINE_SLUGS.has(decodeURIComponent(m[1]));
+  if (!m) return false;
+  const slug = decodeURIComponent(m[1]);
+  return NEW_LINE_SLUGS.has(slug) || MERCH_SLUGS.has(slug);
 }
 
 /** Product type without the size: "Sparkling Energy Drink". */
@@ -280,3 +284,73 @@ export const ogImage = (p: NewLinePage) =>
   HAS_CAN_IMAGES ? `/images/newlines/og/${p.slug}.jpg` : p.mark.og;
 export const canAlt = (p: NewLinePage) =>
   `${p.mark.name} ${LINES[p.flavor.line].name} ${p.flavor.flavor} can`;
+
+// ── MERCHANDISE (founder, Dec 8 2026) ───────────────────────────────────
+// White Tee and Heather Grey Hoodie, each in both marks, left-chest logo.
+// Images: "SUNRISE Merch - Tee and Hoodie Mockups v1", Web 1600 folder
+// (transparent WebP, 1600 px wide, unchanged) + a 640 px card copy cropped
+// to the garment. Same rules as the drinks: no prices yet, Add to Cart inert.
+
+export type MerchKind = "shirts" | "hoodies";
+export type MerchItem = {
+  key: "white-tee" | "heather-grey-hoodie";
+  kind: MerchKind;
+  name: string;
+  /** Line under the name (like the drinks' product type). */
+  type: string;
+  /** Panel color behind the garment (from the wordmark gradient). */
+  color: string;
+  blurb: (mark: Mark) => string;
+  /** Pixel sizes of the full mockup and the card copy (same for both marks). */
+  img: { w: number; h: number };
+  card: { w: number; h: number };
+};
+
+export const MERCH_KINDS: { key: MerchKind; name: string }[] = [
+  { key: "shirts", name: "Shirts" },
+  { key: "hoodies", name: "Hoodies" },
+];
+
+export const MERCH_ITEMS: MerchItem[] = [
+  {
+    key: "white-tee",
+    kind: "shirts",
+    name: "White Tee",
+    type: "Short-Sleeve T-Shirt",
+    color: "#4F308D",
+    blurb: (mark) => `A clean white tee with the ${mark.name} logo on the left chest.`,
+    img: { w: 1600, h: 1488 },
+    card: { w: 640, h: 593 },
+  },
+  {
+    key: "heather-grey-hoodie",
+    kind: "hoodies",
+    name: "Heather Grey Hoodie",
+    type: "Pullover Hoodie",
+    color: "#BF252D",
+    blurb: (mark) => `A heather grey pullover hoodie with the ${mark.name} logo on the left chest.`,
+    img: { w: 1600, h: 1335 },
+    card: { w: 640, h: 530 },
+  },
+];
+
+/** Sizes shown on the merch pages (placeholder set until the real products exist). */
+export const MERCH_SIZES = ["S", "M", "L", "XL", "2XL"] as const;
+
+export type MerchPage = { slug: string; mark: Mark; item: MerchItem };
+
+export const MERCH_PAGES: MerchPage[] = MARK_ORDER.flatMap((m) =>
+  MERCH_ITEMS.map((item) => ({ slug: `${m}-${item.key}`, mark: MARKS[m], item })),
+);
+export const MERCH_SLUGS: ReadonlySet<string> = new Set(MERCH_PAGES.map((p) => p.slug));
+
+export function getMerchPage(slug: string): MerchPage | null {
+  return MERCH_PAGES.find((p) => p.slug === slug) ?? null;
+}
+
+/** Full mockup (1600 px wide, transparent) for the product page. */
+export const merchImage = (slug: string) => `/images/newlines/merch/${slug}.webp`;
+/** 640 px card copy, cropped to the garment. */
+export const merchCardImage = (slug: string) => `/images/newlines/merch/card/${slug}.webp`;
+export const merchAlt = (p: MerchPage) => `${p.mark.name} ${p.item.name}`;
+export const merchTitle = (p: MerchPage) => `${p.item.name} | ${p.mark.name}`;

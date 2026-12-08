@@ -1,5 +1,6 @@
-// New Lines "More to Sip" picker: srbev.com TEST page (founder, Dec 8 2026).
-// /neverpull/newlines — the 12 Energy / Tea / Kava products only. Hidden:
+// New Lines "Products" page: srbev.com TEST page (founder, Dec 8 2026).
+// /neverpull/newlines: the 12 Energy / Tea / Kava drinks, then Merchandise
+// (shirts, hoodies). Renamed from "More to Sip" (Dec 8). Hidden:
 // noindex here and site-wide, linked only from the Test Hub
 // (/neverpull/spin-test, "Products"). No announcement bar or Spin & Save
 // (__root.tsx, isNewLinePath). See lib/newLines.ts.
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/neverpull/newlines")({
   component: NewLinesPickerPage,
   head: () => ({
     meta: [
-      { title: "More to Sip · Energy, Tea & Kava (neverpull)" },
+      { title: "Products · Energy, Tea, Kava & Merch (neverpull)" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

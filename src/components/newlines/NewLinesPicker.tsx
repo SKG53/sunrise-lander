@@ -1,10 +1,15 @@
-// "More to Sip" picker for the New Lines (Energy / Tea / Kava): srbev.com
-// TEST copy (founder, Dec 8 2026), the whole of /neverpull/newlines. On the
-// main site it sits at the bottom of the products page. Mark toggle (Savor
-// Sunrise default) swaps the cards' mark and links; line tabs and cards use
-// the main site's products-page classes (nl-pick-base.css, scoped under
-// .nl-pick). Opens the matching tab for #energy / #tea / #kava. Only these
-// 12 products, nothing else.
+// "Products" picker for the New Lines (Energy / Tea / Kava) + Merchandise:
+// srbev.com TEST copy (founder, Dec 8 2026), the whole of /neverpull/newlines.
+// Renamed from "More to Sip" (founder, Dec 8: "Rename more to sip to just
+// PRODUCTS even in the heading"). Mark toggle (Savor Sunrise default) swaps
+// the drink cards' mark and links; line tabs and cards use the main site's
+// products-page classes (nl-pick-base.css, scoped under .nl-pick). Opens the
+// matching tab for #energy / #tea / #kava.
+//
+// Merchandise (founder, Dec 8: "add a Merchandise section below the drinks
+// with options for shirts and hoodies"): Shirts / Hoodies tabs, each showing
+// that item in both marks. #merch / #shirts / #hoodies open it. Only these
+// products, nothing else.
 import { useEffect, useState } from "react";
 import {
   FLAVORS,
@@ -19,8 +24,13 @@ import {
   HAS_CAN_IMAGES,
   canAlt,
   canCardImage,
+  MERCH_KINDS,
+  MERCH_PAGES,
+  merchAlt,
+  merchCardImage,
   type LineKey,
   type MarkKey,
+  type MerchKind,
 } from "@/lib/newLines";
 import { NewLinePlaceholder, VarietyPill } from "./NewLineProductPage";
 import "./nl-pick-base.css";
@@ -31,14 +41,19 @@ import "./nl-lander.css";
 export function NewLinesPicker() {
   const [mark, setMark] = useState<MarkKey>("savor-sunrise");
   const [line, setLine] = useState<LineKey>("energy");
+  const [kind, setKind] = useState<MerchKind>("shirts");
 
-  // #energy / #tea / #kava open that tab (and scroll the picker into view).
+  // #energy / #tea / #kava open that tab (and scroll the picker into view);
+  // #merch / #shirts / #hoodies do the same for Merchandise.
   useEffect(() => {
     const read = () => {
-      const h = window.location.hash.replace("#", "") as LineKey;
-      if (LINE_ORDER.includes(h)) {
-        setLine(h);
+      const h = window.location.hash.replace("#", "");
+      if (LINE_ORDER.includes(h as LineKey)) {
+        setLine(h as LineKey);
         document.getElementById("more-to-sip")?.scrollIntoView({ block: "start" });
+      } else if (h === "merch" || h === "shirts" || h === "hoodies") {
+        if (h !== "merch") setKind(h);
+        document.getElementById("nl-merch")?.scrollIntoView({ block: "start" });
       }
     };
     read();
@@ -47,6 +62,7 @@ export function NewLinesPicker() {
   }, []);
 
   const flavors = FLAVORS.filter((f) => f.line === line);
+  const merch = MERCH_PAGES.filter((p) => p.item.kind === kind);
 
   return (
     <section id="more-to-sip" className="nl-picker" aria-labelledby="nl-picker-title">
@@ -57,7 +73,7 @@ export function NewLinesPicker() {
       <div className="container">
         <div className="nl-picker-head">
           <div className="nl-picker-eyebrow">ENERGY · TEA · KAVA</div>
-          <h2 id="nl-picker-title" className="nl-picker-title">More to Sip</h2>
+          <h1 id="nl-picker-title" className="nl-picker-title">Products</h1>
         </div>
 
         <div className="nl-mark-toggle" role="radiogroup" aria-label="Brand">
@@ -124,6 +140,52 @@ export function NewLinesPicker() {
               </a>
             );
           })}
+        </div>
+
+        {/* ── Merchandise ─────────────────────────────────────────────── */}
+        <div id="nl-merch" className="nl-merch">
+          <h2 className="nl-merch-title">Merchandise</h2>
+          <div className="nl-line-bar nl-line-bar--2" role="tablist" aria-label="Merchandise">
+            {MERCH_KINDS.map((k) => (
+              <button
+                key={k.key}
+                type="button"
+                role="tab"
+                aria-selected={kind === k.key}
+                className={"nl-line-tab" + (kind === k.key ? " is-active" : "")}
+                onClick={() => setKind(k.key)}
+              >
+                {k.name}
+              </button>
+            ))}
+          </div>
+          <div className="nl-card-grid" role="tabpanel" aria-label={MERCH_KINDS.find((k) => k.key === kind)!.name}>
+            {merch.map((p) => (
+              <a
+                key={p.slug}
+                href={productHref(p.slug)}
+                className="p-flavor-card nl-card nl-merch-card"
+                aria-label={`${p.mark.name}: ${p.item.name}`}
+                style={{ ["--flavor-color" as string]: p.item.color } as React.CSSProperties}
+              >
+                <div className="p-flavor-can has-image nl-card-can nl-merch-can">
+                  <img src={merchCardImage(p.slug)} alt={merchAlt(p)} width={p.item.card.w} height={p.item.card.h} loading="lazy" decoding="async" />
+                </div>
+                <div className="p-flavor-meta">
+                  <div className="nl-card-kicker">
+                    <span className="nl-line-label nl-line-label--card">{p.mark.name}</span>
+                  </div>
+                  <div className="p-flavor-name">{p.item.name}</div>
+                  <div className="p-flavor-descriptor nl-card-descriptor">{p.item.type}</div>
+                </div>
+                <div className="p-flavor-cta">
+                  <span className="p-flavor-cta-label p-flavor-cta-label--full">Buy Now</span>
+                  <span className="p-flavor-cta-label p-flavor-cta-label--short">Shop</span>
+                  <span className="p-flavor-cta-arrow">→</span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

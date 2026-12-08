@@ -8,3 +8,38 @@
 /* The picker is the whole page here (on the main site it closes /products):
    no divider above it. */
 .nl-pick .nl-picker { border-top: 0; }
+
+/* ── Merchandise (Dec 8) ──────────────────────────────────────────────── */
+/* Section under the drinks on the Products page. */
+.nl-pick .nl-merch {
+  margin-top: calc(var(--base) * 1.6);
+  padding-top: calc(var(--base) * 1.4);
+  border-top: 1px solid rgba(26, 26, 26, 0.08);
+}
+.nl-pick .nl-merch-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 0.8);
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--near-black);
+  margin: 0;
+}
+/* Two tabs (Shirts / Hoodies) instead of three. */
+:is(.nl-pdp, .nl-pick) .nl-line-bar.nl-line-bar--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: calc(var(--base) * 9.5);
+}
+/* Garments are wider than cans: let them fill more of the card. */
+.nl-pick .p-flavor-can.nl-merch-can img { width: 90%; height: 90%; }
+.nl-pdp .pd-related-can.nl-merch-related img { width: 88%; height: 88%; }
+/* Hero: square panel, garment fills it. */
+.nl-pdp .pd-hero-can.nl-merch-hero { aspect-ratio: 1 / 1; }
+.nl-pdp .pd-hero-can.nl-merch-hero img { width: 92%; height: 92%; }
+
+@media (max-width: 768px) {
+  .nl-pick .nl-merch { margin-top: 44px; padding-top: 40px; }
+  .nl-pick .nl-merch-title { font-size: 28px; }
+  :is(.nl-pdp, .nl-pick) .nl-line-bar.nl-line-bar--2 { grid-template-columns: 1fr; max-width: 320px; }
+}

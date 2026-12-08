@@ -7,9 +7,11 @@
 // matching tab for #energy / #tea / #kava.
 //
 // Merchandise (founder, Dec 8: "add a Merchandise section below the drinks
-// with options for shirts and hoodies"): Shirts / Hoodies tabs, each showing
-// that item in both marks. #merch / #shirts / #hoodies open it. Only these
-// products, nothing else.
+// with options for shirts and hoodies"): its own Savor Sunrise / SUNRISE
+// Seltzers toggle (founder, Dec 8: "Need the same savor Sunrise or sunrise
+// seltzers picker on the bottom section"), then Shirts / Hoodies tabs showing
+// that item in the chosen mark. #merch / #shirts / #hoodies open it. Only
+// these products, nothing else.
 import { useEffect, useState } from "react";
 import {
   FLAVORS,
@@ -42,6 +44,7 @@ export function NewLinesPicker() {
   const [mark, setMark] = useState<MarkKey>("savor-sunrise");
   const [line, setLine] = useState<LineKey>("energy");
   const [kind, setKind] = useState<MerchKind>("shirts");
+  const [merchMark, setMerchMark] = useState<MarkKey>("savor-sunrise");
 
   // #energy / #tea / #kava open that tab (and scroll the picker into view);
   // #merch / #shirts / #hoodies do the same for Merchandise.
@@ -62,7 +65,7 @@ export function NewLinesPicker() {
   }, []);
 
   const flavors = FLAVORS.filter((f) => f.line === line);
-  const merch = MERCH_PAGES.filter((p) => p.item.kind === kind);
+  const merch = MERCH_PAGES.filter((p) => p.item.kind === kind && p.mark.key === merchMark);
 
   return (
     <section id="more-to-sip" className="nl-picker" aria-labelledby="nl-picker-title">
@@ -145,6 +148,20 @@ export function NewLinesPicker() {
         {/* ── Merchandise ─────────────────────────────────────────────── */}
         <div id="nl-merch" className="nl-merch">
           <h2 className="nl-merch-title">Merchandise</h2>
+          <div className="nl-mark-toggle" role="radiogroup" aria-label="Merchandise brand">
+            {MARK_ORDER.map((k) => (
+              <button
+                key={k}
+                type="button"
+                role="radio"
+                aria-checked={merchMark === k}
+                className={"nl-mark-pill" + (merchMark === k ? " is-active" : "")}
+                onClick={() => setMerchMark(k)}
+              >
+                {MARKS[k].name}
+              </button>
+            ))}
+          </div>
           <div className="nl-line-bar nl-line-bar--2" role="tablist" aria-label="Merchandise">
             {MERCH_KINDS.map((k) => (
               <button

@@ -3,31 +3,26 @@
 // a full-viewport mobile drawer containing the same nav links + CTAs at
 // touch-friendly sizes. Cart drawer trigger stays in the header bar on all
 // viewports — it's its own concern, independent of the menu drawer.
-//
-// Optional account link (Oct 12 2026, Customer Accounts test): pass
-// `accountHref` to show a round person icon left of the cart, plus a
-// "My Account" button in the mobile drawer. Omitted → header is unchanged
-// (every page except /neverpull/account-test). The link goes to Shopify's
-// hosted customer accounts (sign-in by emailed code, order history,
-// addresses) via a redirect route. Styles: SiteHeaderAccount.css.
 
 import { useEffect, useRef, useState } from "react";
 import { renderWordmark, getBasePx } from "../lib/sunrise-components";
 import { CartDrawer } from "./CartDrawer";
-import "./SiteHeaderAccount.css";
+import { PRODUCTS_OFF, STORE_ON, THC_OFF } from "../lib/productsOff";
 
-type NavKey = "home" | "products" | "about" | "find" | "faq" | "contact";
+type NavKey = "home" | "products" | "about" | "find" | "faq" | "wholesale" | "contact";
 
 const NAV_LINKS: { key: NavKey; href: string; label: string }[] = [
-  { key: "home",     href: "/",         label: "Home" },
-  { key: "products", href: "/products", label: "Products" },
-  { key: "about",    href: "/about",    label: "About" },
-  { key: "find",     href: "/find",     label: "Find" },
-  { key: "faq",      href: "/faq",      label: "FAQ" },
-  { key: "contact",  href: "/contact",  label: "Contact" },
+  { key: "home",      href: "/",          label: "Home" },
+  // Products off (lib/productsOff.ts): no Products link, unless the SUNRISE
+  // SELTZERS store is on (STORE_ON, srbev.com).
+  ...(PRODUCTS_OFF && !STORE_ON ? [] : [{ key: "products" as NavKey, href: "/products", label: "Products" }]),
+  { key: "about",     href: "/about",     label: "About" },
+  { key: "find",      href: "/find",      label: "Find" },
+  { key: "wholesale", href: "/wholesale", label: "Wholesale" },
+  { key: "contact",   href: "/contact",   label: "Contact" },
 ];
 
-export function SiteHeader({ activeNav, accountHref }: { activeNav?: NavKey; accountHref?: string }) {
+export function SiteHeader({ activeNav }: { activeNav?: NavKey }) {
   const wmRef = useRef<HTMLDivElement>(null);
   const drawerWmRef = useRef<HTMLDivElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -38,7 +33,9 @@ export function SiteHeader({ activeNav, accountHref }: { activeNav?: NavKey; acc
   useEffect(() => {
     const paint = () => {
       const base = getBasePx();
-      if (wmRef.current)       wmRef.current.innerHTML       = renderWordmark(base * 0.69, "gradient");
+      // Header wordmark ~26% larger on mobile (0.69 → 0.87×base); desktop unchanged.
+      const headerWm = window.innerWidth <= 768 ? base * 0.69 * 1.26 : base * 0.69;
+      if (wmRef.current)       wmRef.current.innerHTML       = renderWordmark(headerWm, "gradient");
       if (drawerWmRef.current) drawerWmRef.current.innerHTML = renderWordmark(base * 0.85, "gradient");
     };
     paint();
@@ -82,33 +79,18 @@ export function SiteHeader({ activeNav, accountHref }: { activeNav?: NavKey; acc
         </nav>
 
         <div className="nav-right">
+          {/* No THC (lib/productsOff.ts): no COAs button. */}
+          {!THC_OFF && (
           <a
             href="https://marketing8710.wixstudio.com/beverage-manufacture/blank"
             target="_blank"
             rel="noopener noreferrer"
-            className="nav-cta outline"
+            className="nav-cta solid"
           ><span className="no-transform">COAs</span></a>
-          <a href="/neverpull/products" className="nav-cta solid">Shop</a>
-          {accountHref && (
-            <a href={accountHref} className="account-trigger" aria-label="My account">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7" />
-              </svg>
-            </a>
           )}
-          <CartDrawer />
+          {/* Products off (lib/productsOff.ts): no cart, unless the SUNRISE
+              SELTZERS store is on (STORE_ON, srbev.com). */}
+          {(!PRODUCTS_OFF || STORE_ON) && <CartDrawer />}
           <button
             type="button"
             className="nav-hamburger"
@@ -165,27 +147,18 @@ export function SiteHeader({ activeNav, accountHref }: { activeNav?: NavKey; acc
               </a>
             ))}
           </nav>
+          {/* No THC (lib/productsOff.ts): no COAs button. */}
+          {!THC_OFF && (
           <div className="mobile-menu-ctas">
             <a
               href="https://marketing8710.wixstudio.com/beverage-manufacture/blank"
               target="_blank"
               rel="noopener noreferrer"
-              className="mobile-menu-cta outline"
-              onClick={closeMenu}
-            >COAs</a>
-            <a
-              href="/neverpull/products"
               className="mobile-menu-cta solid"
               onClick={closeMenu}
-            >Shop</a>
-            {accountHref && (
-              <a
-                href={accountHref}
-                className="mobile-menu-cta outline"
-                onClick={closeMenu}
-              >My Account</a>
-            )}
+            >COAs</a>
           </div>
+          )}
         </div>
       </div>
     </>

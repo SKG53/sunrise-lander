@@ -1,51 +1,55 @@
-// BUILD YOUR BOX — shared page body for the lander deal prototypes:
-//   /neverpull/buy1get2  (pay for 1 × any 4-pack, get 2 × 10 mg 4-packs free · 3-pack box)
-//   /neverpull/buy3get2  (pay for 3 × any 4-pack, get 2 × 10 mg 4-packs free · 5-pack box)
-// LIVE, ISOLATED prototypes (srbev.com is site-wide noindex; both routes also
-// carry their own noindex). Linked only from the /neverpull/spin-test button page.
-// Brief: SUNRISE_WebDesign_Lander_BuildYourBox_Prototypes_2026-10-11.
+// BUILD YOUR BOX — main-site port (site pass 1, Oct 28 2026) of the lander
+// prototype (sunrise-lander components/BuildYourBox.tsx @ b1e3421, approved
+// for layout/flow/behavior on /neverpull/buy1get2 and /neverpull/buy3get2).
 //
-// Why: customers misread buy-X-get-Y deals and the code fails silently when the
-// cart is short. This page BUILDS THE CART for them: a sticky "box" shows the
-// paid slots and a bordered "FREE 4-PACKS" group; empty slots show "+". Box
-// full → email → reveal → Shopify checkout with every line, the code and the
-// email already applied.
+// One reusable page body for every "buy X, get Y" / mix-and-match deal. The
+// route (routes/box.$deal.tsx) passes the box size, copy, code and which packs
+// can be free; everything else is shared.
 //
-// Flow: tap grid cards to fill the paid slots (same flavor allowed in several
-// slots) → tap a free slot to pick Strawberry / Watermelon / Lemonade (popover
-// on desktop, bottom sheet on mobile) → Continue (enabled only when every slot
-// is filled) → email ("Unlock My Box") → reveal (fireworks + code) → "Continue
-// to Checkout" creates a REAL Storefront cart (identical variants merged into
-// one line, discountCodes [code], buyerIdentity.email ON) and redirects.
-// Free-shipping bar counts PAID packs only: fill = min(paid / 74.50, 1); copy
-// says $75 (house rule). Never show a shipping price. No timing language.
+// Flow: tap grid cards to fill the paid slots → tap a free slot to pick its
+// flavor → Continue → email ("Unlock My Box"; SKIPPED when the browser is
+// already known) → reveal → "Continue to Checkout" puts every pack in the
+// site cart (merged with anything already there), the code is applied by the
+// cart, and the shopper goes to Shopify in the same tab with the email set.
+// "Add to Cart & Keep Shopping" does the same without leaving.
 //
-// TEST MODE: the email step writes NOTHING (no Klaviyo, HubSpot, Supabase). The
-// payload is logged as "[<logTag> TEST MODE]". Cart + checkout are LIVE.
-// Codes are placeholders (TEST_B1G2 / TEST_B3G2): checkout shows the free packs
-// at full price and the code "not applicable". That is expected here.
+// Standing-rule table from the prototype, as built here:
+//   Potency lockups   → main lib/sunrise-components ("10 MG THC")
+//   Cannabinoid strip → main "+CBG" / "+CBN" / "+THCV"
+//   Can images        → public/images/cans/card/<slug>.webp (card-sized
+//                       derivatives of the main renders, ~25 KB each)
+//   Header / footer   → main SiteHeader / SiteFooter (full legal disclaimer)
+//   Announcement bar  → main's, as-is
+//   Writes            → REAL: newsletter gate, then spin-wheel-hubspot,
+//                       spin-wheel-klaviyo (Claimed Deal), deal-claim; never
+//                       block the reveal. popup_type "build_box".
+//   Popup suppression → SpinWheel onNoWheelPath() includes /box/*
+//   Checkout email    → set on the Shopify cart by the cart store
+//   Codes             → real Shopify codes from lib/deals.ts
+//   Box contents      → built client-side; Shopify still validates the code
+//                       against the cart at checkout, so a tampered box can't
+//                       get more than the discount allows.
 //
-// ⚠️ STANDING RULE — LANDER ELEMENTS ARE FOR THIS PROTOTYPE ONLY.
-// Approve these pages for layout, flow and behavior. When they are rebuilt on
-// savorsunrise.com, every lander element below is replaced with the MAIN
-// SITE's own version (same table as neverpull.tryfreecan.tsx, plus the last two rows):
+// SITE PASS 2 (Oct 29): one cart, many views — the box reads the SAME cart as
+// the cart icon (stores/cartStore.ts). Free-pick prices count packs already
+// in the cart; older cart items are listed on the reveal; a box that's
+// already in the cart can't be added again (record + busy guard re-enabled on
+// pageshow, never on a timer); a known browser (saved email OR a Klaviyo
+// click) skips the email step; claim writes only fire for a real form submit
+// or the first claim of this code in this browser; "% off N or more" deals use
+// the same page with freeSlots = 0 and `percent`.
 //
-//   Element              | Prototype (lander)                  | Main-site build MUST use
-//   ---------------------|-------------------------------------|---------------------------------------------
-//   Potency lockups      | lander sunrise-components: "ACTIVE" | main sunrise-components: "10 MG THC"
-//   Cannabinoid strip    | lander: "+BLEND"                    | main: "+CBG" / "+CBN" / "+THCV"
-//   Can images           | lander lib/heroCans HERO_CANS       | main public/images/cans/<slug>.webp as
-//                        | (blurred cutouts, data URIs)        | CARD-SIZED derivatives (full renders ~210–280 KB)
-//   Footer               | lander SiteFooter (no disclaimer)   | main footer legal block INCLUDING full disclaimer
-//   Header               | lander SiteHeader (full nav)        | main SiteHeader (full nav, as on every page)
-//   Announcement bar     | lander's, left as-is                | main's, left as-is
-//   Writes               | TEST_MODE: console only             | real claim route (never blocks the reveal)
-//   Popup suppression    | lander NO_WHEEL_PATHS               | main path check inside SpinWheel.eligible()
-//   Checkout email       | on (cartCreate buyerIdentity.email) | on (cartCreate buyerIdentity.email)
-//   `source` in payload  | not sent                            | derived from session UTMs
-//   Codes                | placeholder TEST_B1G2 / TEST_B3G2   | real per-channel Shopify codes
-//   Box contents         | built client-side here              | issued/validated server-side (Sales has
-//                        |                                     | security notes for that build)
+// FIXES (Oct 29, site review): a restored box whose free pick stopped
+// qualifying returns to the build step with a visible note (was a blank
+// page); free picks go to the cart tagged `_sr_free`; a low-stock partial add
+// marks the box as in the cart (no double add on retry); checkout errors show
+// on this page; the free-shipping meter counts the whole order; "% off"
+// savings use Shopify's per-unit rounding (down to the cent); slot rows wrap
+// on phones.
+//
+// "Any 4-pack free" deals: Shopify makes the CHEAPEST qualifying pack free.
+// To keep the page honest, the free picker only offers packs priced at or
+// below the cheapest paid pack, and drops a free pick that stops qualifying.
 
 import {
   Fragment,
@@ -58,7 +62,12 @@ import {
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { storefrontApiRequest } from "../lib/shopify";
-import { HERO_CANS } from "../lib/heroCans";
+import { readUtms } from "../lib/utms";
+import { isKnownBrowser, knownEmail, setIdentityEmail } from "../lib/identity";
+import { addToWallet, getWalletEntry } from "../lib/dealWallet";
+import { siteEvent } from "../lib/siteEvents";
+import { FREE_SHIP_THRESHOLD, FREE_SHIP_LABEL, cheapestPaidPrice, dealByCode, inScope } from "../lib/deals";
+import { useCartStore, dealLines, type AddInput } from "../stores/cartStore";
 import {
   render10mgLockup,
   render30mgLockup,
@@ -71,20 +80,18 @@ import {
 import {
   FREE_10MG,
   LIVE_FOUR_PACKS,
+  cardCanSrc,
   packBySlug,
   type Cannabinoid,
   type FourPack,
   type Tier,
 } from "../lib/liveFourPacks";
-import "../routes/tryfreecan.css";
-import "../routes/buildbox.css";
+import "./FreeCanLanding.css"; // shared .tfc-* styles (free-can landing pages)
+import "./BuildYourBox.css";
 
 // ── CONFIG ───────────────────────────────────────────────────────────────
-const TEST_MODE = true; // writes nothing; console only
-const FREE_SHIP_THRESHOLD = 74.5; // live Shopify threshold (unlock logic)
-const FREE_SHIP_LABEL = 75; // what the copy says (house rule: copy says $75)
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+const POPUP_TYPE = "build_box";
 const MOBILE_MQ = "(max-width: 768px)";
 
 export type BuildYourBoxProps = {
@@ -95,6 +102,10 @@ export type BuildYourBoxProps = {
   code: string;
   storageKey: string;
   logTag: string;
+  /** Which packs can be free: the three 10 mg 4-packs, or any live 4-pack. */
+  freePool: "10mg" | "any";
+  /** "% off N or more" boxes (freeSlots = 0): the percent, for savings copy. */
+  percent?: number;
 };
 
 type Step = "build" | "email" | "reveal";
@@ -134,9 +145,16 @@ const cbLockup = (cb: Cannabinoid, base: number, color: string) =>
       : renderTHCVLockup(base, color);
 
 const money = (n: number) => `$${n.toFixed(2)}`;
+// Cart line → can art. Shopify handles drop the cannabinoid suffix the site
+// slugs carry (60mg-blackberry ↔ 60mg-blackberry-cbn). Null for non-4-pack
+// products (5 mg, retired flavors): those fall back to the Shopify image.
+const packForHandle = (handle: string): FourPack | null =>
+  LIVE_FOUR_PACKS.find((p) => p.slug === handle || p.slug.replace(/-(cbn|cbg|thcv)$/, "") === handle) ?? null;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-type Saved = { paid: string[]; free: string[]; claimed: true; email: string };
+// Box record (sessionStorage). email is null for a browser known only by a
+// Klaviyo click; addedToCart = the cart id the box was added to (review 1.4).
+type Saved = { paid: string[]; free: string[]; claimed: true; email: string | null; addedToCart?: string };
 function readSaved(key: string, paidSlots: number, freeSlots: number): Saved | null {
   try {
     const raw = sessionStorage.getItem(key);
@@ -149,8 +167,8 @@ function readSaved(key: string, paidSlots: number, freeSlots: number): Saved | n
       v.paid.every((s) => !!packBySlug(s)) &&
       Array.isArray(v.free) &&
       v.free.length === freeSlots &&
-      v.free.every((s) => FREE_10MG.some((f) => f.slug === s)) &&
-      typeof v.email === "string";
+      v.free.every((s) => !!packBySlug(s)) &&
+      (typeof v.email === "string" || v.email === null);
     if (ok) return v as Saved;
   } catch {
     /* private browsing / bad JSON — start fresh */
@@ -201,7 +219,16 @@ export function BuildYourBox({
   code,
   storageKey,
   logTag,
+  freePool,
+  percent,
 }: BuildYourBoxProps) {
+  const addItems = useCartStore((st) => st.addItems);
+  const cartCheckout = useCartStore((st) => st.checkout);
+  const openCart = useCartStore((st) => st.openCart);
+  const cartItems = useCartStore((st) => st.items);
+  const cartId = useCartStore((st) => st.cartId);
+  const cartAfter = useCartStore((st) => st.cart?.merchandiseAfterDiscounts ?? null);
+  const rule = dealByCode(code);
   const boxRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -232,39 +259,87 @@ export function BuildYourBox({
   const [copied, setCopied] = useState(false);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [unlocking, setUnlocking] = useState(false);
+  const [company, setCompany] = useState(""); // honeypot (review 4.2f)
+  const [addedTo, setAddedTo] = useState<string | null>(null);
+  // Visible "your free pick was cleared" note (fix Oct 29): before, a restored
+  // box whose free pick stopped qualifying rendered a blank page.
+  const [clearedNote, setClearedNote] = useState("");
+  // Cart id a restored box was already added to (read by the free-pick check
+  // on mount, before `addedTo` state lands).
+  const restoredCartRef = useRef<string | null>(null);
 
   const priceOf = (p: FourPack) => prices[p.variantId] ?? p.fallbackPrice;
   const paidPacks = paid.map((s) => packBySlug(s));
   const freePacks = free.map((s) => packBySlug(s));
   const paidSubtotal = round2(paidPacks.reduce((sum, p) => sum + (p ? priceOf(p) : 0), 0));
+  // Free choices: 10 mg pool, or (any-pack deals) packs priced at or below the
+  // cheapest paid pack — the one Shopify will actually make free. Counts the
+  // WHOLE cart: paid 4-packs already in it count too (review 1.5).
+  const boxMin = paidPacks.reduce((m, p) => (p ? Math.min(m, priceOf(p)) : m), Infinity);
+  const cartMin = rule?.kind === "bxgy" ? cheapestPaidPrice(dealLines(cartItems), rule.buyScope) : Infinity;
+  const minPaid = Math.min(boxMin, cartMin);
+  const freeOptions: FourPack[] =
+    freePool === "10mg" ? FREE_10MG : LIVE_FOUR_PACKS.filter((p) => priceOf(p) <= minPaid + 0.001);
   const paidFull = paid.every((s) => s !== null);
   const boxFull = paidFull && free.every((s) => s !== null);
   const filledCount = paid.filter(Boolean).length + free.filter(Boolean).length;
   const totalSlots = paidSlots + freeSlots;
-  const shipUnlocked = paidSubtotal >= FREE_SHIP_THRESHOLD;
-  const shipFill = Math.min(paidSubtotal / FREE_SHIP_THRESHOLD, 1);
+  // "% off" boxes: shipping counts the price after the discount (Shopify's
+  // free-shipping rate is after discounts — verified).
+  // Shopify takes the percent off EACH unit and rounds down to the cent
+  // (verified live Oct 29: 25% of $24.95 = $6.2375 → $6.23), so sum per pack.
+  const pctOff = (price: number) => (percent ? Math.floor((Math.round(price * 100) * percent) / 100) / 100 : 0);
+  const pctSavings = percent && paidFull ? round2(paidPacks.reduce((sum, p) => sum + (p ? pctOff(priceOf(p)) : 0), 0)) : 0;
+  // Free-shipping meter counts the WHOLE order (fix Oct 29): items already in
+  // the cart plus this box. Box in the cart → Shopify's own total. Otherwise
+  // the cart's items at full price (the box's code replaces any other code),
+  // with this box's percent applied to the ones it covers, plus the box.
+  // Buy-X-get-Y: Shopify frees the cheapest pack, which is the box's free pick
+  // (it's capped at the cheapest paid pack), so paid packs + cart = the order.
+  const boxInCart = !!addedTo && addedTo === cartId;
+  const cartBasis = cartItems.reduce((sum, i) => {
+    const unit = Number(i.price.amount);
+    const covered = rule?.kind === "percent" && inScope({ handle: i.productHandle, variantTitle: i.variantTitle }, rule.scope);
+    return sum + (covered ? unit - pctOff(unit) : unit) * i.quantity;
+  }, 0);
+  const shipBasis = boxInCart && cartAfter !== null ? cartAfter : round2(cartBasis + paidSubtotal - pctSavings);
+  const shipUnlocked = shipBasis >= FREE_SHIP_THRESHOLD;
+  const shipFill = Math.min(shipBasis / FREE_SHIP_THRESHOLD, 1);
   const shipText = shipUnlocked
     ? "Free shipping unlocked\u00a0✓"
-    : `You're ${money(round2(FREE_SHIP_LABEL - paidSubtotal))} away from free shipping`;
+    : `You're ${money(round2(FREE_SHIP_LABEL - shipBasis))} away from free shipping`;
+  // Box already in THIS cart? Then the reveal only offers checkout / view cart.
+  const inCart = boxInCart;
+  // Older items already in the cart (shown on the reveal before adding).
+  const otherItems = inCart ? [] : cartItems;
   const paidLabel = paidSlots === 1 ? "Your 4-pack" : "Your 4-packs";
   const boxTitle = headline;
 
-  // Suppress the legacy global wheel for this visit (belt + braces with
-  // NO_WHEEL_PATHS). Restore a claimed box straight to the reveal (no fireworks).
+  // Restore a claimed box straight to the reveal (no fireworks). The wheel is
+  // already kept off /box/* by SpinWheel's path check, so this page no longer
+  // marks the wheel "seen" for the whole session (review 4.2g).
   useEffect(() => {
-    try {
-      sessionStorage.setItem("sunrise:spin-wheel-seen", "true");
-    } catch {
-      /* harmless */
-    }
     const saved = readSaved(storageKey, paidSlots, freeSlots);
     if (saved) {
       setPaid(saved.paid);
       setFree(saved.free);
-      setEmail(saved.email);
+      setEmail(saved.email ?? "");
+      setAddedTo(saved.addedToCart ?? null);
+      restoredCartRef.current = saved.addedToCart ?? null;
       setStep("reveal");
     }
   }, [storageKey, paidSlots, freeSlots]);
+
+  // Back from Shopify (back/forward cache) → buttons usable again.
+  useEffect(() => {
+    const onShow = () => {
+      setCheckoutBusy(false);
+      setUnlocking(false);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   // Live 4-pack prices (fallback prices stay if this fails).
   useEffect(() => {
@@ -468,6 +543,59 @@ export function BuildYourBox({
     window.requestAnimationFrame(() => freeSlotRefs.current[i]?.focus());
   };
 
+  // Any-pack deals: a free pick priced above the (new) cheapest paid pack no
+  // longer matches what Shopify will discount → empty that free slot.
+  useEffect(() => {
+    // Runs on the build step AND the reveal (fix Oct 29 #2): a restored box
+    // can reach the reveal before the cart has loaded, so the check repeats
+    // when the cart's prices arrive. Skipped on the email step and while the
+    // box is being added.
+    if (freePool !== "any" || step === "email" || checkoutBusy) return;
+    // Box already in this cart: Shopify decides what's free; leave it alone.
+    const cartNow = useCartStore.getState().cartId;
+    if (cartNow && (restoredCartRef.current === cartNow || addedTo === cartNow)) return;
+    setFree((cur) => {
+      const cleared: string[] = [];
+      const next = cur.map((sl) => {
+        const p = packBySlug(sl);
+        if (p && priceOf(p) > minPaid + 0.001) {
+          cleared.push(p.flavor);
+          return null;
+        }
+        return sl;
+      });
+      if (!cleared.length) return cur;
+      // Never silent: announce why the free pick was cleared.
+      const note = `Your free ${cleared.join(", ")} was cleared: the free 4-pack has to be your lowest-priced pack. Pick it again.`;
+      setAnnounce(note);
+      setClearedNote(note);
+      setShowHint(true);
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [freePool, minPaid, step]);
+
+  // A reveal with an empty slot (e.g. a restored box whose free pick was just
+  // cleared) goes back to the build step, where the note explains why.
+  useEffect(() => {
+    if (step === "reveal" && !boxFull) {
+      setStep("build");
+      if (isMobile) setExpanded(true);
+    }
+  }, [step, boxFull, isMobile]);
+  useEffect(() => {
+    if (boxFull) setClearedNote("");
+  }, [boxFull]);
+
+  const scrollToStep = (focusEmail: boolean) =>
+    window.setTimeout(() => {
+      stepTopRef.current?.scrollIntoView({
+        behavior: reduceMotion() ? "auto" : "smooth",
+        block: "start",
+      });
+      if (focusEmail) emailRef.current?.focus({ preventScroll: true });
+    }, 30);
+
   const onContinue = () => {
     if (!boxFull) {
       setShowHint(true);
@@ -477,14 +605,80 @@ export function BuildYourBox({
     }
     setExpanded(false);
     setPicker(null);
+    // Known browser (saved email OR a Klaviyo email click): no email step.
+    if (isKnownBrowser()) {
+      unlockWith(knownEmail(), false);
+      return;
+    }
     setStep("email");
-    window.setTimeout(() => {
-      stepTopRef.current?.scrollIntoView({
-        behavior: reduceMotion() ? "auto" : "smooth",
-        block: "start",
-      });
-      emailRef.current?.focus({ preventScroll: true });
-    }, 30);
+    scrollToStep(true);
+  };
+
+  // Records the claim (never blocks the reveal) and reveals the box.
+  //  - Form submit (cold visitor): newsletter gate, then HubSpot + Klaviyo
+  //    (Claimed Deal; subscribes) + deal_claims, all with popup_type build_box.
+  //  - Known browser: no Klaviyo write (it subscribes). deal-claim + HubSpot
+  //    only when this is the FIRST claim of this code in this browser; the
+  //    main path (wheel → Shop Now → box) already wrote both (review2 1.7).
+  //  - Klaviyo-click-only browser (no email): nothing to write.
+  const unlockWith = async (value: string | null, viaForm: boolean) => {
+    if (unlocking) return;
+    setUnlocking(true);
+    try {
+      const capture_page = `${window.location.host.replace(/^www\./, "")}${window.location.pathname}`;
+      if (viaForm && value) {
+        try {
+          const res = await fetch("/api/public/newsletter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: value, source: "build-box" }),
+          });
+          if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            setEmailError(data?.error || "Something went wrong. Please try again.");
+            return;
+          }
+        } catch {
+          setEmailError("Something went wrong. Please try again.");
+          return;
+        }
+      }
+      const firstClaimHere = !getWalletEntry(code);
+      if (value && (viaForm || firstClaimHere)) {
+        const claim = {
+          email: value,
+          popup_type: POPUP_TYPE,
+          capture_page,
+          deal_code: code,
+          deals_offered: code,
+          deal_date: new Date().toISOString().slice(0, 10),
+          ...readUtms(),
+        };
+        const fire = (url: string) =>
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(claim),
+          }).catch(() => {});
+        fire("/api/public/spin-wheel-hubspot");
+        fire("/api/public/deal-claim");
+        if (viaForm) fire("/api/public/spin-wheel-klaviyo"); // Claimed Deal (Spin & Save flow)
+      }
+      if (value) setIdentityEmail(value);
+      addToWallet(code, "box", { box: true });
+      try {
+        const saved: Saved = { paid: paid as string[], free: free as string[], claimed: true, email: value };
+        sessionStorage.setItem(storageKey, JSON.stringify(saved));
+      } catch {
+        /* harmless */
+      }
+      setEmail(value ?? "");
+      setCelebrate(!reduceMotion());
+      setStep("reveal");
+      scrollToStep(false);
+    } finally {
+      setUnlocking(false);
+    }
   };
 
   const onUnlock = () => {
@@ -495,52 +689,18 @@ export function BuildYourBox({
       return;
     }
     setEmailError("");
-    const params = new URLSearchParams(window.location.search);
-    const utms: Record<string, string> = {};
-    UTM_KEYS.forEach((k) => {
-      const v = params.get(k);
-      if (v) utms[k] = v;
-    });
-    const payload = {
-      email: value,
-      code,
-      deal: logTag,
-      paid: paidPacks.map((p) => ({ slug: p!.slug, variant_id: p!.variantId })),
-      free: freePacks.map((p) => ({ slug: p!.slug, variant_id: p!.variantId })),
-      paid_subtotal: paidSubtotal,
-      page: `${window.location.host.replace(/^www\./, "")}${window.location.pathname}`,
-      ...utms,
-    };
-    if (TEST_MODE) {
-      console.log(`[${logTag} TEST MODE]`, payload);
+    // Honeypot: people never fill it. Reveal locally, write nothing.
+    if (company.trim()) {
+      unlockWith(null, false);
+      return;
     }
-    // Production: POST the claim route. It must never block the reveal.
-    try {
-      const saved: Saved = {
-        paid: paid as string[],
-        free: free as string[],
-        claimed: true,
-        email: value,
-      };
-      sessionStorage.setItem(storageKey, JSON.stringify(saved));
-    } catch {
-      /* harmless */
-    }
-    setEmail(value);
-    setCelebrate(!reduceMotion());
-    setStep("reveal");
-    window.setTimeout(
-      () =>
-        stepTopRef.current?.scrollIntoView({
-          behavior: reduceMotion() ? "auto" : "smooth",
-          block: "start",
-        }),
-      30,
-    );
+    unlockWith(value, true);
   };
 
   const copyCode = async () => {
     try {
+      // Logged on the tap itself, even if the browser blocks the clipboard.
+      siteEvent("Code Copied", { code, source: "build_box" });
       await navigator.clipboard.writeText(code);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -549,67 +709,113 @@ export function BuildYourBox({
     }
   };
 
-  const goToCheckout = async () => {
+  // Box → the site cart (merged with anything already there). Re-activates
+  // this box's code first (another deal may have become active since the
+  // unlock), records that the box is in the cart (no double add), and the cart
+  // applies the code. Checkout sets the email on the Shopify cart and
+  // redirects in the same tab.
+  // Result: "ok" (all in), "partial" (low stock: some packs went in, the box
+  // is marked as in the cart so a retry can't add it twice), "fail" (nothing).
+  const boxToCart = async (open: boolean): Promise<"ok" | "partial" | "fail"> => {
+    addToWallet(code, "box", { box: true });
+    // Free picks carry the cart's free-line tag (`_sr_free`), so the cart shows
+    // "Free" on the flavor the shopper picked, keeps it priced to qualify and
+    // takes it out (with a notice) if the deal is switched off (fix Oct 29).
+    const qty = new Map<string, { p: FourPack; n: number; free: boolean }>();
+    const tally = (p: FourPack | null, free: boolean) => {
+      if (!p) return;
+      const k = `${p.variantId}|${free ? 1 : 0}`;
+      qty.set(k, { p, free, n: (qty.get(k)?.n ?? 0) + 1 });
+    };
+    paidPacks.forEach((p) => tally(p, false));
+    freePacks.forEach((p) => tally(p, true));
+    const list: AddInput[] = Array.from(qty.values(), ({ p, n, free: isFree }) => ({
+      variantId: p.variantId,
+      productHandle: p.slug,
+      productTitle: `${p.flavor} ${p.tier}mg`,
+      variantTitle: "4 PACK",
+      imageUrl: null,
+      price: { amount: priceOf(p).toFixed(2), currencyCode: "USD" },
+      quantity: n,
+      selectedOptions: [],
+      freeFor: isFree ? code : null,
+    }));
+    const unitsBefore = useCartStore.getState().items.reduce((n, i) => n + i.quantity, 0);
+    const ok = await addItems(list, { open });
+    const st = useCartStore.getState();
+    const id = st.cartId;
+    const landed = !!id && st.items.reduce((n, i) => n + i.quantity, 0) > unitsBefore;
+    if (id && (ok || landed)) {
+      setAddedTo(id);
+      try {
+        const saved: Saved = { paid: paid as string[], free: free as string[], claimed: true, email: email || null, addedToCart: id };
+        sessionStorage.setItem(storageKey, JSON.stringify(saved));
+      } catch {
+        /* harmless */
+      }
+    }
+    if (ok) return "ok";
+    if (landed) {
+      st.openCart();
+      setCheckoutError("Some packs are low on stock, so your cart shows what we could add. Please check it before checkout.");
+      return "partial";
+    }
+    return "fail";
+  };
+
+  // Primary reveal action:
+  //  - box already in the cart → checkout (no re-add)
+  //  - cart already had other items → add, then OPEN THE CART to review
+  //  - empty cart → add and go straight to checkout
+  const onPrimary = async () => {
     if (checkoutBusy || !boxFull) return;
     setCheckoutBusy(true);
     setCheckoutError("");
-    // Merge identical variants (paid + free) into one line with the summed quantity.
-    const qty = new Map<string, number>();
-    [...paidPacks, ...freePacks].forEach((p) => {
-      if (p) qty.set(p.variantId, (qty.get(p.variantId) ?? 0) + 1);
-    });
-    const lines = Array.from(qty, ([merchandiseId, quantity]) => ({ merchandiseId, quantity }));
-    type CartCreateData = {
-      cartCreate: {
-        cart: {
-          id: string;
-          checkoutUrl: string;
-          discountCodes: { code: string; applicable: boolean }[];
-        } | null;
-        userErrors: { field: string[] | null; message: string }[];
-      };
-    };
     try {
-      const input: Record<string, unknown> = { lines, discountCodes: [code] };
-      if (email) input.buyerIdentity = { email };
-      const res = await storefrontApiRequest<CartCreateData>(
-        `mutation cartCreate($input: CartInput!) {
-          cartCreate(input: $input) {
-            cart { id checkoutUrl discountCodes { code applicable } }
-            userErrors { field message }
-          }
-        }`,
-        { input },
-      );
-      const payload = res?.data?.cartCreate;
-      const cart = payload?.cart;
-      if (!cart?.checkoutUrl)
-        throw new Error(
-          payload?.userErrors?.map((u) => u.message).join(", ") || "cartCreate returned no cart",
-        );
-      const applied = cart.discountCodes.find((d) => d.code.toUpperCase() === code.toUpperCase());
-      if (!applied?.applicable || (payload?.userErrors?.length ?? 0) > 0) {
-        // Expected with the placeholder codes. Still send them on.
-        console.warn(`[${logTag}] discount not applicable or userErrors`, {
-          discountCodes: cart.discountCodes,
-          userErrors: payload?.userErrors,
-        });
+      if (inCart) {
+        await cartCheckout(email ? { email } : undefined);
+      } else if (otherItems.length > 0) {
+        if ((await boxToCart(true)) === "fail") throw new Error("add failed");
+        setCheckoutBusy(false);
+        return;
+      } else {
+        const r = await boxToCart(false);
+        if (r === "fail") throw new Error("add failed");
+        if (r === "partial") {
+          setCheckoutBusy(false);
+          return;
+        }
+        await cartCheckout(email ? { email } : undefined);
       }
-      let url = cart.checkoutUrl;
-      try {
-        const u = new URL(url);
-        u.searchParams.set("channel", "online_store"); // same as main formatCheckoutUrl()
-        url = u.toString();
-      } catch {
-        /* keep the raw URL */
+      // Still here = checkout didn't navigate. Say why here too (fix Oct 29):
+      // the store's message (timeout, expired cart…) only showed in the cart.
+      const after = useCartStore.getState();
+      if (!after.isCheckingOut) {
+        setCheckoutBusy(false);
+        if (after.error) setCheckoutError(after.error);
       }
-      window.location.assign(url);
     } catch (err) {
       console.error(`[${logTag}] checkout failed`, err);
       setCheckoutError("Something went wrong. Please try again.");
       setCheckoutBusy(false);
     }
   };
+
+  const onSecondary = async () => {
+    if (checkoutBusy || !boxFull) return;
+    if (inCart) {
+      openCart();
+      return;
+    }
+    setCheckoutBusy(true);
+    setCheckoutError("");
+    const r = await boxToCart(true);
+    setCheckoutBusy(false);
+    if (r === "fail") setCheckoutError("Something went wrong. Please try again.");
+  };
+
+  const primaryLabel = inCart ? "Checkout" : otherItems.length > 0 ? "Add to Cart" : "Continue to Checkout";
+  const secondaryLabel = inCart ? "View Cart" : "Add to Cart & Keep Shopping";
 
   // ── RENDER HELPERS ──────────────────────────────────────────────────────
   const editable = step === "build";
@@ -649,7 +855,7 @@ export function BuildYourBox({
             className="byb-slot-tier"
             html={tierLockup(p.tier, slotLockupBase, onColor(p.color))}
           />
-          <img src={HERO_CANS[p.slug]} alt="" width={331} height={900} decoding="async" />
+          <img src={cardCanSrc(p.slug)} alt="" width={331} height={900} decoding="async" />
         </div>
         <div className="byb-slot-info">
           <span className="byb-slot-name">{p.flavor}</span>
@@ -684,16 +890,16 @@ export function BuildYourBox({
           }}
           type="button"
           className={`byb-slot is-empty is-free${flash === `f${i}` ? " is-flash" : ""}${picker === i ? " is-open" : ""}`}
-          aria-label={`Empty free slot ${n} — pick a flavor`}
+          aria-label={paidFull ? `Empty free slot ${n} — pick a flavor` : `Free slot ${n} — fill your 4-packs first`}
           aria-haspopup="dialog"
           aria-expanded={picker === i}
           onClick={() => setPicker(picker === i ? null : i)}
-          disabled={!editable}
+          disabled={!editable || !paidFull}
         >
           <span className="byb-slot-plus" aria-hidden="true">
             +
           </span>
-          <span className="byb-slot-cta">Pick a flavor</span>
+          <span className="byb-slot-cta">{paidFull ? "Pick a flavor" : "Fill your 4-packs first"}</span>
         </button>
       );
     }
@@ -708,7 +914,7 @@ export function BuildYourBox({
             className="byb-slot-tier"
             html={tierLockup(p.tier, slotLockupBase, onColor(p.color))}
           />
-          <img src={HERO_CANS[p.slug]} alt="" width={331} height={900} decoding="async" />
+          <img src={cardCanSrc(p.slug)} alt="" width={331} height={900} decoding="async" />
         </div>
         <div className="byb-slot-info">
           <span className="byb-slot-name">{p.flavor}</span>
@@ -763,7 +969,7 @@ export function BuildYourBox({
           </button>
         </div>
         <div className="byb-picker-options">
-          {FREE_10MG.map((p) => (
+          {freeOptions.map((p) => (
             <button
               key={p.slug}
               type="button"
@@ -774,7 +980,7 @@ export function BuildYourBox({
               onClick={() => pickFree(picker, p)}
             >
               <span className="byb-pick-art">
-                <img src={HERO_CANS[p.slug]} alt="" width={331} height={900} decoding="async" />
+                <img src={cardCanSrc(p.slug)} alt="" width={331} height={900} decoding="async" />
               </span>
               <span className="byb-pick-name">{p.flavor}</span>
               <span className="byb-pick-desc">{p.descriptor}</span>
@@ -807,23 +1013,27 @@ export function BuildYourBox({
     </div>
   );
 
-  const continueBtn = (
+  // Two copies render on mobile (collapsed row + expanded panel), so each
+  // gets its own hint id (review 4.2k).
+  const continueBtn = (hintId: string) => (
     <button
       type="button"
       className={`btn btn-primary byb-continue${boxFull ? "" : " is-disabled"}`}
       aria-disabled={!boxFull}
-      aria-describedby={!boxFull ? "byb-continue-hint" : undefined}
+      aria-describedby={!boxFull ? hintId : undefined}
       onClick={onContinue}
+      disabled={unlocking}
     >
       Continue
     </button>
   );
 
-  const hint = !boxFull && (
-    <p id="byb-continue-hint" className={`byb-hint${showHint ? " is-shown" : ""}`}>
-      Fill your box to continue
-    </p>
-  );
+  const hint = (hintId: string) =>
+    !boxFull && (
+      <p id={hintId} className={`byb-hint${showHint ? " is-shown" : ""}`}>
+        {freeSlots > 0 && !paidFull ? "Fill your 4-packs, then pick your free one" : "Fill your box to continue"}
+      </p>
+    );
 
   const fullNote = editable && paidFull && (
     <p className={`byb-full-note${fullPulse ? " is-pulse" : ""}`}>
@@ -840,11 +1050,26 @@ export function BuildYourBox({
           <div className="byb-group-label">{paidLabel}</div>
           <div className="byb-group-row">{paid.map((_, i) => renderPaidSlot(i))}</div>
         </div>
-        <div className="byb-group byb-group--free" role="group" aria-label="Free 4-packs">
-          <div className="byb-group-label byb-group-label--free">Free 4-packs</div>
-          <div className="byb-group-row">{free.map((_, i) => renderFreeSlot(i))}</div>
-          {!isMobile && pickerEl}
-        </div>
+        {freeSlots > 0 && (
+          <div className="byb-group byb-group--free" role="group" aria-label="Free 4-packs">
+            <div className="byb-group-label byb-group-label--free">{freeSlots === 1 ? "Free 4-pack" : "Free 4-packs"}</div>
+            <div className="byb-group-row">{free.map((_, i) => renderFreeSlot(i))}</div>
+            {!isMobile && pickerEl}
+          </div>
+        )}
+        {percent ? (
+          <div className="byb-pct-note" aria-live="polite">
+            {paidFull ? (
+              <>
+                <strong>{percent}% off your 4-packs</strong> · you save {money(pctSavings)}
+              </>
+            ) : (
+              <>
+                Add {paidSlots} or more 4-packs for <strong>{percent}% off</strong>
+              </>
+            )}
+          </div>
+        ) : null}
       </div>
       {editable && (
         <div className="byb-foot">
@@ -853,10 +1078,15 @@ export function BuildYourBox({
             {fullNote}
           </div>
           <div className="byb-cta">
-            {continueBtn}
-            {hint}
+            {continueBtn("byb-continue-hint")}
+            {hint("byb-continue-hint")}
           </div>
         </div>
+      )}
+      {editable && clearedNote && (
+        <p className="byb-cleared-note" role="status">
+          {clearedNote}
+        </p>
       )}
       {isMobile && fullNote}
     </div>
@@ -870,7 +1100,7 @@ export function BuildYourBox({
       style={p ? ({ "--slot-color": p.color } as CSSProperties) : undefined}
       aria-hidden="true"
     >
-      {p ? <img src={HERO_CANS[p.slug]} alt="" width={331} height={900} decoding="async" /> : "+"}
+      {p ? <img src={cardCanSrc(p.slug)} alt="" width={331} height={900} decoding="async" /> : "+"}
     </span>
   );
   const collapsedRow = (
@@ -886,10 +1116,12 @@ export function BuildYourBox({
         <span className="byb-mini-group">
           {paidPacks.map((p, i) => miniSlot(p, `p${i}`, false))}
         </span>
-        <span className="byb-mini-group byb-mini-group--free">
-          <span className="byb-mini-free-label">Free</span>
-          {freePacks.map((p, i) => miniSlot(p, `f${i}`, true))}
-        </span>
+        {freeSlots > 0 && (
+          <span className="byb-mini-group byb-mini-group--free">
+            <span className="byb-mini-free-label">Free</span>
+            {freePacks.map((p, i) => miniSlot(p, `f${i}`, true))}
+          </span>
+        )}
         <span className="byb-collapsed-count">
           {filledCount}/{totalSlots}
           <span className={`byb-chevron${expanded ? " is-up" : ""}`} aria-hidden="true" />
@@ -903,9 +1135,14 @@ export function BuildYourBox({
         ) : (
           progress
         )}
-        <div className="byb-cta">{continueBtn}</div>
+        <div className="byb-cta">{continueBtn("byb-continue-hint-m")}</div>
       </div>
-      {hint}
+      {hint("byb-continue-hint-m")}
+      {percent && paidFull ? (
+        <p className="byb-pct-note is-collapsed">
+          <strong>{percent}% off your 4-packs</strong> · you save {money(pctSavings)}
+        </p>
+      ) : null}
     </div>
   );
 
@@ -935,8 +1172,8 @@ export function BuildYourBox({
       >
         <div className="tfc-card-can" style={{ background: p.color }}>
           <img
-            src={HERO_CANS[p.slug]}
-            alt={`SUNRISE ${p.flavor} seltzer 4-pack`}
+            src={cardCanSrc(p.slug)}
+            alt={`SUNRISE ${p.flavor} hemp-infused seltzer 4-pack`}
             width={331}
             height={900}
             loading="lazy"
@@ -1074,7 +1311,7 @@ export function BuildYourBox({
                 <h2 id="byb-email-title" className="tfc-claim-title byb-email-title">
                   Almost there.
                 </h2>
-                <p className="byb-email-line">Enter your email to lock in your free 4-packs.</p>
+                <p className="byb-email-line">Enter your email to lock in your deal.</p>
                 <form
                   className="tfc-form"
                   noValidate
@@ -1107,8 +1344,27 @@ export function BuildYourBox({
                       {emailError}
                     </p>
                   )}
-                  <button type="submit" className="btn btn-primary tfc-claim-btn byb-unlock-btn">
-                    Unlock My Box
+                  {/* Honeypot — invisible to people; if filled, nothing is written. */}
+                  <div className="tfc-hp" aria-hidden="true">
+                    <label>
+                      Company
+                      <input
+                        type="text"
+                        name="company"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                      />
+                    </label>
+                  </div>
+                  <button
+                    type="submit"
+                    className="btn btn-primary tfc-claim-btn byb-unlock-btn"
+                    disabled={unlocking}
+                    aria-busy={unlocking}
+                  >
+                    {unlocking ? "Unlocking…" : "Unlock My Box"}
                   </button>
                   <p className="tfc-fine">
                     By entering your email, you agree to receive marketing emails from SUNRISE.
@@ -1147,7 +1403,7 @@ export function BuildYourBox({
                     >
                       <span className="byb-summary-swatch" aria-hidden="true">
                         <img
-                          src={HERO_CANS[p.slug]}
+                          src={cardCanSrc(p.slug)}
                           alt=""
                           width={331}
                           height={900}
@@ -1174,7 +1430,7 @@ export function BuildYourBox({
                     >
                       <span className="byb-summary-swatch" aria-hidden="true">
                         <img
-                          src={HERO_CANS[p.slug]}
+                          src={cardCanSrc(p.slug)}
                           alt=""
                           width={331}
                           height={900}
@@ -1195,6 +1451,46 @@ export function BuildYourBox({
                   ) : null,
                 )}
               </ul>
+              {percent ? (
+                <p className="byb-pct-reveal">
+                  <strong>{percent}% off your 4-packs</strong> · you save {money(pctSavings)}
+                </p>
+              ) : null}
+              {otherItems.length > 0 && (
+                <div className="byb-also">
+                  <p className="byb-also-title">Already in your cart</p>
+                  <ul className="byb-summary" aria-label="Already in your cart">
+                    {otherItems.map((i) => {
+                      const p = packForHandle(i.productHandle);
+                      const color = p?.color ?? "#C4922A";
+                      const src = p ? cardCanSrc(p.slug) : i.imageUrl;
+                      return (
+                        <li
+                          key={i.lineId ?? i.variantId}
+                          className={`byb-summary-row is-also${p ? "" : " is-photo"}`}
+                          style={{ "--slot-color": color } as CSSProperties}
+                        >
+                          <span className="byb-summary-swatch" aria-hidden="true">
+                            {src ? <img src={src} alt="" width={331} height={900} decoding="async" /> : null}
+                          </span>
+                          <span className="byb-summary-name">
+                            {p?.flavor ?? i.productTitle}
+                            {p ? (
+                              <Html className="byb-summary-tier" html={tierLockup(p.tier, 14, inkFor(p.color))} />
+                            ) : null}
+                            <span className="byb-also-pack">
+                              {i.variantTitle.toLowerCase()}
+                              {i.quantity > 1 ? ` × ${i.quantity}` : ""}
+                            </span>
+                          </span>
+                          <span className="byb-summary-price">{money(Number(i.price.amount) * i.quantity)}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p className="byb-also-note">They stay in your cart. You'll see everything together before checkout.</p>
+                </div>
+              )}
               <button type="button" className="tfc-code" onClick={copyCode} title="Copy code">
                 <span className="tfc-code-text">{code}</span>
                 <span className="tfc-code-copy">
@@ -1225,15 +1521,24 @@ export function BuildYourBox({
                   {copied ? "Copied!" : "Copy"}
                 </span>
               </button>
-              <p className="tfc-fine tfc-code-note">The deal is applied for you at checkout.</p>
+              <p className="tfc-fine tfc-code-note">Your code is saved and applied for you in the cart.</p>
+              {inCart && <p className="tfc-fine byb-in-cart">Your box is in your cart.</p>}
               <button
                 type="button"
                 className="btn btn-primary tfc-checkout-btn"
-                onClick={goToCheckout}
+                onClick={onPrimary}
                 disabled={checkoutBusy}
                 aria-busy={checkoutBusy}
               >
-                {checkoutBusy ? "Opening Checkout" : "Continue to Checkout"}
+                {checkoutBusy ? (primaryLabel === "Add to Cart" ? "Adding…" : "Opening checkout…") : primaryLabel}
+              </button>
+              <button
+                type="button"
+                className="byb-edit byb-keep-shopping"
+                onClick={onSecondary}
+                disabled={checkoutBusy}
+              >
+                {secondaryLabel}
               </button>
               {checkoutError && (
                 <p className="tfc-error" role="alert">

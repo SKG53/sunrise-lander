@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
+import { SiteHeader } from "@/legacy/components/SiteHeader";
+import { SiteFooter } from "@/legacy/components/SiteFooter";
 import {
   // HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — DO NOT DELETE
   // render5mgLockup,
@@ -14,8 +14,8 @@ import {
   renderTHCVLockup,
   renderWordmark,
   getBasePx,
-} from "../lib/sunrise-components";
-import "./products.css";
+} from "@/legacy/lib/sunrise-components";
+import "@/legacy/routes/products.css";
 
 export const Route = createFileRoute("/neverpull/products")({
   component: ProductsPage,

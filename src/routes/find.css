@@ -9,7 +9,7 @@
    ========================================================================== */
 
 /* ── EYEBROW (reusable across sections) ─────────────────────────────────── */
-.f-eyebrow {
+:where(html:not(.lander-legacy)) .f-eyebrow {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.24);
   font-weight: 800;
@@ -19,13 +19,13 @@
   line-height: 1;
   margin-bottom: calc(var(--base) * 0.45);
 }
-.f-eyebrow-on-color { color: rgba(254, 251, 224, 0.75); }
+:where(html:not(.lander-legacy)) .f-eyebrow-on-color { color: rgba(254, 251, 224, 0.75); }
 
 /* ── 01 · PAGE HERO ─────────────────────────────────────────────────────── */
 /* Giant color-flood page title. Tier-30 green — Find's coded color via   */
 /* the map pins and map-adjacent wayfinding palette. Matches the page-    */
 /* hero pattern on Products / About / Contact with its own tier color.    */
-.f-pagehero {
+:where(html:not(.lander-legacy)) .f-pagehero {
   background: var(--tier-30);
   /* 75% of original vertical size — min-height 50vh→37.5vh + padding-block
      2×base→1.5×base. Flex centering preserves text position; banner copy
@@ -36,7 +36,7 @@
   justify-content: center;
   padding: calc(var(--base) * 1.5) calc(var(--base) * 1);
 }
-.f-pagehero-title {
+:where(html:not(.lander-legacy)) .f-pagehero-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: clamp(calc(var(--base) * 1.5), 9vw, calc(var(--base) * 4.2));
@@ -47,32 +47,32 @@
   color: var(--cream);
   margin: 0;
 }
-.f-pagehero-title span {
+:where(html:not(.lander-legacy)) .f-pagehero-title span {
   opacity: 0;
   animation: pagehero-char-in 0.05s ease-out forwards;
 }
-.f-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
-.f-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
-.f-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
-.f-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
-.f-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
-.f-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
-.f-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
+:where(html:not(.lander-legacy)) .f-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
+:where(html:not(.lander-legacy)) .f-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
+:where(html:not(.lander-legacy)) .f-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
+:where(html:not(.lander-legacy)) .f-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
+:where(html:not(.lander-legacy)) .f-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
+:where(html:not(.lander-legacy)) .f-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
+:where(html:not(.lander-legacy)) .f-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
 @keyframes pagehero-char-in {
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .f-pagehero-title span { opacity: 1; animation: none; }
+  :where(html:not(.lander-legacy)) .f-pagehero-title span { opacity: 1; animation: none; }
 }
 
 /* ── 02 · HERO ──────────────────────────────────────────────────────────── */
-.f-hero {
+:where(html:not(.lander-legacy)) .f-hero {
   padding: calc(var(--base) * 2.0) 0 calc(var(--base) * 1.4);
 }
-.f-hero-inner {
+:where(html:not(.lander-legacy)) .f-hero-inner {
   text-align: center;
 }
-.f-hero-headline {
+:where(html:not(.lander-legacy)) .f-hero-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.5);
@@ -80,11 +80,24 @@
   line-height: 0.98;
   text-transform: uppercase;
   color: var(--near-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: 0 auto calc(var(--base) * 0.55);
   max-width: 18ch;
 }
-.f-hero-headline .accent { color: var(--tier-30); }
-.f-hero-body {
+:where(html:not(.lander-legacy)) .f-hero-headline .accent { color: var(--tier-30); }
+/* "Find" and the SUNRISE wordmark stack so the wordmark always sits on its own
+   line as a distinct, larger logo (FIND / SUNRISE / NEAR YOU) on all viewports.
+   The wordmark is painted + sized client-side via renderWordmark(). */
+:where(html:not(.lander-legacy)) .f-hero-headline-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.02em;
+}
+:where(html:not(.lander-legacy)) .f-hero-wordmark { display: inline-flex; }
+:where(html:not(.lander-legacy)) .f-hero-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.42);
   font-weight: 400;
@@ -102,10 +115,10 @@
 /* nine coverage states. .f-coverage-map is the Google Maps mount node;   */
 /* Google injects tile divs inside it which inherit the border-radius via  */
 /* the > div selector.                                                     */
-.f-coverage {
+:where(html:not(.lander-legacy)) .f-coverage {
   padding: 0 0 calc(var(--base) * 1.8);
 }
-.f-coverage-map {
+:where(html:not(.lander-legacy)) .f-coverage-map {
   position: relative;
   aspect-ratio: 16 / 9;
   border-radius: 6px;
@@ -113,29 +126,29 @@
   overflow: hidden;
   min-width: 0;
 }
-.f-coverage-map > div { border-radius: 6px; }
+:where(html:not(.lander-legacy)) .f-coverage-map > div { border-radius: 6px; }
 
-/* ── 04 · DON'T SEE SUNRISE (tier-10 flood, PTP-style) ──────────────────── */
-.f-fallback {
-  /* Mirrors .a-ptp on the About page: full tier-10 red flood, cream text,
-     horizontal copy | ctas split. This is the primary consumer conversion
-     moment on the Find page — when a visitor didn't locate us on a shelf,
-     this band is where they decide to buy direct or learn more. */
-  background: var(--tier-10);
+/* ── 04 · DON'T SEE SUNRISE (tier-30 green flood, PTP-style) ────────────── */
+:where(html:not(.lander-legacy)) .f-fallback {
+  /* Full tier-30 green flood matching the f-pagehero "FIND" band at the top of
+     the page, cream text, horizontal copy | ctas split. This is the primary
+     consumer conversion moment on the Find page — when a visitor didn't locate
+     us on a shelf, this band is where they decide to buy direct or learn more. */
+  background: var(--tier-30);
   color: var(--cream);
   padding: calc(var(--base) * 1.6) 0;
 }
-.f-fallback-inner {
+:where(html:not(.lander-legacy)) .f-fallback-inner {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: calc(var(--base) * 1.2);
   align-items: center;
 }
-.f-fallback-copy {
+:where(html:not(.lander-legacy)) .f-fallback-copy {
   display: flex;
   flex-direction: column;
 }
-.f-fallback-headline {
+:where(html:not(.lander-legacy)) .f-fallback-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.4);
@@ -145,7 +158,7 @@
   color: var(--cream);
   margin-bottom: calc(var(--base) * 0.4);
 }
-.f-fallback-body {
+:where(html:not(.lander-legacy)) .f-fallback-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
@@ -153,7 +166,7 @@
   color: rgba(254, 251, 224, 0.85);
   max-width: 40ch;
 }
-.f-fallback-ctas {
+:where(html:not(.lander-legacy)) .f-fallback-ctas {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.3);
@@ -162,7 +175,7 @@
 }
 
 /* ── 05 · RETAILER GATEWAY (cream band) ─────────────────────────────────── */
-.f-gateway {
+:where(html:not(.lander-legacy)) .f-gateway {
   /* Cream background, quiet B2B wholesale call-out. Previously this was
      a forest-green flood to separate it from the footer — superseded now
      that S04 carries the red flood, making S05 the quieter follow-up
@@ -172,13 +185,13 @@
   color: var(--near-black);
   padding: calc(var(--base) * 1.6) 0;
 }
-.f-gateway-inner {
+:where(html:not(.lander-legacy)) .f-gateway-inner {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: calc(var(--base) * 1.2);
   align-items: center;
 }
-.f-gateway-headline {
+:where(html:not(.lander-legacy)) .f-gateway-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.4);
@@ -188,8 +201,8 @@
   color: var(--near-black);
   margin-bottom: calc(var(--base) * 0.4);
 }
-.f-gateway-headline .accent { color: var(--tier-30); }
-.f-gateway-body {
+:where(html:not(.lander-legacy)) .f-gateway-headline .accent { color: var(--tier-30); }
+:where(html:not(.lander-legacy)) .f-gateway-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
@@ -197,24 +210,32 @@
   color: var(--text-body);
   max-width: 44ch;
 }
-.f-gateway-right {
+:where(html:not(.lander-legacy)) .f-gateway-right {
   justify-self: end;
 }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
 @media (max-width: 1101px) {
-  .f-fallback-inner { grid-template-columns: 1fr; }
-  .f-fallback-ctas { justify-self: start; flex-direction: row; }
-  .f-gateway-inner { grid-template-columns: 1fr; }
-  .f-gateway-right { justify-self: start; }
+  :where(html:not(.lander-legacy)) .f-fallback-inner { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .f-fallback-ctas { justify-self: start; flex-direction: row; }
+  :where(html:not(.lander-legacy)) .f-gateway-inner { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .f-gateway-right { justify-self: start; }
 }
 @media (max-width: 768px) {
-  .f-hero-headline { font-size: calc(var(--base) * 1.35); }
-  .f-fallback-headline { font-size: calc(var(--base) * 1.0); }
-  .f-gateway-headline { font-size: calc(var(--base) * 1.0); }
-  .f-coverage-map { aspect-ratio: 4 / 3; }
+  :where(html:not(.lander-legacy)) .f-hero-headline { font-size: calc(var(--base) * 1.35); }
+  :where(html:not(.lander-legacy)) .f-fallback-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .f-gateway-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .f-coverage-map { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 520px) {
-  .f-fallback-ctas { flex-direction: column; }
-  .f-fallback-ctas .btn { width: 100%; text-align: center; }
+  :where(html:not(.lander-legacy)) .f-fallback-ctas { flex-direction: column; }
+  :where(html:not(.lander-legacy)) .f-fallback-ctas .btn { width: 100%; text-align: center; }
+}
+
+@media (max-width: 768px) {
+  /* Broad section-gap standardization (mobile) — see home.css. f-hero (S02) is
+     excluded. f-coverage keeps top:0 for a base*1.6 S02->S03 gap. */
+  :where(html:not(.lander-legacy)) .f-coverage { padding-top: 0; padding-bottom: calc(var(--base) * 0.8); }
+  :where(html:not(.lander-legacy)) .f-fallback,
+  :where(html:not(.lander-legacy)) .f-gateway { padding-block: calc(var(--base) * 0.8); }
 }

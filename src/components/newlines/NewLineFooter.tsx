@@ -4,7 +4,7 @@
 // lib/newLines.ts). Legal links go to the main site's policies. SiteFooter
 // itself is untouched.
 import { useEffect, useRef } from "react";
-import { renderWordmark, getBasePx } from "../../lib/sunrise-components";
+import { renderWordmark, getBasePx } from "@/legacy/lib/sunrise-components";
 import { CAUTION, type LineKey } from "../../lib/newLines";
 
 const MAIN = "https://www.savorsunrise.com";

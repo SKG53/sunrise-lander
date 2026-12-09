@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
-import { S07Map } from "../components/S07Map";
+import { SiteHeader } from "@/legacy/components/SiteHeader";
+import { SiteFooter } from "@/legacy/components/SiteFooter";
+import { S07Map } from "@/legacy/components/S07Map";
 import {
   renderWordmark,
   // HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — DO NOT DELETE
@@ -14,8 +14,8 @@ import {
   renderCBNLockup,
   renderTHCVLockup,
   getBasePx,
-} from "../lib/sunrise-components";
-import "./home.css";
+} from "@/legacy/lib/sunrise-components";
+import "@/legacy/routes/home.css";
 
 export const Route = createFileRoute("/neverpull/oghome")({
   component: HomePage,

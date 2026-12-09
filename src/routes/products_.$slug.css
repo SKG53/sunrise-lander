@@ -6,7 +6,7 @@
    ========================================================================== */
 
 /* ── EYEBROW ────────────────────────────────────────────────────────────── */
-.pd-eyebrow {
+:where(html:not(.lander-legacy)) .pd-eyebrow {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.24);
   font-weight: 800;
@@ -16,10 +16,10 @@
   line-height: 1;
   margin-bottom: calc(var(--base) * 0.45);
 }
-.pd-eyebrow-on-color { color: rgba(254, 251, 224, 0.75); }
+:where(html:not(.lander-legacy)) .pd-eyebrow-on-color { color: rgba(254, 251, 224, 0.75); }
 
-.pd-section-head { margin-bottom: calc(var(--base) * 1.0); }
-.pd-section-headline {
+:where(html:not(.lander-legacy)) .pd-section-head { margin-bottom: calc(var(--base) * 1.0); }
+:where(html:not(.lander-legacy)) .pd-section-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.15);
@@ -29,13 +29,13 @@
   color: var(--near-black);
   max-width: 16ch;
 }
-.pd-section-headline .accent { color: var(--flavor-color, var(--green-accent)); }
+:where(html:not(.lander-legacy)) .pd-section-headline .accent { color: var(--flavor-color, var(--green-accent)); }
 
 /* ── 01 · BREADCRUMB ────────────────────────────────────────────────────── */
-.pd-breadcrumb {
+:where(html:not(.lander-legacy)) .pd-breadcrumb {
   padding: calc(var(--base) * 0.6) 0 0;
 }
-.pd-breadcrumb ol {
+:where(html:not(.lander-legacy)) .pd-breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -43,7 +43,7 @@
   list-style: none;
   padding: 0;
 }
-.pd-breadcrumb li {
+:where(html:not(.lander-legacy)) .pd-breadcrumb li {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.30);
   font-weight: 700;
@@ -51,17 +51,17 @@
   text-transform: uppercase;
   color: var(--text-secondary);
 }
-.pd-breadcrumb a {
+:where(html:not(.lander-legacy)) .pd-breadcrumb a {
   color: var(--text-secondary);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   transition: color 160ms ease-out;
 }
-.pd-breadcrumb a:hover { color: var(--gold); }
-.pd-breadcrumb-current { color: var(--near-black); font-weight: 800; }
+:where(html:not(.lander-legacy)) .pd-breadcrumb a:hover { color: var(--gold); }
+:where(html:not(.lander-legacy)) .pd-breadcrumb-current { color: var(--near-black); font-weight: 800; }
 
 /* ── 02 · PRODUCT HERO ──────────────────────────────────────────────────── */
-.pd-hero {
+:where(html:not(.lander-legacy)) .pd-hero {
   /* Vertical padding tightened so the entire S01 (gallery + meta + CTAs) fits
      above the fold on standard laptop/desktop viewports. The can's intrinsic
      height — driven by aspect-ratio: 4/5 on a wide left column — was the
@@ -69,7 +69,7 @@
      does most of the work, this padding trim removes the residual margin. */
   padding: calc(var(--base) * 0.5) 0 calc(var(--base) * 1.0);
 }
-.pd-hero-grid {
+:where(html:not(.lander-legacy)) .pd-hero-grid {
   /* auto 1fr (was 1.25fr 1fr): the gallery column shrinks to the can's
      intrinsic width (driven by the .pd-hero-can aspect-ratio + max-height
      cap) and the meta column takes the remaining width minus the gap.
@@ -84,7 +84,7 @@
   align-items: start;
 }
 
-.pd-hero-can {
+:where(html:not(.lander-legacy)) .pd-hero-can {
   position: relative;
   aspect-ratio: 4 / 5;
   /* Height cap: keeps the can from dominating the viewport on wide screens.
@@ -114,7 +114,7 @@
   justify-content: center;
   box-shadow: 0 8px 28px rgba(26, 26, 26, 0.12);
 }
-.pd-hero-can img {
+:where(html:not(.lander-legacy)) .pd-hero-can img {
   /* 82% (was 75%) — image fills more of the colored frame so the can reads
      larger without enlarging the frame itself. Combined with the 60vh→65vh
      frame bump above, the can renders ~17% larger overall.               */
@@ -131,7 +131,7 @@
    cell's available width on viewports where the can's natural width would
    exceed the cell. Result: the thumb strip below sits in a container exactly
    as wide as the can, so its left edge aligns with the can's left edge. */
-.pd-hero-gallery {
+:where(html:not(.lander-legacy)) .pd-hero-gallery {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.4);
@@ -139,12 +139,12 @@
   width: fit-content;
   max-width: 100%;
 }
-.pd-hero-thumbs {
+:where(html:not(.lander-legacy)) .pd-hero-thumbs {
   display: flex;
   gap: calc(var(--base) * 0.25);
   flex-wrap: wrap;
 }
-.pd-hero-thumb {
+:where(html:not(.lander-legacy)) .pd-hero-thumb {
   width: calc(var(--base) * 1.6);
   height: calc(var(--base) * 1.6);
   border-radius: 6px;
@@ -157,25 +157,25 @@
   justify-content: center;
   transition: border-color 160ms ease-out, transform 160ms ease-out;
 }
-.pd-hero-thumb:hover { transform: translateY(-1px); }
-.pd-hero-thumb.is-active { border-color: var(--near-black); }
-.pd-hero-thumb img {
+:where(html:not(.lander-legacy)) .pd-hero-thumb:hover { transform: translateY(-1px); }
+:where(html:not(.lander-legacy)) .pd-hero-thumb.is-active { border-color: var(--near-black); }
+:where(html:not(.lander-legacy)) .pd-hero-thumb img {
   width: 75%;
   height: 75%;
   object-fit: contain;
   object-position: center;
 }
 
-.pd-hero-meta {
+:where(html:not(.lander-legacy)) .pd-hero-meta {
   /* No top padding — the flavor headline is the first element on every SKU
      and sits flush with the top of its column, aligned with the top of the
- can frame in the adjacent column. The lockup that briefly
- occupied this slot above the headline on +/+/+ SKUs was
- removed; identity is now communicated only in S02. */
+     can frame in the adjacent column. The cannabinoid lockup that briefly
+     occupied this slot above the headline on +CBG/+CBN/+THCV SKUs was
+     removed; cannabinoid identity is now communicated only in S02.       */
   min-width: 0;
 }
 
-.pd-hero-flavor {
+:where(html:not(.lander-legacy)) .pd-hero-flavor {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.15);
@@ -185,7 +185,7 @@
   color: var(--flavor-color, var(--near-black));
   margin-bottom: calc(var(--base) * 0.35);
 }
-.pd-hero-descriptor {
+:where(html:not(.lander-legacy)) .pd-hero-descriptor {
   display: inline-block;
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.3);
@@ -204,7 +204,7 @@
   line-height: 1;
   margin-bottom: calc(var(--base) * 0.6);
 }
-.pd-hero-blurb {
+:where(html:not(.lander-legacy)) .pd-hero-blurb {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
@@ -213,19 +213,19 @@
   max-width: 46ch;
   margin-bottom: calc(var(--base) * 0.75);
 }
-.pd-hero-blurb p {
+:where(html:not(.lander-legacy)) .pd-hero-blurb p {
   margin: 0;
 }
-.pd-hero-blurb p + p {
+:where(html:not(.lander-legacy)) .pd-hero-blurb p + p {
   margin-top: calc(var(--base) * 0.4);
 }
-.pd-hero-blurb-rest {
+:where(html:not(.lander-legacy)) .pd-hero-blurb-rest {
   margin-top: calc(var(--base) * 0.4);
 }
-.pd-hero-blurb-rest p + p {
+:where(html:not(.lander-legacy)) .pd-hero-blurb-rest p + p {
   margin-top: calc(var(--base) * 0.4);
 }
-.pd-hero-blurb-toggle {
+:where(html:not(.lander-legacy)) .pd-hero-blurb-toggle {
   display: inline-block;
   margin-top: calc(var(--base) * 0.3);
   padding: 0;
@@ -241,36 +241,36 @@
   text-underline-offset: 0.25em;
   cursor: pointer;
 }
-.pd-hero-blurb-toggle:hover {
+:where(html:not(.lander-legacy)) .pd-hero-blurb-toggle:hover {
   opacity: 0.7;
 }
-.pd-hero-price {
+:where(html:not(.lander-legacy)) .pd-hero-price {
   display: flex;
   align-items: baseline;
   gap: calc(var(--base) * 0.12);
   margin-bottom: calc(var(--base) * 0.5);
 }
-.pd-price-amount {
+:where(html:not(.lander-legacy)) .pd-price-amount {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.7);
   font-weight: 900;
   color: var(--near-black);
   letter-spacing: 0.005em;
 }
-.pd-price-unit {
+:where(html:not(.lander-legacy)) .pd-price-unit {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.32);
   font-weight: 700;
   color: var(--text-secondary);
   letter-spacing: 0.04em;
 }
-.pd-hero-qty {
+:where(html:not(.lander-legacy)) .pd-hero-qty {
   display: flex;
   align-items: center;
   gap: calc(var(--base) * 0.3);
   margin-bottom: calc(var(--base) * 0.55);
 }
-.pd-qty-label {
+:where(html:not(.lander-legacy)) .pd-qty-label {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.22);
   font-weight: 800;
@@ -278,7 +278,7 @@
   text-transform: uppercase;
   color: var(--text-secondary);
 }
-.pd-qty-btn {
+:where(html:not(.lander-legacy)) .pd-qty-btn {
   width: calc(var(--base) * 0.85);
   height: calc(var(--base) * 0.85);
   border: 1.5px solid var(--near-black);
@@ -295,8 +295,8 @@
   transition: background 160ms ease-out, color 160ms ease-out;
   line-height: 1;
 }
-.pd-qty-btn:hover { background: var(--near-black); color: var(--cream); }
-.pd-qty-value {
+:where(html:not(.lander-legacy)) .pd-qty-btn:hover { background: var(--near-black); color: var(--cream); }
+:where(html:not(.lander-legacy)) .pd-qty-value {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.42);
   font-weight: 900;
@@ -304,7 +304,7 @@
   min-width: calc(var(--base) * 0.9);
   text-align: center;
 }
-.pd-hero-ctas {
+:where(html:not(.lander-legacy)) .pd-hero-ctas {
   display: flex;
   gap: calc(var(--base) * 0.3);
   flex-wrap: wrap;
@@ -322,12 +322,12 @@
    override every descendant color to cream via the rule below so the whole
    composed lockup reads as a single cream unit against the flavor field.
    No top/bottom borders — the color block IS the section break.           */
-.pd-stats {
+:where(html:not(.lander-legacy)) .pd-stats {
   background: var(--flavor-color, var(--near-black));
   color: var(--cream);
   padding: calc(var(--base) * 0.7) 0;
 }
-.pd-stats-grid {
+:where(html:not(.lander-legacy)) .pd-stats-grid {
   /* Flex row instead of equal-width grid so each claim takes only the
      width its content needs (icon square + variable-width wordmark) and
      the four items distribute across the row evenly. The "NATURAL VEGAN"
@@ -340,7 +340,7 @@
   justify-content: space-between;
   gap: calc(var(--base) * 0.3);
 }
-.pd-stat {
+:where(html:not(.lander-legacy)) .pd-stat {
   display: flex;
   flex-direction: row;
   gap: calc(var(--base) * 0.22);
@@ -348,7 +348,7 @@
   justify-content: center;
   flex-shrink: 0;
 }
-.pd-stat-lockup {
+:where(html:not(.lander-legacy)) .pd-stat-lockup {
   line-height: 0;
   white-space: nowrap;
 }
@@ -356,8 +356,8 @@
    color="#1A1A1A" emitted by the brand-locked render12ozStatBlock for the
    "OUNCE" and "CAN" portions so the lockup reads against the flavor band.
    The function output is unchanged; only its display-layer color adapts.  */
-.pd-stats .pd-stat-lockup,
-.pd-stats .pd-stat-lockup * {
+:where(html:not(.lander-legacy)) .pd-stats .pd-stat-lockup,
+:where(html:not(.lander-legacy)) .pd-stats .pd-stat-lockup * {
   color: var(--cream) !important;
 }
 
@@ -379,7 +379,7 @@
    re-establishes the icon as the visual anchor with the wordmark as
    its label. The 12oz lockup is sized independently via its own render
    call (base * 2.64) as the band's focal stat.                          */
-.pd-claim {
+:where(html:not(.lander-legacy)) .pd-claim {
   --claim-icon-size: calc(var(--base) * 1.4);
   --claim-text-size: calc(var(--base) * 1.2);
   display: flex;
@@ -391,43 +391,54 @@
   flex-shrink: 1;
   min-width: 0;
 }
-.pd-claim-icon {
+:where(html:not(.lander-legacy)) .pd-claim-icon {
   width: var(--claim-icon-size);
   height: var(--claim-icon-size);
   display: block;
   flex-shrink: 0;
   line-height: 0;
 }
-.pd-claim-icon svg {
+:where(html:not(.lander-legacy)) .pd-claim-icon svg {
   width: 100%;
   height: 100%;
   display: block;
 }
-.pd-claim-text {
+:where(html:not(.lander-legacy)) .pd-claim-text {
   height: var(--claim-text-size);
   display: block;
   flex-shrink: 0;
   line-height: 0;
 }
-.pd-claim-text svg {
+:where(html:not(.lander-legacy)) .pd-claim-text svg {
   height: 100%;
   width: auto;
   display: block;
 }
 
+/* Mobile-only stat-strip wrappers. On desktop they collapse
+   (display:contents), so .pd-stats-grid's flex children remain exactly the
+   12oz .pd-stat plus the three .pd-claim badges (space-between) — the desktop
+   stat row is unchanged. The variant cannabinoid cluster and its collapsible
+   detail render only in the mobile layout and are hidden on desktop, where
+   that copy lives in the standalone .pd-cannabinoid band. */
+:where(html:not(.lander-legacy)) .pd-stat-top { display: contents; }
+:where(html:not(.lander-legacy)) .pd-claim-row { display: contents; }
+:where(html:not(.lander-legacy)) .pd-stat-cb,
+:where(html:not(.lander-legacy)) .pd-stat-cb-detail { display: none; }
+
 /* ── 04 · WHAT'S INSIDE (verbatim mirror of home .s04-whats-inside) ─────── */
 /* Markup, classes, values, and ingredient alignment mirror home's S05       */
 /* exactly. If home.css s04-* values change, update both in the same patch.  */
-.pd-ingredients {
+:where(html:not(.lander-legacy)) .pd-ingredients {
   background: var(--cream);
   padding: calc(var(--base) * 2.0) 0 calc(var(--base) * 2.2);
 }
-.pd-ingredients .container {
+:where(html:not(.lander-legacy)) .pd-ingredients .container {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 1.0);
 }
-.pd-inside-headline {
+:where(html:not(.lander-legacy)) .pd-inside-headline {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 1.5);
   font-weight: 900;
@@ -438,14 +449,14 @@
   text-align: center;
   margin: 0;
 }
-.pd-inside-headline .accent { color: var(--flavor-color, var(--green-accent)); }
-.pd-inside-trifecta {
+:where(html:not(.lander-legacy)) .pd-inside-headline .accent { color: var(--flavor-color, var(--green-accent)); }
+:where(html:not(.lander-legacy)) .pd-inside-trifecta {
   display: grid;
   grid-template-columns: 1fr minmax(calc(var(--base) * 8), 1.1fr) 1fr;
   gap: calc(var(--base) * 0.2);
   align-items: stretch;
 }
-.pd-inside-col {
+:where(html:not(.lander-legacy)) .pd-inside-col {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -453,15 +464,24 @@
 }
 /* Inward-pointing alignment: left column right-aligned, right column left-
    aligned, so both columns' ingredient lines hug the center can.            */
-.pd-inside-col-left  { text-align: left;  align-items: flex-end; }
-.pd-inside-col-right { text-align: right; align-items: flex-start; }
-.pd-inside-ing {
+:where(html:not(.lander-legacy)) .pd-inside-col-left  { text-align: left;  align-items: flex-end; }
+:where(html:not(.lander-legacy)) .pd-inside-col-right { text-align: right; align-items: flex-start; }
+:where(html:not(.lander-legacy)) .pd-inside-ing {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.12);
   max-width: calc(var(--base) * 6);
 }
-.pd-inside-ing-name {
+:where(html:not(.lander-legacy)) .pd-inside-ing-name {
+  display: block;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: inherit;
+  cursor: default;
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.38);
   font-weight: 800;
@@ -470,18 +490,18 @@
   color: var(--near-black);
   line-height: 1.1;
 }
-.pd-inside-ing-desc {
+:where(html:not(.lander-legacy)) .pd-inside-ing-desc {
   font-size: calc(var(--base) * 0.32);
   font-weight: 400;
   color: var(--text-body);
   line-height: 1.5;
 }
-.pd-inside-center {
+:where(html:not(.lander-legacy)) .pd-inside-center {
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.pd-inside-can {
+:where(html:not(.lander-legacy)) .pd-inside-can {
   width: 100%;
   max-width: calc(var(--base) * 6.8);
   height: auto;
@@ -489,19 +509,19 @@
 }
 
 /* ── 05 · OTHERS IN TIER ────────────────────────────────────────────────── */
-.pd-related {
+:where(html:not(.lander-legacy)) .pd-related {
   padding: calc(var(--base) * 1.6) 0 calc(var(--base) * 1.8);
 }
 /* Scoped centering for the related-products section heading only — keeps
    the FAQ heading (which also uses .pd-section-head) left-aligned per its
    existing visual rhythm. Founder request: center this heading so it pairs
    with the now-centered name/descriptor/CTA stack on each card below.    */
-.pd-related .pd-section-head { text-align: center; }
-.pd-related .pd-section-headline {
+:where(html:not(.lander-legacy)) .pd-related .pd-section-head { text-align: center; }
+:where(html:not(.lander-legacy)) .pd-related .pd-section-headline {
   margin-left: auto;
   margin-right: auto;
 }
-.pd-related-grid {
+:where(html:not(.lander-legacy)) .pd-related-grid {
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — original was
      display: grid; grid-template-columns: repeat(5, 1fr).
      Switched to flex with capped basis + justify-content: center so live
@@ -513,7 +533,7 @@
   justify-content: center;
   gap: calc(var(--base) * 0.4);
 }
-.pd-related-card {
+:where(html:not(.lander-legacy)) .pd-related-card {
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis matches the
      original 5-col grid track width (1/5 minus 4 gap allocations). */
   flex: 0 0 calc((100% - 4 * (var(--base) * 0.4)) / 5);
@@ -531,11 +551,11 @@
   overflow: hidden;
   transition: transform 180ms ease-out, box-shadow 180ms ease-out;
 }
-.pd-related-card:hover {
+:where(html:not(.lander-legacy)) .pd-related-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(26, 26, 26, 0.15);
 }
-.pd-related-can {
+:where(html:not(.lander-legacy)) .pd-related-can {
   position: relative;
   aspect-ratio: 3 / 4;
   /* Flavor-color flood matches home S03 .s03-card-can. Replaces the prior
@@ -555,16 +575,16 @@
   color: rgba(26, 26, 26, 0.32);
   overflow: hidden;
 }
-.pd-related-can:not(.has-image)::before {
+:where(html:not(.lander-legacy)) .pd-related-can:not(.has-image)::before {
   content: 'Can Image';
 }
-.pd-related-can img {
+:where(html:not(.lander-legacy)) .pd-related-can img {
   width: 75%;
   height: 75%;
   object-fit: contain;
   object-position: center;
 }
-.pd-related-meta {
+:where(html:not(.lander-legacy)) .pd-related-meta {
   padding: calc(var(--base) * 0.32) calc(var(--base) * 0.32) calc(var(--base) * 0.28);
   background: var(--cream);
   display: flex;
@@ -573,7 +593,7 @@
   text-align: center;
   gap: calc(var(--base) * 0.1);
 }
-.pd-related-name {
+:where(html:not(.lander-legacy)) .pd-related-name {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.33);
   font-weight: 900;
@@ -583,7 +603,7 @@
   line-height: 1.2;
   text-align: center;
 }
-.pd-related-descriptor {
+:where(html:not(.lander-legacy)) .pd-related-descriptor {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.22);
   font-weight: 700;
@@ -604,7 +624,7 @@
    they remain readable against the cream wipe. Mirrors .p-flavor-cta on
    the Products grid one-for-one so the two grids feel like the same
    component.                                                             */
-.pd-related-cta {
+:where(html:not(.lander-legacy)) .pd-related-cta {
   margin: auto calc(var(--base) * 0.32) calc(var(--base) * 0.32);
   padding: calc(var(--base) * 0.32) calc(var(--base) * 0.5);
   background: var(--pd-related-color, var(--near-black));
@@ -623,7 +643,7 @@
   position: relative;
   overflow: hidden;
 }
-.pd-related-cta::before {
+:where(html:not(.lander-legacy)) .pd-related-cta::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -632,28 +652,28 @@
   transition: clip-path 400ms ease-out;
   z-index: 0;
 }
-.pd-related-cta-label,
-.pd-related-cta-arrow {
+:where(html:not(.lander-legacy)) .pd-related-cta-label,
+:where(html:not(.lander-legacy)) .pd-related-cta-arrow {
   position: relative;
   z-index: 1;
   transition: color 200ms ease-out;
 }
-.pd-related-cta-label {
+:where(html:not(.lander-legacy)) .pd-related-cta-label {
   line-height: 1;
 }
-.pd-related-cta-arrow {
+:where(html:not(.lander-legacy)) .pd-related-cta-arrow {
   display: inline-block;
   font-size: 1.15em;
   line-height: 1;
 }
-.pd-related-card:hover .pd-related-cta::before {
+:where(html:not(.lander-legacy)) .pd-related-card:hover .pd-related-cta::before {
   clip-path: inset(0 0 0 0);
 }
-.pd-related-card:hover .pd-related-cta-label,
-.pd-related-card:hover .pd-related-cta-arrow {
+:where(html:not(.lander-legacy)) .pd-related-card:hover .pd-related-cta-label,
+:where(html:not(.lander-legacy)) .pd-related-card:hover .pd-related-cta-arrow {
   color: var(--pd-related-color, var(--near-black));
 }
-.pd-related-card:hover .pd-related-cta-arrow {
+:where(html:not(.lander-legacy)) .pd-related-card:hover .pd-related-cta-arrow {
   animation: pd-related-arrow-dance 400ms ease-out;
 }
 @keyframes pd-related-arrow-dance {
@@ -662,21 +682,21 @@
   26%  { transform: translateX(calc(var(--base) * -0.4)); opacity: 0; }
   100% { transform: translateX(0);                       opacity: 1; }
 }
-/* lockup — vertical strip anchored to the can-frame's bottom */
+/* Cannabinoid lockup — vertical strip anchored to the can-frame's bottom */
 /* right corner. Lives inside .pd-related-can (via RelatedCan's children   */
 /* prop) so absolute positioning is scoped to the flavor-flooded portion  */
 /* of the card.                                                            */
 /*                                                                         */
 /* Rotation pivot is the lockup's own bottom-left corner (transform-origin */
 /* 0 100%) — NOT center. With center-pivot the visible vertical extent     */
-/* scales with text width (W), so +'s longer wordmark pushed below the */
-/* cream line while shorter +/+ sat noticeably higher above it. With */
+/* scales with text width (W), so +THCV's longer wordmark pushed below the */
+/* cream line while shorter +CBG/+CBN sat noticeably higher above it. With */
 /* bottom-left pivot, the visible bottom-right of the rotated text always  */
-/* lands at the pivot point regardless of W — all three end */
+/* lands at the pivot point regardless of W — all three cannabinoids end   */
 /* at the same Y, with bottoms ~0.15×base above the can/meta boundary.     */
 /* The variants differ only in how far up the can-frame they extend (W is  */
-/* the post-rotation visible height): + reaches further up because */
-/* its wordmark is wider, +/+ are more compact. */
+/* the post-rotation visible height): +THCV reaches further up because     */
+/* its wordmark is wider, +CBG/+CBN are more compact.                      */
 /*                                                                         */
 /* Corner is a 0×0 positioning anchor at the can-frame's bottom-right,     */
 /* lifted by a small buffer above cream. The lockup is absolute-positioned */
@@ -686,7 +706,7 @@
 /* paint region renders, and that's inside .pd-related-can's bounds.       */
 /* Painted cream for on-color contrast. pointer-events: none keeps clicks  */
 /* on the parent <Link>.                                                   */
-.pd-related-corner {
+:where(html:not(.lander-legacy)) .pd-related-corner {
   position: absolute;
   right: 0;
   bottom: calc(var(--base) * 0.15);
@@ -695,7 +715,7 @@
   pointer-events: none;
   z-index: 2;
 }
-.pd-related-corner > * {
+:where(html:not(.lander-legacy)) .pd-related-corner > * {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -705,25 +725,25 @@
   white-space: nowrap;
 }
 
-/* ── 06 · STORY (variant only — three-element band on flavor flood) ─
+/* ── 06 · CANNABINOID STORY (variant only — three-element band on flavor flood) ─
    Layout: three peer elements on a flex row distributed by space-evenly.
    The container's width drives the spacing — each gap (including the two
    outer edge gaps) gets equal share of free space. Children are sized
- intrinsically so the rhythm adapts to whichever + flavor
+   intrinsically so the rhythm adapts to whichever cannabinoid + flavor
    the SKU has.
 
- E1.pd--icon — inline-SVG icon component. Background
+   E1  .pd-cannabinoid-icon    — inline-SVG icon component. Background
                                  circle filled with the SKU's flavor color
                                  to match the section flood (renders
                                  invisible); cream glyph reads on the flood.
                                  Sized via width/height in CSS (base * 4.8)
                                  since the inline <svg> has no intrinsic
                                  dimensions.
- E2.pd--lockup — host for the brand-locked +30 MG /
- (or / ) potency lockup. Painted at
+   E2  .pd-cannabinoid-lockup  — host for the brand-locked +30 MG / CBG
+                                 (or CBN / THCV) potency lockup. Painted at
                                  base * 1.8 in cream via innerHTML in
                                  useEffect.
- E3.pd--right — italic "Best for {X}" subhead + three
+   E3  .pd-cannabinoid-right   — italic "Best for {X}" subhead + three
                                  stacked body paragraphs.
 
    Vertical alignment via align-items: center centers each peer at its own
@@ -739,18 +759,18 @@
    Combined, these reduce section height roughly from ~360px to ~245px at
    base 50px (~32% reduction), with copy block and icon now near-equal
    height anchors and padding still readable as intentional margin.       */
-.pd-variant {
+:where(html:not(.lander-legacy)) .pd-cannabinoid {
   color: var(--cream);
   padding: calc(var(--base) * 0.65) 0;
 }
-.pd-variant-grid {
+:where(html:not(.lander-legacy)) .pd-cannabinoid-grid {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
   gap: calc(var(--base) * 0.8);
   flex-wrap: wrap;
 }
-.pd-variant-icon {
+:where(html:not(.lander-legacy)) .pd-cannabinoid-icon {
   /* Inline-SVG; CSS owns size since the SVG itself declares no width/height.
      base * 3.6 (was 4.8 — 25% smaller). Still ~225% of the original 1.6
      anchor size, so the icon remains the dominant visual element while
@@ -760,15 +780,15 @@
   display: block;
   flex-shrink: 0;
 }
-.pd-variant-lockup {
+:where(html:not(.lander-legacy)) .pd-cannabinoid-lockup {
   display: inline-block;
   line-height: 0;
   flex-shrink: 0;
-  /* Host for the brand-locked +30 MG / potency lockup. Empty
+  /* Host for the brand-locked +30 MG / cannabinoid potency lockup. Empty
      in SSR markup; hydration-time useEffect writes the lockup HTML via
      innerHTML at base * 1.8 in cream against the flavor-color flood.    */
 }
-.pd-variant-right {
+:where(html:not(.lander-legacy)) .pd-cannabinoid-right {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.18);
@@ -779,7 +799,7 @@
      blurb's max-width for a consistent reading line across the page. */
   max-width: 46ch;
 }
-.pd-variant-bestfor {
+:where(html:not(.lander-legacy)) .pd-cannabinoid-bestfor {
   font-family: 'Montserrat', sans-serif;
   font-style: italic;
   font-weight: 800;
@@ -789,7 +809,7 @@
   color: var(--cream);
   margin-bottom: calc(var(--base) * 0.10);
 }
-.pd-variant-body {
+:where(html:not(.lander-legacy)) .pd-cannabinoid-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.32);
   font-weight: 400;
@@ -799,16 +819,16 @@
 }
 
 /* ── 07 · FAQ ───────────────────────────────────────────────────────────── */
-.pd-faq {
+:where(html:not(.lander-legacy)) .pd-faq {
   padding: calc(var(--base) * 1.6) 0 calc(var(--base) * 1.8);
 }
-.pd-faq-list {
+:where(html:not(.lander-legacy)) .pd-faq-list {
   border-top: 1.5px solid var(--near-black);
 }
-.pd-faq-item {
+:where(html:not(.lander-legacy)) .pd-faq-item {
   border-bottom: 1px solid var(--warm-gray-faint);
 }
-.pd-faq-q {
+:where(html:not(.lander-legacy)) .pd-faq-q {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -823,8 +843,8 @@
   list-style: none;
   gap: calc(var(--base) * 0.5);
 }
-.pd-faq-q::-webkit-details-marker { display: none; }
-.pd-faq-chev {
+:where(html:not(.lander-legacy)) .pd-faq-q::-webkit-details-marker { display: none; }
+:where(html:not(.lander-legacy)) .pd-faq-chev {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.6);
   font-weight: 300;
@@ -833,10 +853,10 @@
   flex-shrink: 0;
   transition: transform 240ms ease-out;
 }
-.pd-faq-item[open] .pd-faq-chev {
+:where(html:not(.lander-legacy)) .pd-faq-item[open] .pd-faq-chev {
   transform: rotate(45deg);
 }
-.pd-faq-a {
+:where(html:not(.lander-legacy)) .pd-faq-a {
   padding: 0 0 calc(var(--base) * 0.55);
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.34);
@@ -848,12 +868,12 @@
 
 /* "See the full FAQ →" wayfinding link beneath the PDP FAQ list. Matches
    home + products page treatment for consistency. Wayfinding link, not CTA. */
-.pd-faq-more {
+:where(html:not(.lander-legacy)) .pd-faq-more {
   display: flex;
   justify-content: flex-end;
   margin-top: calc(var(--base) * 0.7);
 }
-.pd-faq-more-link {
+:where(html:not(.lander-legacy)) .pd-faq-more-link {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.36);
   font-weight: 600;
@@ -864,32 +884,32 @@
   padding-bottom: 2px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.pd-faq-more-link:hover {
+:where(html:not(.lander-legacy)) .pd-faq-more-link:hover {
   color: var(--tier-10);
   border-bottom-color: var(--tier-10);
 }
-.pd-faq-more-link span {
+:where(html:not(.lander-legacy)) .pd-faq-more-link span {
   display: inline-block;
   margin-left: calc(var(--base) * 0.18);
   transition: transform 0.2s ease;
 }
-.pd-faq-more-link:hover span {
+:where(html:not(.lander-legacy)) .pd-faq-more-link:hover span {
   transform: translateX(3px);
 }
 
 /* ── 08 · PATH TO PURCHASE (per-SKU flavor color flood, inline-styled) ──── */
-.pd-ptp {
+:where(html:not(.lander-legacy)) .pd-ptp {
   color: var(--cream);
   padding: calc(var(--base) * 1.6) 0;
   /* background set inline via product.color per-SKU */
 }
-.pd-ptp-inner {
+:where(html:not(.lander-legacy)) .pd-ptp-inner {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: calc(var(--base) * 1.2);
   align-items: center;
 }
-.pd-ptp-headline {
+:where(html:not(.lander-legacy)) .pd-ptp-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.4);
@@ -904,13 +924,13 @@
 /*   line 2 (flavor name)    — natural wrap, allowed to break onto 1–2 lines */
 /*                             for longer flavors (e.g. "Strawberry          */
 /*                             Watermelon", "Blueberry Pomegranate").        */
-.pd-ptp-line-1 {
+:where(html:not(.lander-legacy)) .pd-ptp-line-1 {
   white-space: nowrap;
 }
-.pd-ptp-line-2 {
+:where(html:not(.lander-legacy)) .pd-ptp-line-2 {
   display: inline;
 }
-.pd-ptp-body {
+:where(html:not(.lander-legacy)) .pd-ptp-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
@@ -918,7 +938,7 @@
   color: rgba(254, 251, 224, 0.85);
   max-width: 40ch;
 }
-.pd-ptp-ctas {
+:where(html:not(.lander-legacy)) .pd-ptp-ctas {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.3);
@@ -928,8 +948,8 @@
 
 /* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .pd-hero-grid { grid-template-columns: 1fr; gap: calc(var(--base) * 0.8); }
-  .pd-hero-can { max-width: calc(var(--base) * 10); margin: 0 auto; }
+  :where(html:not(.lander-legacy)) .pd-hero-grid { grid-template-columns: 1fr; gap: calc(var(--base) * 0.8); }
+  :where(html:not(.lander-legacy)) .pd-hero-can { max-width: calc(var(--base) * 10); margin: 0 auto; }
   /* On mobile the grid collapses to one column. The gallery wrapper is
      width: fit-content (base style), so it shrink-wraps to the can's mobile
      max-width (10base). margin: 0 auto re-centers that shrink-wrapped unit
@@ -937,52 +957,236 @@
      centered as a unit on phones. The desktop alignment fix (thumb-strip
      flush-left with can) is preserved because both still share a left edge
      within the now-centered gallery wrapper. */
-  .pd-hero-gallery { margin: 0 auto; }
-  .pd-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  :where(html:not(.lander-legacy)) .pd-hero-gallery { margin: 0 auto; }
+  :where(html:not(.lander-legacy)) .pd-stats-grid { grid-template-columns: repeat(2, 1fr); }
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis replaces
      grid-template-columns. Original: .pd-related-grid { grid-template-columns: repeat(3, 1fr); } */
-  .pd-related-card { flex-basis: calc((100% - 2 * (var(--base) * 0.4)) / 3); }
-  /* section is a flex row on desktop (space-evenly). On tablet
+  :where(html:not(.lander-legacy)) .pd-related-card { flex-basis: calc((100% - 2 * (var(--base) * 0.4)) / 3); }
+  /* Cannabinoid section is a flex row on desktop (space-evenly). On tablet
      and below it stacks: column direction, items centered, comfortable
      vertical gap. The icon, lockup, and copy still appear in the same
      reading order, just stacked instead of distributed horizontally. */
-  .pd-variant-grid {
+  :where(html:not(.lander-legacy)) .pd-cannabinoid-grid {
     flex-direction: column;
     align-items: center;
     gap: calc(var(--base) * 0.7);
   }
-  .pd-variant-right { text-align: center; align-items: center; }
-  .pd-ptp-inner { grid-template-columns: 1fr; }
-  .pd-ptp-ctas { justify-self: start; flex-direction: row; }
+  :where(html:not(.lander-legacy)) .pd-cannabinoid-right { text-align: center; align-items: center; }
+  :where(html:not(.lander-legacy)) .pd-ptp-inner { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .pd-ptp-ctas { justify-self: start; flex-direction: row; }
 }
 @media (max-width: 980px) {
-  .pd-inside-trifecta {
+  :where(html:not(.lander-legacy)) .pd-inside-trifecta {
     grid-template-columns: 1fr;
     gap: calc(var(--base) * 1.2);
   }
-  .pd-inside-col-left,
-  .pd-inside-col-right {
+  :where(html:not(.lander-legacy)) .pd-inside-col-left,
+  :where(html:not(.lander-legacy)) .pd-inside-col-right {
     text-align: left;
     align-items: flex-start;
   }
-  .pd-inside-ing { max-width: none; }
-  .pd-inside-center { order: -1; }
+  :where(html:not(.lander-legacy)) .pd-inside-ing { max-width: none; }
+  :where(html:not(.lander-legacy)) .pd-inside-center { order: -1; }
 }
 @media (max-width: 768px) {
-  .pd-section-headline { font-size: calc(var(--base) * 1.0); }
-  .pd-ptp-headline { font-size: calc(var(--base) * 1.0); }
-  .pd-inside-headline { font-size: calc(var(--base) * 1.35); }
+  :where(html:not(.lander-legacy)) .pd-section-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .pd-ptp-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .pd-inside-headline { font-size: calc(var(--base) * 1.35); }
+  /* S04 mobile: match the reworked home "What's Inside" — flanking layout with
+     the can centered, and each blurb collapsed into a tap-to-open accordion
+     (.pd-inside-ing-name button toggles .pd-inside-ing--open; state in tsx). */
+  :where(html:not(.lander-legacy)) .pd-inside-trifecta {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: calc(var(--base) * 0.35);
+    align-items: center;
+  }
+  :where(html:not(.lander-legacy)) .pd-inside-center { order: 0; }
+  :where(html:not(.lander-legacy)) .pd-inside-can { max-width: calc(var(--base) * 4.82); }
+  :where(html:not(.lander-legacy)) .pd-ingredients .container { gap: calc(var(--base) * 0.8); }
+  :where(html:not(.lander-legacy)) .pd-inside-col { gap: calc(var(--base) * 0.5); }
+  :where(html:not(.lander-legacy)) .pd-inside-col-left,
+  :where(html:not(.lander-legacy)) .pd-inside-col-right { text-align: center; align-items: center; }
+  :where(html:not(.lander-legacy)) .pd-inside-ing { max-width: none; gap: calc(var(--base) * 0.15); }
+  :where(html:not(.lander-legacy)) .pd-inside-ing-name { cursor: pointer; font-size: calc(var(--base) * 0.34); }
+  :where(html:not(.lander-legacy)) .pd-inside-ing-name::after {
+    content: "+";
+    display: block;
+    margin-top: calc(var(--base) * 0.1);
+    text-align: center;
+    font-size: 1.725em;
+    line-height: 1;
+    font-weight: 700;
+    color: #E0AD2C;
+    animation: pd-inside-plus-bounce 0.9s ease-in-out infinite;
+  }
+  :where(html:not(.lander-legacy)) .pd-inside-col-left  .pd-inside-ing:nth-child(1) .pd-inside-ing-name::after { animation-duration: 0.82s; animation-delay: -0.10s; }
+  :where(html:not(.lander-legacy)) .pd-inside-col-left  .pd-inside-ing:nth-child(2) .pd-inside-ing-name::after { animation-duration: 1.06s; animation-delay: -0.55s; }
+  :where(html:not(.lander-legacy)) .pd-inside-col-left  .pd-inside-ing:nth-child(3) .pd-inside-ing-name::after { animation-duration: 0.94s; animation-delay: -0.30s; }
+  :where(html:not(.lander-legacy)) .pd-inside-col-left  .pd-inside-ing:nth-child(4) .pd-inside-ing-name::after { animation-duration: 1.14s; animation-delay: -0.72s; }
+  :where(html:not(.lander-legacy)) .pd-inside-col-right .pd-inside-ing:nth-child(1) .pd-inside-ing-name::after { animation-duration: 0.88s; animation-delay: -0.42s; }
+  :where(html:not(.lander-legacy)) .pd-inside-col-right .pd-inside-ing:nth-child(2) .pd-inside-ing-name::after { animation-duration: 1.00s; animation-delay: -0.18s; }
+  :where(html:not(.lander-legacy)) .pd-inside-col-right .pd-inside-ing:nth-child(3) .pd-inside-ing-name::after { animation-duration: 0.78s; animation-delay: -0.63s; }
+  :where(html:not(.lander-legacy)) .pd-inside-col-right .pd-inside-ing:nth-child(4) .pd-inside-ing-name::after { animation-duration: 1.10s; animation-delay: -0.25s; }
+  :where(html:not(.lander-legacy)) .pd-inside-ing--open .pd-inside-ing-name::after { content: "\2212"; }
+  :where(html:not(.lander-legacy)) .pd-inside-ing-desc {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.28s ease, opacity 0.2s ease;
+  }
+  :where(html:not(.lander-legacy)) .pd-inside-ing--open .pd-inside-ing-desc {
+    max-height: calc(var(--base) * 9);
+    opacity: 1;
+  }
+  /* S03 mobile: related-flavor cans +20% (75% -> 90% of frame), matching products. */
+  :where(html:not(.lander-legacy)) .pd-related-can img { width: 90%; height: 90%; }
+  /* S02 mobile — merged stat strip. Base PDP: 12oz focal stat centered on
+     its own line, three badges in a full-width row beneath (Option D). Variant
+     PDP: 12oz + the +30mg cannabinoid cluster share the top line (split by a
+     hairline), the three effect lines collapse behind a bouncing "+" (reusing
+     the "What's Inside" pd-inside-plus-bounce architecture), and the badge row
+     sits below. The standalone .pd-cannabinoid band is hidden on mobile — its
+     content lives here now. 12oz size is painted per context in the route
+     (base*1.5 base / base*0.92 variant); see render12ozStatBlock call. */
+  :where(html:not(.lander-legacy)) .pd-cannabinoid { display: none; }
+  /* Reclaim side space in the flavor band on mobile — it's a full-bleed color
+     block and doesn't need the full site gutter, so content fills the width. */
+  :where(html:not(.lander-legacy)) .pd-stats .container {
+    padding-left: calc(var(--base) * 0.55);
+    padding-right: calc(var(--base) * 0.55);
+  }
+  :where(html:not(.lander-legacy)) .pd-stats-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--base) * 0.28);
+    justify-content: flex-start;
+    /* Cap + center the whole block so it stays cohesive across the mobile
+       range (375–768px) instead of spreading edge-to-edge at the wider end.
+       Both rows span this same width, so their left/right bounds line up. */
+    max-width: calc(var(--base) * 15);
+    width: 100%;
+    margin-inline: auto;
+  }
+  :where(html:not(.lander-legacy)) .pd-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--base) * 0.3);
+  }
+  :where(html:not(.lander-legacy)) .pd-claim-row {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(var(--base) * 0.2);
+  }
+  :where(html:not(.lander-legacy)) .pd-claim {
+    justify-content: center;
+    --claim-icon-size: calc(var(--base) * 0.78);
+    --claim-text-size: calc(var(--base) * 0.6);
+  }
+  /* Variant: split the top line — 12oz left, cannabinoid cluster right. */
+  :where(html:not(.lander-legacy)) .pd-stats-grid--variant .pd-stat-top { justify-content: space-between; flex-wrap: wrap; row-gap: calc(var(--base) * 0.3); }
+  :where(html:not(.lander-legacy)) .pd-stat-cb {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--base) * 0.22);
+    border-left: 1px solid rgba(254, 251, 224, 0.22);
+    padding-left: calc(var(--base) * 0.22);
+  }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-icon {
+    width: clamp(calc(var(--base) * 1.7), 18vw, calc(var(--base) * 2.6));
+    height: clamp(calc(var(--base) * 1.7), 18vw, calc(var(--base) * 2.6));
+    flex-shrink: 0;
+    display: block;
+  }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-cluster {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--base) * 0.06);
+  }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-lockrow {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(calc(var(--base) * 0.22), 2.2vw, calc(var(--base) * 0.42));
+  }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-lockup { line-height: 0; }
+  /* The "+" reveal affordance sits in the open space to the right of the
+     cannabinoid word (CBN/CBG/THCV). Cream, bouncing (reused What's-Inside
+     keyframe); flips to "−" when open. */
+  :where(html:not(.lander-legacy)) .pd-stat-cb-toggle {
+    background: none;
+    border: 0;
+    padding: calc(var(--base) * 0.12);
+    margin: calc(var(--base) * -0.12) calc(var(--base) * -0.12)
+      calc(var(--base) * -0.06) calc(var(--base) * -0.12);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-toggle::after {
+    content: "+";
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: clamp(calc(var(--base) * 0.52), 5vw, calc(var(--base) * 0.75));
+    line-height: 1;
+    color: var(--cream);
+    animation: pd-inside-plus-bounce 0.92s ease-in-out infinite;
+  }
+  :where(html:not(.lander-legacy)) .pd-stats-grid.is-cb-open .pd-stat-cb-toggle::after { content: "\2212"; }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-bestfor {
+    font-family: 'Montserrat', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: calc(var(--base) * 0.34);
+    line-height: 1.15;
+    color: var(--cream);
+    max-width: calc(var(--base) * 4.6);
+  }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: calc(var(--base) * 0.12);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.22s ease;
+  }
+  :where(html:not(.lander-legacy)) .pd-stats-grid.is-cb-open .pd-stat-cb-detail {
+    max-height: calc(var(--base) * 8);
+    opacity: 1;
+  }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-body {
+    font-family: 'Montserrat', sans-serif;
+    font-size: calc(var(--base) * 0.27);
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgba(254, 251, 224, 0.9);
+    margin: 0;
+  }
+  /* S01 mobile: larger price; single full-width Add-to-Cart at the homepage
+     btn-xl scale (--base override) now that Find Near You is removed. */
+  :where(html:not(.lander-legacy)) .pd-price-amount { font-size: calc(var(--base) * 1.1); }
+  :where(html:not(.lander-legacy)) .pd-hero-ctas { flex-direction: column; width: 100%; }
+  :where(html:not(.lander-legacy)) .pd-hero-ctas .btn { width: 100%; text-align: center; --base: clamp(48px, 6vw, 75px); }
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis replaces
      grid-template-columns. Original: .pd-related-grid { grid-template-columns: repeat(2, 1fr); } */
-  .pd-related-card { flex-basis: calc((100% - (var(--base) * 0.4)) / 2); }
-  .pd-variant-grid { gap: calc(var(--base) * 0.55); }
-  .pd-variant-bestfor { font-size: calc(var(--base) * 0.42); }
+  :where(html:not(.lander-legacy)) .pd-related-card { flex-basis: calc((100% - (var(--base) * 0.4)) / 2); }
+  :where(html:not(.lander-legacy)) .pd-cannabinoid-grid { gap: calc(var(--base) * 0.55); }
+  :where(html:not(.lander-legacy)) .pd-cannabinoid-bestfor { font-size: calc(var(--base) * 0.42); }
 }
 @media (max-width: 520px) {
-  .pd-ptp-ctas { flex-direction: column; width: 100%; }
-  .pd-ptp-ctas .btn { width: 100%; text-align: center; }
-  .pd-hero-ctas { flex-direction: column; width: 100%; }
-  .pd-hero-ctas .btn { width: 100%; text-align: center; }
+  :where(html:not(.lander-legacy)) .pd-ptp-ctas { flex-direction: column; width: 100%; }
+  :where(html:not(.lander-legacy)) .pd-ptp-ctas .btn { width: 100%; text-align: center; }
+  :where(html:not(.lander-legacy)) .pd-hero-ctas { flex-direction: column; width: 100%; }
+  :where(html:not(.lander-legacy)) .pd-hero-ctas .btn { width: 100%; text-align: center; }
 }
 
 /* ── Shopify wiring: pack selector ──────────────────────────────────────── */
@@ -1001,14 +1205,14 @@
 /* background, so cream-on-color preserves contrast). The pack-name line  */
 /* keeps its existing near-black / cream treatment so the savings line    */
 /* reads as supporting metadata rather than a primary content tier.       */
-.pd-hero-pack {
+:where(html:not(.lander-legacy)) .pd-hero-pack {
   display: flex;
   gap: 0.5rem;
   margin: 0.75rem 0 calc(var(--base) * 0.55);
   flex-wrap: wrap;
   align-items: stretch;
 }
-.pd-pack-btn {
+:where(html:not(.lander-legacy)) .pd-pack-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1022,12 +1226,12 @@
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
-.pd-pack-btn-name {
+:where(html:not(.lander-legacy)) .pd-pack-btn-name {
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
-.pd-pack-btn-savings {
+:where(html:not(.lander-legacy)) .pd-pack-btn-savings {
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -1035,14 +1239,61 @@
   color: var(--flavor-color, #1a1a1a);
   line-height: 1;
 }
-.pd-pack-btn:hover {
+:where(html:not(.lander-legacy)) .pd-pack-btn:hover {
   border-color: rgba(26, 26, 26, 0.5);
 }
-.pd-pack-btn.is-selected {
+:where(html:not(.lander-legacy)) .pd-pack-btn.is-selected {
   background: var(--flavor-color, #1a1a1a);
   border-color: var(--flavor-color, #1a1a1a);
   color: #fefbe0;
 }
-.pd-pack-btn.is-selected .pd-pack-btn-savings {
+:where(html:not(.lander-legacy)) .pd-pack-btn.is-selected .pd-pack-btn-savings {
   color: #fefbe0;
+}
+
+@keyframes pd-inside-plus-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html:not(.lander-legacy)) .pd-inside-ing-name::after { animation: none; }
+  :where(html:not(.lander-legacy)) .pd-stat-cb-toggle::after { animation: none; }
+}
+
+/* Sale price (lib/sale.ts) */
+:where(html:not(.lander-legacy)) .pd-hero-price { flex-wrap: wrap; }
+:where(html:not(.lander-legacy)) .pd-price-was {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.42);
+  font-weight: 600;
+  color: var(--text-faint);
+}
+:where(html:not(.lander-legacy)) .pd-price-sale {
+  flex-basis: 100%;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.26);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-accent);
+}
+
+/* Sale: struck list price + sale price on every pack button. */
+:where(html:not(.lander-legacy)) .pd-pack-btn-sale {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+:where(html:not(.lander-legacy)) .pd-pack-btn-sale s { font-weight: 500; opacity: 0.6; }
+:where(html:not(.lander-legacy)) .pd-pack-btn-sale b { font-weight: 800; }
+
+/* BLACK FRIDAY MEGA SALE line (Nov 27): under the price, 30mg + 60mg only. */
+:where(html:not(.lander-legacy)) .pd-mega-line {
+  margin: calc(var(--base) * -0.3) 0 calc(var(--base) * 0.4);
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.3);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--plum);
 }

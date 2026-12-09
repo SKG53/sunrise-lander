@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
-import "./about.css";
+import { SiteHeader } from "@/legacy/components/SiteHeader";
+import { SiteFooter } from "@/legacy/components/SiteFooter";
+import "@/legacy/routes/about.css";
 
 export const Route = createFileRoute("/neverpull/about")({
   component: AboutPage,

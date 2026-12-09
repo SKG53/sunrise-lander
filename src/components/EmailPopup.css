@@ -1,0 +1,35 @@
+/* EMAIL POPUP (EmailPopup.tsx). Uses the sale popup's card, backdrop, close
+   and red pill button (SalePopup.css); these rules add the title and form. */
+.email-pop-card { max-width: calc(var(--base) * 8.5); }
+.sale-pop-card .email-pop-title {
+  margin: 6px 0 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--near-black);
+}
+.email-pop-form { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.email-pop-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 20px;
+  border: 1.5px solid var(--near-black);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--near-black);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px; /* 16px keeps iPhone from zooming into the field */
+  text-align: center;
+}
+.email-pop-input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sale-pop-cta.email-pop-btn,
+.sale-pop-cta.email-pop-done { border: 0; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+.email-pop-btn:disabled { opacity: 0.7; cursor: default; }
+.sale-pop-card .email-pop-success { margin: 0 0 18px; font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--near-black); }
+.sale-pop-card .email-pop-error { margin: 0; font-size: 13px; font-weight: 600; color: var(--tier-10); }
+@media (max-width: 520px) {
+  .sale-pop-card .email-pop-title { font-size: 24px; margin-bottom: 18px; }
+}

@@ -5,7 +5,7 @@
    ========================================================================== */
 
 /* ── EYEBROW (reusable across sections) ─────────────────────────────────── */
-.c-eyebrow {
+:where(html:not(.lander-legacy)) .c-eyebrow {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.24);
   font-weight: 800;
@@ -20,7 +20,7 @@
 /* Giant color-flood page title. Tier-60 deep purple — quieter register  */
 /* for the sign-off/reach-us page; completes the tier color cycle across */
 /* the four subpage heroes (tier-5 → tier-10 → tier-30 → tier-60).       */
-.c-pagehero {
+:where(html:not(.lander-legacy)) .c-pagehero {
   background: var(--tier-60);
   /* 75% of original vertical size — min-height 50vh→37.5vh + padding-block
      2×base→1.5×base. Flex centering preserves text position; banner copy
@@ -31,7 +31,7 @@
   justify-content: center;
   padding: calc(var(--base) * 1.5) calc(var(--base) * 1);
 }
-.c-pagehero-title {
+:where(html:not(.lander-legacy)) .c-pagehero-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: clamp(calc(var(--base) * 1.5), 9vw, calc(var(--base) * 4.2));
@@ -42,32 +42,32 @@
   color: var(--cream);
   margin: 0;
 }
-.c-pagehero-title span {
+:where(html:not(.lander-legacy)) .c-pagehero-title span {
   opacity: 0;
   animation: pagehero-char-in 0.05s ease-out forwards;
 }
-.c-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
-.c-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
-.c-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
-.c-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
-.c-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
-.c-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
-.c-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
+:where(html:not(.lander-legacy)) .c-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
+:where(html:not(.lander-legacy)) .c-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
+:where(html:not(.lander-legacy)) .c-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
+:where(html:not(.lander-legacy)) .c-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
+:where(html:not(.lander-legacy)) .c-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
+:where(html:not(.lander-legacy)) .c-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
+:where(html:not(.lander-legacy)) .c-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
 @keyframes pagehero-char-in {
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .c-pagehero-title span { opacity: 1; animation: none; }
+  :where(html:not(.lander-legacy)) .c-pagehero-title span { opacity: 1; animation: none; }
 }
 
 /* ── 02 · HERO ──────────────────────────────────────────────────────────── */
-.c-hero {
+:where(html:not(.lander-legacy)) .c-hero {
   padding: calc(var(--base) * 2.2) 0 calc(var(--base) * 1.6);
 }
-.c-hero-inner {
+:where(html:not(.lander-legacy)) .c-hero-inner {
   text-align: center;
 }
-.c-hero-headline {
+:where(html:not(.lander-legacy)) .c-hero-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.5);
@@ -79,13 +79,13 @@
   max-width: 18ch;
 }
 /* Voice Guide v5: accent line "Give us a buzz" — italic, bold, matches S01 bg */
-.c-hero-headline .accent-italic {
+:where(html:not(.lander-legacy)) .c-hero-headline .accent-italic {
   font-style: italic;
   font-weight: 900;
   color: var(--tier-60);
   font-size: 1em;
 }
-.c-hero-body {
+:where(html:not(.lander-legacy)) .c-hero-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.42);
   font-weight: 400;
@@ -97,21 +97,21 @@
 }
 
 /* ── 03 · FORM ──────────────────────────────────────────────────────────── */
-.c-form-section {
+:where(html:not(.lander-legacy)) .c-form-section {
   padding: calc(var(--base) * 1.8) 0 calc(var(--base) * 2.0);
 }
-.c-form-grid {
+:where(html:not(.lander-legacy)) .c-form-grid {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: calc(var(--base) * 1.2);
   align-items: start;
 }
-.c-form-side {
+:where(html:not(.lander-legacy)) .c-form-side {
   padding-top: calc(var(--base) * 0.2);
   position: sticky;
   top: calc(var(--base) * 2.0);
 }
-.c-form-headline {
+:where(html:not(.lander-legacy)) .c-form-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.0);
@@ -122,8 +122,8 @@
   margin-bottom: calc(var(--base) * 0.5);
   max-width: 14ch;
 }
-.c-form-headline .accent { color: var(--tier-60); }
-.c-form-sub {
+:where(html:not(.lander-legacy)) .c-form-headline .accent { color: var(--tier-60); }
+:where(html:not(.lander-legacy)) .c-form-sub {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.36);
   font-weight: 400;
@@ -131,25 +131,25 @@
   color: var(--text-body);
   max-width: 38ch;
 }
-.c-form-card {
+:where(html:not(.lander-legacy)) .c-form-card {
   background: #FAF6D6;
   border: 1px solid var(--warm-gray-faint);
   border-radius: 8px;
   padding: calc(var(--base) * 0.9) calc(var(--base) * 0.9);
 }
-.c-form { display: flex; flex-direction: column; gap: calc(var(--base) * 0.55); }
-.c-form-row { display: block; }
-.c-form-row-split {
+:where(html:not(.lander-legacy)) .c-form { display: flex; flex-direction: column; gap: calc(var(--base) * 0.55); }
+:where(html:not(.lander-legacy)) .c-form-row { display: block; }
+:where(html:not(.lander-legacy)) .c-form-row-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: calc(var(--base) * 0.45);
 }
-.c-field {
+:where(html:not(.lander-legacy)) .c-field {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.16);
 }
-.c-field-label {
+:where(html:not(.lander-legacy)) .c-field-label {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.22);
   font-weight: 800;
@@ -157,9 +157,9 @@
   text-transform: uppercase;
   color: var(--text-secondary);
 }
-.c-input,
-.c-select,
-.c-textarea {
+:where(html:not(.lander-legacy)) .c-input,
+:where(html:not(.lander-legacy)) .c-select,
+:where(html:not(.lander-legacy)) .c-textarea {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.34);
   font-weight: 500;
@@ -174,23 +174,23 @@
   width: 100%;
   min-width: 0;
 }
-.c-textarea {
+:where(html:not(.lander-legacy)) .c-textarea {
   resize: vertical;
   min-height: calc(var(--base) * 3.8);
   font-family: 'Montserrat', sans-serif;
 }
-.c-input:focus,
-.c-select:focus,
-.c-textarea:focus {
+:where(html:not(.lander-legacy)) .c-input:focus,
+:where(html:not(.lander-legacy)) .c-select:focus,
+:where(html:not(.lander-legacy)) .c-textarea:focus {
   border-color: var(--tier-10);
   box-shadow: 0 0 0 3px rgba(204, 31, 57, 0.15);
 }
 /* Error state — matches brand red (tier-10) and voice-guide-compliant inline copy */
-.c-input-error {
+:where(html:not(.lander-legacy)) .c-input-error {
   border-color: var(--tier-10);
   box-shadow: 0 0 0 3px rgba(204, 31, 57, 0.12);
 }
-.c-field-error {
+:where(html:not(.lander-legacy)) .c-field-error {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.22);
   font-weight: 700;
@@ -199,7 +199,7 @@
   margin-top: calc(var(--base) * 0.04);
   line-height: 1.3;
 }
-.c-select {
+:where(html:not(.lander-legacy)) .c-select {
   appearance: none;
   -webkit-appearance: none;
   padding-right: calc(var(--base) * 0.9);
@@ -208,14 +208,14 @@
   background-position: right calc(var(--base) * 0.36) center;
   background-color: var(--cream);
 }
-.c-form-submit {
+:where(html:not(.lander-legacy)) .c-form-submit {
   display: flex;
   align-items: center;
   gap: calc(var(--base) * 0.45);
   margin-top: calc(var(--base) * 0.3);
   flex-wrap: wrap;
 }
-.c-form-note {
+:where(html:not(.lander-legacy)) .c-form-note {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.22);
   font-weight: 500;
@@ -224,14 +224,14 @@
 }
 
 /* ── SUCCESS STATE ──────────────────────────────────────────────────────── */
-.c-success {
+:where(html:not(.lander-legacy)) .c-success {
   padding: calc(var(--base) * 0.4) 0;
   min-height: calc(var(--base) * 7);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-.c-success-eyebrow {
+:where(html:not(.lander-legacy)) .c-success-eyebrow {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.24);
   font-weight: 800;
@@ -240,7 +240,7 @@
   color: var(--green-accent);
   margin-bottom: calc(var(--base) * 0.3);
 }
-.c-success-headline {
+:where(html:not(.lander-legacy)) .c-success-headline {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.9);
   font-weight: 900;
@@ -250,7 +250,7 @@
   color: var(--near-black);
   margin-bottom: calc(var(--base) * 0.4);
 }
-.c-success-body {
+:where(html:not(.lander-legacy)) .c-success-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.38);
   font-weight: 400;
@@ -259,7 +259,7 @@
   margin-bottom: calc(var(--base) * 0.7);
   max-width: 40ch;
 }
-.c-success-ctas {
+:where(html:not(.lander-legacy)) .c-success-ctas {
   display: flex;
   gap: calc(var(--base) * 0.3);
   flex-wrap: wrap;
@@ -272,14 +272,14 @@
 /* old standalone .c-direct-head wrapper still exists (semantic anchor for  */
 /* the headline) but loses its bottom margin since it no longer sits above  */
 /* the grid.                                                                */
-.c-direct {
+:where(html:not(.lander-legacy)) .c-direct {
   padding: calc(var(--base) * 1.2) 0 calc(var(--base) * 1.4);
 }
-.c-direct-head {
+:where(html:not(.lander-legacy)) .c-direct-head {
   max-width: 100%;
   margin-bottom: 0;
 }
-.c-direct-headline {
+:where(html:not(.lander-legacy)) .c-direct-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.0);
@@ -288,19 +288,19 @@
   text-transform: uppercase;
   color: var(--near-black);
 }
-.c-direct-headline .accent { color: var(--tier-60); }
-.c-direct-grid {
+:where(html:not(.lander-legacy)) .c-direct-headline .accent { color: var(--tier-60); }
+:where(html:not(.lander-legacy)) .c-direct-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: calc(var(--base) * 0.6);
   align-items: start;
 }
-.c-direct-card {
+:where(html:not(.lander-legacy)) .c-direct-card {
   background: var(--cream);
   border-top: 2px solid var(--gold);
   padding: calc(var(--base) * 0.7) 0 0;
 }
-.c-direct-label {
+:where(html:not(.lander-legacy)) .c-direct-label {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.22);
   font-weight: 800;
@@ -309,7 +309,7 @@
   color: var(--gold);
   margin-bottom: calc(var(--base) * 0.28);
 }
-.c-direct-value {
+:where(html:not(.lander-legacy)) .c-direct-value {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.44);
   font-weight: 800;
@@ -319,22 +319,22 @@
   margin-bottom: calc(var(--base) * 0.32);
   word-break: break-word;
 }
-.c-direct-value-block {
+:where(html:not(.lander-legacy)) .c-direct-value-block {
   font-weight: 600;
   font-size: calc(var(--base) * 0.38);
   line-height: 1.45;
   text-transform: none;
 }
-.c-direct-value a { color: var(--near-black); border-bottom: 1.5px solid var(--near-black); }
-.c-direct-value a:hover { color: var(--tier-10); border-bottom-color: var(--tier-10); }
-.c-direct-note {
+:where(html:not(.lander-legacy)) .c-direct-value a { color: var(--near-black); border-bottom: 1.5px solid var(--near-black); }
+:where(html:not(.lander-legacy)) .c-direct-value a:hover { color: var(--tier-10); border-bottom-color: var(--tier-10); }
+:where(html:not(.lander-legacy)) .c-direct-note {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.32);
   font-weight: 400;
   line-height: 1.5;
   color: var(--text-body);
 }
-.c-direct-note strong { font-weight: 700; color: var(--near-black); }
+:where(html:not(.lander-legacy)) .c-direct-note strong { font-weight: 700; color: var(--near-black); }
 
 /* ── 05 · FOLLOW ALONG (tier-60 flood) ──────────────────────────────────── */
 /* Matches the site-wide closer-color-flood pattern but uses tier-60 to    */
@@ -345,15 +345,15 @@
 /* channels; on a color flood the tiles drop any card background and rely */
 /* on a cream top-rule + cream text hierarchy for readability. Icons      */
 /* render in cream via currentColor. */
-.c-social {
+:where(html:not(.lander-legacy)) .c-social {
   background: var(--tier-60);
   color: var(--cream);
   padding: calc(var(--base) * 1.6) 0 calc(var(--base) * 1.8);
 }
-.c-social-head {
+:where(html:not(.lander-legacy)) .c-social-head {
   margin-bottom: calc(var(--base) * 1.0);
 }
-.c-social-headline {
+:where(html:not(.lander-legacy)) .c-social-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.4);
@@ -363,26 +363,26 @@
   color: var(--cream);
   margin: 0;
 }
-.c-social-grid {
+:where(html:not(.lander-legacy)) .c-social-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: calc(var(--base) * 0.6);
 }
-.c-social-card {
+:where(html:not(.lander-legacy)) .c-social-card {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: calc(var(--base) * 0.32);
   color: var(--cream);
 }
-.c-social-icon {
+:where(html:not(.lander-legacy)) .c-social-icon {
   width: calc(var(--base) * 0.7);
   height: calc(var(--base) * 0.7);
   color: var(--cream);
   flex-shrink: 0;
   display: block;
 }
-.c-social-handle {
+:where(html:not(.lander-legacy)) .c-social-handle {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.44);
   font-weight: 800;
@@ -395,53 +395,53 @@
   display: inline-block;
   transition: color 160ms, border-color 160ms;
 }
-.c-social-handle:hover {
+:where(html:not(.lander-legacy)) .c-social-handle:hover {
   color: #F2D480; /* Heartland cream-gold — same on-color accent used elsewhere */
   border-bottom-color: #F2D480;
 }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .c-form-grid { grid-template-columns: 1fr; }
-  .c-form-side { position: static; top: auto; }
+  :where(html:not(.lander-legacy)) .c-form-grid { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .c-form-side { position: static; top: auto; }
   /* Direct grid collapses to: headline full-width row, then 2 cards split  */
   /* the row below. Old :last-child rule no longer applies — there are now  */
   /* only 2 cards plus the headline cell.                                   */
-  .c-direct-grid {
+  :where(html:not(.lander-legacy)) .c-direct-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .c-direct-grid .c-direct-head {
+  :where(html:not(.lander-legacy)) .c-direct-grid .c-direct-head {
     grid-column: 1 / -1;
   }
-  .c-social-grid { grid-template-columns: 1fr 1fr; }
-  .c-social-grid .c-social-card:last-child {
+  :where(html:not(.lander-legacy)) .c-social-grid { grid-template-columns: 1fr 1fr; }
+  :where(html:not(.lander-legacy)) .c-social-grid .c-social-card:last-child {
     grid-column: 1 / -1;
   }
 }
 @media (max-width: 768px) {
-  .c-hero-headline { font-size: calc(var(--base) * 1.35); }
-  .c-form-headline { font-size: calc(var(--base) * 1.0); }
-  .c-direct-headline { font-size: calc(var(--base) * 1.0); }
-  .c-social-headline { font-size: calc(var(--base) * 1.0); }
-  .c-form-row-split { grid-template-columns: 1fr; }
-  .c-direct-grid { grid-template-columns: 1fr; }
-  .c-direct-grid .c-direct-head {
+  :where(html:not(.lander-legacy)) .c-hero-headline { font-size: calc(var(--base) * 1.35); }
+  :where(html:not(.lander-legacy)) .c-form-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .c-direct-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .c-social-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .c-form-row-split { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .c-direct-grid { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .c-direct-grid .c-direct-head {
     grid-column: auto;
   }
-  .c-social-grid { grid-template-columns: 1fr; }
-  .c-social-grid .c-social-card:last-child {
+  :where(html:not(.lander-legacy)) .c-social-grid { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .c-social-grid .c-social-card:last-child {
     grid-column: auto;
   }
-  .c-form-card {
+  :where(html:not(.lander-legacy)) .c-form-card {
     padding: calc(var(--base) * 0.7) calc(var(--base) * 0.65);
   }
-  .c-success-headline { font-size: calc(var(--base) * 0.8); }
+  :where(html:not(.lander-legacy)) .c-success-headline { font-size: calc(var(--base) * 0.8); }
 }
 @media (max-width: 520px) {
-  .c-form-submit { flex-direction: column; align-items: flex-start; gap: calc(var(--base) * 0.25); }
-  .c-form-submit .btn { width: 100%; text-align: center; }
-  .c-success-ctas { flex-direction: column; }
-  .c-success-ctas .btn { width: 100%; text-align: center; }
+  :where(html:not(.lander-legacy)) .c-form-submit { flex-direction: column; align-items: flex-start; gap: calc(var(--base) * 0.25); }
+  :where(html:not(.lander-legacy)) .c-form-submit .btn { width: 100%; text-align: center; }
+  :where(html:not(.lander-legacy)) .c-success-ctas { flex-direction: column; }
+  :where(html:not(.lander-legacy)) .c-success-ctas .btn { width: 100%; text-align: center; }
 }
 
 /* ==========================================================================
@@ -449,7 +449,7 @@
    ========================================================================== */
 
 /* Top heading: "LEARN MORE ABOUT" + SUNRISE wordmark on its own line */
-.es-top-heading {
+:where(html:not(.lander-legacy)) .es-top-heading {
   text-align: center;
   margin: calc(var(--base) * 1.2) 0 calc(var(--base) * 1) 0;
   display: flex;
@@ -457,7 +457,7 @@
   align-items: center;
   gap: calc(var(--base) * 0.3);
 }
-.es-top-heading-line1 {
+:where(html:not(.lander-legacy)) .es-top-heading-line1 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: clamp(calc(var(--base) * 0.9), 4.5vw, calc(var(--base) * 1.6));
@@ -466,13 +466,13 @@
   color: var(--near-black, #1A1A1A);
   line-height: 1;
 }
-.es-top-heading-wordmark {
+:where(html:not(.lander-legacy)) .es-top-heading-wordmark {
   display: inline-block;
   line-height: 0;
 }
 
 /* Secondary heading above product grid */
-.es-products-heading {
+:where(html:not(.lander-legacy)) .es-products-heading {
   text-align: center;
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
@@ -485,14 +485,14 @@
 }
 
 /* Centered success state for /event-signup */
-.es-success {
+:where(html:not(.lander-legacy)) .es-success {
   align-items: center;
   text-align: center;
 }
-.es-success-headline {
+:where(html:not(.lander-legacy)) .es-success-headline {
   margin-bottom: calc(var(--base) * 0.5);
 }
-.es-success-cta {
+:where(html:not(.lander-legacy)) .es-success-cta {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.42);
   font-weight: 800;
@@ -500,7 +500,7 @@
   text-transform: uppercase;
   color: var(--near-black);
 }
-.es-success-actions {
+:where(html:not(.lander-legacy)) .es-success-actions {
   display: flex;
   gap: calc(var(--base) * 0.6);
   justify-content: center;
@@ -509,7 +509,7 @@
 }
 
 /* Products container */
-.es-products {
+:where(html:not(.lander-legacy)) .es-products {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 1.5);
@@ -517,13 +517,13 @@
 }
 
 /* Each tier row: lockup left, 6-card grid right */
-.es-tier-row {
+:where(html:not(.lander-legacy)) .es-tier-row {
   display: grid;
   grid-template-columns: minmax(0, 8rem) 1fr;
   gap: calc(var(--base) * 1);
   align-items: start;
 }
-.es-tier-lockup-col {
+:where(html:not(.lander-legacy)) .es-tier-lockup-col {
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -534,7 +534,7 @@
   padding-top: calc(var(--base) * 3.5);
   min-height: calc(var(--base) * 8);
 }
-.es-tier-lockup {
+:where(html:not(.lander-legacy)) .es-tier-lockup {
   display: inline-block;
   line-height: 0;
   transform: rotate(-90deg);
@@ -543,23 +543,23 @@
 }
 
 /* Card grid — 3-up desktop, 2-up tablet, 1-up mobile */
-.es-card-grid {
+:where(html:not(.lander-legacy)) .es-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(var(--base) * 0.4);
 }
 @media (max-width: 900px) {
-  .es-tier-row { grid-template-columns: 1fr; }
-  .es-tier-lockup-col { padding-top: 0; min-height: 0; }
-  .es-tier-lockup { transform: none; }
-  .es-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(html:not(.lander-legacy)) .es-tier-row { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .es-tier-lockup-col { padding-top: 0; min-height: 0; }
+  :where(html:not(.lander-legacy)) .es-tier-lockup { transform: none; }
+  :where(html:not(.lander-legacy)) .es-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .es-card-grid { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .es-card-grid { grid-template-columns: 1fr; }
 }
 
 /* Card — mirrors .s03-card visual pattern */
-.es-card {
+:where(html:not(.lander-legacy)) .es-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -569,17 +569,17 @@
   overflow: hidden;
   transition: transform 180ms ease-out, box-shadow 180ms ease-out;
 }
-.es-card-link {
+:where(html:not(.lander-legacy)) .es-card-link {
   display: flex;
   flex-direction: column;
   text-decoration: none;
   color: inherit;
 }
-.es-card-link:hover {
+:where(html:not(.lander-legacy)) .es-card-link:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(26, 26, 26, 0.1);
 }
-.es-card-can {
+:where(html:not(.lander-legacy)) .es-card-can {
   position: relative;
   aspect-ratio: 3 / 4;
   display: flex;
@@ -588,14 +588,14 @@
   padding: calc(var(--base) * 0.3);
   overflow: hidden;
 }
-.es-card-can img {
+:where(html:not(.lander-legacy)) .es-card-can img {
   width: 75%;
   height: 75%;
   object-fit: contain;
   object-position: center;
   transform: translateY(calc(var(--base) * 0.18));
 }
-.es-card-tier {
+:where(html:not(.lander-legacy)) .es-card-tier {
   position: absolute;
   top: calc(var(--base) * 0.24);
   left: calc(var(--base) * 0.32);
@@ -603,7 +603,7 @@
   pointer-events: none;
   z-index: 2;
 }
-.es-card-variant {
+:where(html:not(.lander-legacy)) .es-card-cannabinoid {
   position: absolute;
   right: 0;
   bottom: calc(var(--base) * 0.15);
@@ -612,7 +612,7 @@
   pointer-events: none;
   z-index: 2;
 }
-.es-card-variant > * {
+:where(html:not(.lander-legacy)) .es-card-cannabinoid > * {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -621,7 +621,7 @@
   transform-origin: 0 100%;
   white-space: nowrap;
 }
-.es-card-meta {
+:where(html:not(.lander-legacy)) .es-card-meta {
   padding: calc(var(--base) * 0.32) calc(var(--base) * 0.32) calc(var(--base) * 0.4);
   background: var(--cream);
   display: flex;
@@ -630,13 +630,13 @@
   justify-content: space-between;
   gap: calc(var(--base) * 0.3);
 }
-.es-card-meta-text {
+:where(html:not(.lander-legacy)) .es-card-meta-text {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.08);
   min-width: 0;
 }
-.es-card-name {
+:where(html:not(.lander-legacy)) .es-card-name {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.33);
   font-weight: 900;
@@ -645,7 +645,7 @@
   color: var(--near-black);
   line-height: 1.2;
 }
-.es-card-descriptor {
+:where(html:not(.lander-legacy)) .es-card-descriptor {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.22);
   font-weight: 700;
@@ -654,7 +654,7 @@
 }
 
 /* Shop CTA — flavor-color pill in the card meta row (right of name/descriptor) */
-.es-card-shop {
+:where(html:not(.lander-legacy)) .es-card-shop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -669,18 +669,18 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
-.es-card-link:hover .es-card-shop {
+:where(html:not(.lander-legacy)) .es-card-link:hover .es-card-shop {
   filter: brightness(1.08);
 }
 
 /* Coming Soon — outlined pill in its own row between can and meta */
-.es-coming-soon-row {
+:where(html:not(.lander-legacy)) .es-coming-soon-row {
   background: var(--cream);
   display: flex;
   justify-content: center;
   padding: calc(var(--base) * 0.3) calc(var(--base) * 0.32) 0;
 }
-.es-coming-soon-badge {
+:where(html:not(.lander-legacy)) .es-coming-soon-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -695,4 +695,12 @@
   background: transparent;
   white-space: nowrap;
 }
-.es-card-coming-soon { cursor: default; }
+:where(html:not(.lander-legacy)) .es-card-coming-soon { cursor: default; }
+
+@media (max-width: 768px) {
+  /* Broad section-gap standardization (mobile) — see home.css. c-hero (S02) is
+     excluded. c-form-section keeps top:0 for a base*1.6 S02->S03 gap. */
+  :where(html:not(.lander-legacy)) .c-form-section { padding-top: 0; padding-bottom: calc(var(--base) * 0.8); }
+  :where(html:not(.lander-legacy)) .c-direct,
+  :where(html:not(.lander-legacy)) .c-social { padding-block: calc(var(--base) * 0.8); }
+}

@@ -44,9 +44,9 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
-import { storefrontApiRequest } from "../lib/shopify";
+import { SiteHeader } from "@/legacy/components/SiteHeader";
+import { SiteFooter } from "@/legacy/components/SiteFooter";
+import { storefrontApiRequest } from "@/legacy/lib/shopify";
 import { HERO_CANS } from "../lib/heroCans";
 import {
   render10mgLockup,
@@ -56,7 +56,7 @@ import {
   renderCBNLockup,
   renderTHCVLockup,
   getBasePx,
-} from "../lib/sunrise-components";
+} from "@/legacy/lib/sunrise-components";
 import "./tryfreecan.css";
 
 export const Route = createFileRoute("/neverpull/tryfreecan")({

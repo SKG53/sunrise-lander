@@ -34,7 +34,7 @@
 // "one use per customer" in Shopify.
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { renderWordmark, getBasePx } from "../lib/sunrise-components";
+import { renderWordmark, getBasePx } from "@/legacy/lib/sunrise-components";
 import "./SpinWheelV2.css";
 
 const STORAGE_KEY = "sunrise:spin-wheel-seen";

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import "./privacy-policy.css";
+import { THC_OFF } from "../lib/productsOff";
 
 export const Route = createFileRoute("/privacy-policy")({
   component: PrivacyPolicyPage,
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/privacy-policy")({
       },
     ],
     links: [
+      { rel: "canonical", href: "https://srbev.com/privacy-policy" },
     ],
   }),
 });
@@ -260,10 +262,12 @@ function PrivacyPolicyPage() {
                   </li>
                   <li>
                     <strong>Age Verification and Compliance.</strong> To
- verify your age at the point of entry, at checkout, and at
- delivery, and to comply with applicable,
- and consumer-protection laws.
- </li>
+                    verify your age at the point of entry, at checkout, and at
+                    {/* No THC (lib/productsOff.ts) */}
+                    {THC_OFF
+                      ? "delivery, and to comply with applicable hemp and consumer-protection laws."
+                      : "delivery, and to comply with applicable hemp, cannabis, and consumer-protection laws."}
+                  </li>
                   <li>
                     <strong>Marketing and Advertising.</strong> To send
                     marketing, advertising, and promotional communications by
@@ -492,7 +496,7 @@ function PrivacyPolicyPage() {
                   <strong>HELP</strong> or by contacting us at{" "}
                   <a href="mailto:hello@savorsunrise.com">hello@savorsunrise.com</a>
                   . For full SMS terms, see our{" "}
-                  <a href="/neverpull/sms-marketing-policy">SMS Marketing Policy</a>.
+                  <a href="/sms-marketing-policy">SMS Marketing Policy</a>.
                 </p>
 
                 <h3 className="pp-policy-heading">Children's Data</h3>

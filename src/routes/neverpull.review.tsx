@@ -23,10 +23,10 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
-import "./contact.css";
-import "./review.css";
+import { SiteHeader } from "@/legacy/components/SiteHeader";
+import { SiteFooter } from "@/legacy/components/SiteFooter";
+import "@/legacy/routes/contact.css";
+import "@/legacy/routes/review.css";
 
 export const Route = createFileRoute("/neverpull/review")({
   component: ReviewPage,

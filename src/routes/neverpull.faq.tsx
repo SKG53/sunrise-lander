@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { isValidElement, type ReactNode } from "react";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
-import "./faq.css";
+import { SiteHeader } from "@/legacy/components/SiteHeader";
+import { SiteFooter } from "@/legacy/components/SiteFooter";
+import "@/legacy/routes/faq.css";
 
 export const Route = createFileRoute("/neverpull/faq")({
   component: FAQPage,

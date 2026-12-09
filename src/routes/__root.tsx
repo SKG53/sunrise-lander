@@ -1,18 +1,33 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 import sunriseCss from "../styles/sunrise-shell.css?url";
+import cartDrawerCss from "../components/CartDrawer.css?url";
+import legacySunriseCss from "../legacy/styles/sunrise-shell.css?url";
 import { useCartSync } from "../hooks/useCartSync";
+import { AgeGate } from "../components/AgeGate";
+import { THC_OFF } from "../lib/productsOff";
 import { AnnouncementBar } from "../components/AnnouncementBar";
-import { SpinWheel } from "../components/SpinWheel";
+import { captureUtms, captureAdVisitor, captureSessionUtms, captureEmailVisitor } from "../lib/utms";
+import { setIdentityKx } from "../lib/identity";
+import { initSiteEvents } from "../lib/siteEvents";
+import { captureDealCode } from "../lib/dealWallet";
+import { EmailPopup } from "../components/EmailPopup";
+import { captureSaleChannel, legacyOffersPaused } from "../lib/sale";
+import { AnnouncementBar as LegacyAnnouncementBar } from "../legacy/components/AnnouncementBar";
+import { SpinWheel as LegacySpinWheel } from "../legacy/components/SpinWheel";
 import { isNewLinePath } from "../lib/newLines";
 
-// Sitewide Organization JSON-LD (schema.org). Minimal, factual fields only —
-// no postal address (the only address on file is the BIAB production entity,
-// which never appears consumer-facing), no logo or sameAs yet (added later
-// once a transparent logo and claimed social URLs exist). `<` is escaped so
-// the JSON can't break out of the inline <script> tag.
+// srbev.com (founder, Dec 8 2026): the cleaned savorsunrise.com with the
+// SUNRISE SELTZERS mark and the SUNRISE SELTZERS products. Public pages run on
+// the main site's code (same root behavior as savorsunrise.com's __root.tsx:
+// UTM capture, site events, ?code= / _kx handling, announcement bar, email
+// popup). The head stays srbev.com's own: site-wide noindex, its own GTM
+// container, JSON-LD without a url, no savorsunrise.com cookie script.
+// The hidden /neverpull test pages keep the lander's own bar, Spin & Save and
+// styles, exactly as before (LegacyChrome; parts under src/legacy/).
+
 // Lander JSON-LD: brand identity only. Intentionally declares NO `url` —
 // the lander must not assert a machine-readable relationship to the main site.
 const ORG_JSON_LD = JSON.stringify({
@@ -45,13 +60,18 @@ function NotFoundComponent() {
   );
 }
 
+// Hidden /neverpull pages load the lander's shell styles instead of the main
+// ones (and not the main cart drawer's), so they look exactly as before.
+const isLegacyPath = (p: string) => p === "/neverpull" || p.startsWith("/neverpull/");
+
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => {
+    const legacy = matches.some((m) => isLegacyPath(m.pathname));
+    return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      // Site-wide noindex: this is a burner presell lander for paid traffic —
-      // it must not be indexed or cross-associated with savorsunrise.com.
+      // Site-wide noindex (unchanged): srbev.com is not indexed.
       // (Meta's ad-preview scraper ignores robots, so OG link previews still work.)
       { name: "robots", content: "noindex, nofollow" },
       { title: "SUNRISE — Refresh the way the world drinks" },
@@ -72,8 +92,9 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: sunriseCss,
+        href: legacy ? legacySunriseCss : sunriseCss,
       },
+      ...(legacy ? [] : [{ rel: "stylesheet", href: cartDrawerCss }]),
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
@@ -85,15 +106,19 @@ export const Route = createRootRoute({
           "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NSC2C4CG');",
       },
     ],
-  }),
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  // Hidden /neverpull pages: class="lander-legacy" switches the page CSS to the
+  // lander's versions (scripts/scope-legacy-css.cjs).
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <html lang="en">
+    <html lang="en" className={isLegacyPath(pathname) ? "lander-legacy" : undefined}>
       <head>
         <HeadContent />
       </head>
@@ -117,15 +142,67 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+// ?code=CODE / ?deal=CODE (email + ad links) → deal wallet → the cart applies
+// it automatically (unknown codes ignored). `_kx` (Klaviyo email click) →
+// identity. Runs on EVERY navigation, not just full loads, then strips the
+// params through the router (review 2.5) so TanStack's cached search can't
+// re-add them on a later search-preserving navigation. Runs after the capture*
+// effects above, which still see `_kx` for the email-visitor flag.
+function useDealAndKlaviyoParams() {
+  const router = useRouter();
+  const searchStr = useRouterState({ select: (s) => s.location.searchStr });
+  useEffect(() => {
+    if (!searchStr) return;
+    // Sale (lib/sale.ts): ?code= of any sale pair, or utm_source=brevo /
+    // klaviyo / _kx, picks the channel's code pair. Runs before the early
+    // return below because a utm-only link still sets the channel.
+    captureSaleChannel(searchStr);
+    const q = new URLSearchParams(searchStr);
+    const code = q.get("code") ?? q.get("deal");
+    const kx = q.get("_kx");
+    if (!code && !kx && !q.has("deal")) return;
+    if (kx) setIdentityKx(kx);
+    // During the sale the wallet is ignored, so old codes aren't saved into it.
+    if (code && !legacyOffersPaused()) captureDealCode(code);
+    router.navigate({
+      to: ".",
+      replace: true,
+      search: ((prev: Record<string, unknown>) => ({ ...prev, code: undefined, deal: undefined, _kx: undefined })) as never,
+    });
+  }, [searchStr, router]);
+}
+
 function RootComponent() {
   useCartSync();
+  useEffect(() => {
+    captureUtms(); captureSessionUtms(); captureAdVisitor(); captureEmailVisitor();
+    initSiteEvents();
+  }, []);
+  useDealAndKlaviyoParams();
 
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  if (isLegacyPath(pathname)) {
+    return <LegacyChrome newLine={isNewLinePath(pathname)} />;
+  }
+
+  return (
+    <>
+      <AnnouncementBar />
+      <Outlet />
+      {/* No THC (lib/productsOff.ts): no age gate. */}
+      {!THC_OFF && <AgeGate />}
+      {/* Dec 7 2026 (founder): the popup is a simple email sign-up. */}
+      <EmailPopup />
+    </>
+  );
+}
+
+/** The lander's root, unchanged, for the hidden /neverpull pages. */
+function LegacyChrome({ newLine }: { newLine: boolean }) {
   // Option B cross-domain hand-off: once a visitor has actually spun the wheel
   // here (SpinWheel sets localStorage "sunrise:spin-done"), tag every outbound
   // savorsunrise.com link with ?ref=srbev at click time. The main site reads
   // that marker and suppresses its own Spin & Save for these visitors only.
-  // Capture-phase so the href is rewritten before navigation; decoupled from
-  // any single component so it covers all current and future main-site links.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       try {
@@ -146,17 +223,12 @@ function RootComponent() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  // New Lines test pages (/neverpull/newlines/*, lib/newLines.ts): no
-  // announcement bar or Spin & Save there, as on the main site. Decided from
-  // the router location, so it matches on the server and nothing flashes.
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const newLine = isNewLinePath(pathname);
-
   return (
     <>
-      {!newLine && <AnnouncementBar />}
+      {/* New Lines test pages: no announcement bar or Spin & Save there. */}
+      {!newLine && <LegacyAnnouncementBar />}
       <Outlet />
-      {!newLine && <SpinWheel />}
+      {!newLine && <LegacySpinWheel />}
     </>
   );
 }

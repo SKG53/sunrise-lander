@@ -1,0 +1,1048 @@
+/* ==========================================================================
+   SUNRISE — sunrise-shell.css
+   Global foundation: tokens, reset, typography scale, buttons, container,
+   site header, site footer, shared responsive breakpoints. Imported once
+   via __root.tsx. Per-route .css files add scoped styles only.
+   ========================================================================== */
+
+/* ── FONTS (site-wide) ──────────────────────────────────────────────────── */
+/* Montserrat is loaded via <link> in src/routes/__root.tsx — Lightning CSS
+   cannot resolve remote @import url() at build time. */
+
+/* ── TOKENS ─────────────────────────────────────────────────────────────── */
+:root {
+  --base-max: 50px;
+  --base: clamp(32px, 4vw, var(--base-max));
+  --container-max: 1250px;
+
+  --cream: #FEFBE0;
+  --gold: #C4922A;
+  --near-black: #1A1A1A;
+  --near-black-hover: #2D2418;
+  --warm-dark: #2D2418;
+  --text-body: #333333;
+  --text-secondary: #555555;
+  --text-faint: #999999;
+  --green-accent: #0B6134;
+  --warm-gray-faint: rgba(154, 148, 136, 0.18);
+  --warm-gray-light: #C8C4BA;
+
+  --tier-5: #DC7F27;
+  --tier-10: #CC1F39;
+  --tier-10-hover: #A81529;
+  --tier-30: #0A6034;
+  --tier-60: #2E1E3D;
+
+  --plum: #822665;
+
+  --section-pad-y: calc(var(--base) * 1.5);
+  --section-pad-x: calc(var(--base) * 1.2);
+  --gap-headline-body: calc(var(--base) * 0.4);
+  --gap-body-cta: calc(var(--base) * 0.5);
+
+  --btn-primary-bg: var(--tier-10);
+  --btn-primary-bg-hover: var(--tier-10-hover);
+  --btn-primary-color: var(--cream);
+}
+
+/* ── RESET + BASE ───────────────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  /* Defensive: any element that would overflow horizontally (e.g. a wide
+     grid item, a long unbreakable string, an image rendered larger than
+     its column) gets clipped at the viewport edge instead of pushing the
+     page wider than the viewport. Critical with the locked viewport meta
+     (width=1100) on phones — prevents the "empty right margin" effect
+     where horizontal overflow makes sections look narrower than the
+     visible viewport. clip > hidden because it doesn't change positioning
+     context or create an implicit scroll container.                       */
+  overflow-x: clip;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--cream);
+  color: var(--near-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+main { flex: 1; width: 100%; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--section-pad-x); }
+
+/* ── TYPE SCALE ─────────────────────────────────────────────────────────── */
+.type-headline       { font-size: calc(var(--base) * 1.0);  font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.1; }
+.type-section-sub    { font-size: calc(var(--base) * 0.5);  font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.2; }
+.type-subhead-intro  { font-size: calc(var(--base) * 0.4);  font-weight: 400; line-height: 1.5; color: var(--text-body); }
+.type-body           { font-size: calc(var(--base) * 0.37); font-weight: 400; line-height: 1.6; color: var(--text-body); }
+.type-paired-descriptor { font-size: calc(var(--base) * 0.36); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.type-detail         { font-size: calc(var(--base) * 0.28); font-weight: 500; letter-spacing: 0.03em; line-height: 1.5; color: var(--text-secondary); }
+.type-infused        { font-size: calc(var(--base) * 0.22); font-weight: 800; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-faint); }
+.type-accent-line    { font-size: calc(var(--base) * 0.4);  font-weight: 400; color: var(--text-body); line-height: 1.4; }
+.type-accent-line em { font-weight: 700; font-style: italic; color: var(--green-accent); }
+.type-nav            { font-size: calc(var(--base) * 0.25); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── BUTTONS ────────────────────────────────────────────────────────────── */
+/* Single site-wide button system. Two treatments × two contexts = four variants
+   (plus .btn-flavor for per-SKU PD). Hierarchy rule: solid variants are
+   HORIZONTALLY WIDER than ghost variants. Vertical size, font-size, typographic
+   treatment are identical across all. Width hierarchy holds regardless of text
+   content via min-width floors, so stacked button pairs always read "top wider
+   than bottom."
+
+   HOVER GESTURE — site-wide. Every .btn fills with --btn-wipe-fill via a
+   left-to-right clip-path wipe (400ms), text + arrow flip to --btn-hover-text
+   (200ms), arrow runs the dance animation (fade out at right, teleport to 75%
+   while invisible, slide back). Each variant declares its own wipe + hover-text
+   tokens to handle context inversion (cream on flooded sections, dark on cream
+   pages). Arrow is appended via ::after so any .btn gets it without JSX changes.
+   isolation: isolate contains the wipe pseudo at z-index: -1 — wipe paints
+   above the button's own background but below text content, no wrapping spans
+   needed. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--base) * 0.25);
+  padding: calc(var(--base) * 0.28) calc(var(--base) * 0.75);
+  border-radius: 9999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.27);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 200ms ease-out, border-color 200ms ease-out;
+}
+/* Wipe pseudo — fills button left-to-right on hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--btn-wipe-fill, transparent);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 400ms ease-out;
+  z-index: -1;
+}
+/* Arrow appended to every button — dances on hover.
+   `top` nudge: optical-center correction. .btn text is uppercase-only, so its
+   visual glyph center sits ~10% of em-height ABOVE the em-box center (no
+   descenders). The → glyph sits at em-box center, so flex `align-items: center`
+   leaves the arrow looking low next to caps text. -0.055×base shifts the arrow
+   up to match the cap visual center. (Tier-card pill uses -0.025×base because
+   its larger font-size makes the same proportional nudge a smaller absolute
+   value — do not unify these.)                                               */
+.btn::after {
+  content: "→";
+  display: inline-block;
+  font-size: 1.35em;
+  line-height: 1;
+  position: relative;
+  top: calc(var(--base) * -0.055);
+  transition: color 200ms ease-out;
+}
+.btn:hover { color: var(--btn-hover-text, currentColor); }
+.btn:hover::before { clip-path: inset(0 0 0 0); }
+.btn:hover::after { animation: btn-arrow-dance 400ms ease-out; }
+
+@keyframes btn-arrow-dance {
+  /* Use transform: translateX (paint-only) instead of margin-right (in-flow).
+     margin-right would change the arrow's flex-item width during the animation,
+     which forces the flex container to re-center the (label + arrow) group on
+     each frame, dragging the label leftward by a few pixels. translateX never
+     touches layout so the label stays exactly put — only the arrow moves.    */
+  0%   { transform: translateX(0);                        opacity: 1; }
+  25%  { transform: translateX(0);                        opacity: 0; }  /* fade out at original position */
+  26%  { transform: translateX(calc(var(--base) * -0.5)); opacity: 0; }  /* teleport leftward while invisible */
+  100% { transform: translateX(0);                        opacity: 1; }  /* slide + fade back to original */
+}
+
+/* SOLID — primary hierarchy. Wider horizontal padding + higher min-width floor.
+   Tier-10 red bg → cream wipe → hover text flips to tier-10. */
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
+  border: 2px solid var(--btn-primary-bg);
+  padding: calc(var(--base) * 0.26) calc(var(--base) * 1.0);
+  min-width: calc(var(--base) * 5.5);
+  --btn-wipe-fill: var(--cream);
+  --btn-hover-text: var(--btn-primary-bg);
+}
+/* GHOST — secondary hierarchy. Narrower padding + lower min-width floor.
+   Transparent bg with near-black border → near-black wipe → hover text cream. */
+.btn-secondary {
+  background: transparent; color: var(--near-black); border: 2px solid var(--near-black);
+  padding: calc(var(--base) * 0.26) calc(var(--base) * 0.73);
+  min-width: calc(var(--base) * 4.5);
+  --btn-wipe-fill: var(--near-black);
+  --btn-hover-text: var(--cream);
+}
+/* FLAVOR — per-SKU solid fill. Caller sets --flavor-color via inline style on
+   the button element (style={{ "--flavor-color": product.color }}). Used on
+   product detail Add-to-Cart CTA so the button reads the flavor identity of
+   the SKU. Falls back to --near-black if the var is absent.
+   Flavor-color bg → cream wipe → hover text flips to flavor-color. */
+.btn-flavor {
+  background: var(--flavor-color, var(--near-black));
+  color: var(--cream);
+  border: 2px solid var(--flavor-color, var(--near-black));
+  padding: calc(var(--base) * 0.26) calc(var(--base) * 1.0);
+  min-width: calc(var(--base) * 5.5);
+  --btn-wipe-fill: var(--cream);
+  --btn-hover-text: var(--flavor-color, var(--near-black));
+}
+/* ON-COLOR SOLID — cream fill (not white), band-color text via --on-color-text.
+   Cream bg → wipe with flood color → hover text flips to cream. Mirrors the
+   tier-card "Explore" pill exactly: cream surface inverts to flood-color fill. */
+.btn-on-color {
+  background: var(--cream);
+  color: var(--on-color-text, var(--tier-10));
+  border: 2px solid var(--cream);
+  padding: calc(var(--base) * 0.26) calc(var(--base) * 1.0);
+  min-width: calc(var(--base) * 5.5);
+  --btn-wipe-fill: var(--on-color-text, var(--tier-10));
+  --btn-hover-text: var(--cream);
+}
+/* ON-COLOR GHOST — cream outline + cream text. Narrower width.
+   Transparent bg with cream border → cream wipe → hover text flips to flood. */
+.btn-on-color-ghost {
+  background: transparent; color: var(--cream); border: 2px solid var(--cream);
+  padding: calc(var(--base) * 0.26) calc(var(--base) * 0.73);
+  min-width: calc(var(--base) * 4.5);
+  --btn-wipe-fill: var(--cream);
+  --btn-hover-text: var(--on-color-text, var(--tier-10));
+}
+/* Utility — opt a span out of the button's uppercase/tracking. Used for "COAs"
+   where the lowercase "s" signals plurality, not uppercase drift.                */
+.no-transform { text-transform: none; letter-spacing: normal; }
+
+/* ── ANNOUNCEMENT BAR ───────────────────────────────────────────────────────
+   Site-wide free-shipping bar. Mounted in __root.tsx; sits above the sticky
+   header on every route. Static / non-sticky — scrolls away on scroll while
+   the header pins beneath it. Solid gold field, near-black text; the whole
+   bar is a link to /products.
+   ========================================================================== */
+.announcement-bar {
+  position: sticky;
+  top: 0;
+  z-index: 51;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--gold);
+  color: var(--near-black);
+  padding-block: calc(var(--base) * 0.23);
+  padding-inline: var(--section-pad-x);
+  overflow: visible; /* let the mini fireworks spill around the bar */
+  transition: background 450ms ease-out;
+}
+/* Hover — darkened gold (no --gold-hover token exists; literal kept local) */
+.announcement-bar:hover { background: #B38422; }
+/* Sale slide flips the whole field to the complementary deep purple. */
+.announcement-bar.is-sale { background: var(--tier-60); }
+.announcement-bar.is-sale:hover { background: #241730; }
+
+/* Slides are stacked in one grid cell and cross left→right. */
+.announcement-bar-track { display: grid; position: relative; z-index: 2; }
+.announcement-bar-slide {
+  grid-area: 1 / 1;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.28);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateX(-34px); /* parked left, ready to enter */
+  transition: opacity 450ms ease, transform 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.announcement-bar-slide.is-active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+.announcement-bar-slide.is-leaving { opacity: 0; transform: translateX(34px); } /* exit right */
+.announcement-bar-emph { font-weight: 700; }
+.announcement-bar.is-sale .announcement-bar-slide { color: var(--cream); }
+.announcement-bar.is-sale .announcement-bar-emph { color: var(--gold); }
+
+/* Desktop only: bar 50% taller with 2-step-larger slide type. Mobile unchanged. */
+@media (min-width: 769px) {
+  .announcement-bar { padding-block: calc(var(--base) * 0.345); }
+  .announcement-bar-slide { font-size: calc(var(--base) * 0.36); }
+}
+
+/* Mobile: match the main site's announcement bar exactly (same fixed px, so the
+   vertical size and slide font size are identical across both sites). */
+@media (max-width: 768px) {
+  .announcement-bar { padding-block: 18px; padding-inline: 14px; }
+  .announcement-bar-slide { font-size: 14px; letter-spacing: 0.08em; }
+}
+
+/* Mini fireworks — the Spin & Save particle style, scaled for the bar. */
+.announcement-bar-fw { position: absolute; inset: -6px -2%; z-index: 1; pointer-events: none; overflow: visible; }
+.ann-burst { position: absolute; width: 0; height: 0; opacity: 0; animation: ann-burst-pop 1.2s ease-out forwards; }
+.ann-burst::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  box-shadow: 0 0 10px 4px currentColor;
+  animation: ann-burst-flash 0.6s ease-out forwards;
+}
+.ann-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 13px;
+  margin-left: -1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 7px 1px currentColor;
+  transform-origin: top center;
+  opacity: 0;
+  animation: ann-particle-fly 1.2s ease-out forwards;
+}
+@keyframes ann-burst-pop {
+  0% { opacity: 0; transform: scale(0); }
+  15% { opacity: 1; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes ann-burst-flash {
+  0% { opacity: 0.9; transform: scale(0); }
+  40% { opacity: 0.7; transform: scale(1.6); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+@keyframes ann-particle-fly {
+  0% { transform: rotate(var(--rotate)) translateY(0) scale(1); opacity: 1; }
+  50% { opacity: 0.95; }
+  100% { transform: rotate(var(--rotate)) translateY(36px) scale(0.1); opacity: 0; }
+}
+/* Reduced motion: still rotate (so both messages are seen) but drop the
+   horizontal slide to a plain fade; fireworks are suppressed in the component. */
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar-slide { transition: opacity 250ms ease; transform: none; }
+  .announcement-bar-slide.is-active,
+  .announcement-bar-slide.is-leaving { transform: none; }
+}
+
+/* ── SITE HEADER ────────────────────────────────────────────────────────── */
+.site-header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--warm-gray-faint);
+  padding: calc(var(--base) * 0.5) var(--section-pad-x);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.8);
+  position: sticky;
+  top: calc(var(--base) * 0.74);
+  z-index: 50;
+}
+.site-header .wordmark-slot { line-height: 0; flex-shrink: 0; }
+.site-header .site-nav { display: flex; gap: calc(var(--base) * 0.7); margin-left: auto; }
+.site-header .nav-right { display: flex; gap: calc(var(--base) * 0.2); align-items: center; flex-shrink: 0; }
+.site-nav a {
+  font-size: calc(var(--base) * 0.30);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  transition: color 200ms ease-out;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--gold); }
+.nav-cta {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.28);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: calc(var(--base) * 0.22) calc(var(--base) * 0.5);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 200ms ease-out;
+  white-space: nowrap;
+  line-height: 1;
+}
+.nav-cta.outline { background: transparent; color: var(--near-black); border: 1.5px solid var(--near-black); }
+.nav-cta.outline:hover { background: var(--near-black); color: var(--cream); }
+.nav-cta.solid { background: var(--tier-10); color: var(--cream); border: 1.5px solid var(--tier-10); }
+.nav-cta.solid:hover { background: var(--tier-10-hover); border-color: var(--tier-10-hover); }
+
+/* ── LANDER HEADER (index / route only) ─────────────────────────────────────
+   Reuses .site-header for a byte-identical cream bar + height. Only diverges
+   in two ways: (1) there is no .site-nav to carry the right-push, so nav-right
+   takes the auto margin itself; (2) the lander has no mobile drawer, so the
+   COAs/Shop CTAs must stay visible on mobile (undoing the shared header's
+   .site-header .nav-cta { display:none } collapse). Combined-class selector
+   (0,0,3,0) beats the shared rule (0,0,2,0) regardless of source order.
+   ========================================================================== */
+.site-header.lander-header .nav-right { margin-left: auto; }
+@media (max-width: 768px) {
+  .site-header.lander-header .nav-cta { display: inline-block; }
+}
+
+/* ── HAMBURGER BUTTON ───────────────────────────────────────────────────────
+   Visible only below 768px (toggled in the responsive block at the bottom of
+   this file). 44×44 px touch target — meets Apple HIG / WCAG minimum.
+   Three-bar SVG-free icon built from <span> elements; bars use currentColor
+   so the hover-fill flip works. Sits adjacent to the cart trigger inside
+   .nav-right, separated by .nav-right's own gap rule.
+   ========================================================================== */
+.nav-hamburger {
+  display: none; /* mobile media query flips this to inline-flex */
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--near-black);
+  border-radius: 999px;
+  color: var(--near-black);
+  cursor: pointer;
+  margin-left: 0.5rem;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-hamburger:hover {
+  background: var(--near-black);
+  color: var(--cream);
+}
+.nav-hamburger-bars {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  width: 18px;
+  gap: 4px;
+}
+.nav-hamburger-bars > span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+/* ── MOBILE MENU DRAWER ─────────────────────────────────────────────────────
+   Full-viewport overlay revealed by the hamburger. Z-stack: cart drawer
+   (9999) > mobile menu (9000) > site-header (50). Cart wins so users can
+   tap cart while menu is open and have it slide over. Backdrop fades while
+   panel slides down from above. Body scroll lock is applied via JS in
+   SiteHeader.tsx, not CSS.
+   ========================================================================== */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  visibility: hidden;
+}
+.mobile-menu.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+.mobile-menu-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.45);
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.mobile-menu.is-open .mobile-menu-backdrop {
+  opacity: 1;
+}
+.mobile-menu-panel {
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--base) * 0.5) var(--section-pad-x) calc(var(--base) * 1.0);
+  transform: translateY(-100%);
+  transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  overflow-y: auto;
+}
+.mobile-menu.is-open .mobile-menu-panel {
+  transform: translateY(0);
+}
+.mobile-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: calc(var(--base) * 0.6);
+  border-bottom: 1px solid var(--warm-gray-faint);
+}
+.mobile-menu-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--near-black);
+  border-radius: 999px;
+  color: var(--near-black);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.mobile-menu-close:hover {
+  background: var(--near-black);
+  color: var(--cream);
+}
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--base) * 0.8) 0 calc(var(--base) * 0.6);
+  flex: 1;
+}
+.mobile-menu-nav a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.85);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  padding: calc(var(--base) * 0.5) 0;
+  border-bottom: 1px solid var(--warm-gray-faint);
+  text-decoration: none;
+  line-height: 1;
+  transition: color 200ms ease-out;
+}
+.mobile-menu-nav a:hover,
+.mobile-menu-nav a.active {
+  color: var(--gold);
+}
+.mobile-menu-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: calc(var(--base) * 0.6);
+  border-top: 1px solid var(--warm-gray-faint);
+}
+.mobile-menu-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.5);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: calc(var(--base) * 0.5) calc(var(--base) * 0.8);
+  border-radius: 9999px;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 52px;
+  transition: all 200ms ease-out;
+}
+.mobile-menu-cta.outline {
+  background: transparent;
+  color: var(--near-black);
+  border: 1.5px solid var(--near-black);
+}
+.mobile-menu-cta.outline:hover {
+  background: var(--near-black);
+  color: var(--cream);
+}
+.mobile-menu-cta.solid {
+  background: var(--tier-10);
+  color: var(--cream);
+  border: 1.5px solid var(--tier-10);
+}
+.mobile-menu-cta.solid:hover {
+  background: var(--tier-10-hover);
+  border-color: var(--tier-10-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-backdrop,
+  .mobile-menu-panel { transition: none; }
+}
+
+/* ── SITE FOOTER ────────────────────────────────────────────────────────── */
+.site-footer {
+  /* Trimmed from 1.3x top after the footer was stripped to logo + legal bar —
+     the old value was breathing room for a five-column link grid that no
+     longer exists. */
+  padding: calc(var(--base) * 0.8) var(--section-pad-x) calc(var(--base) * 0.5);
+  background: var(--near-black);
+  color: var(--cream);
+}
+.footer-inner { max-width: var(--container-max); margin: 0 auto; }
+/* Footer stripped to logo + legal bar (see SiteFooter.tsx). What was a
+   5-column grid (Brand+Signup | Shop | Company | Support | Follow) now holds
+   a single child: the wordmark. Kept as a flex row rather than a grid so the
+   dead column tracks don't reserve width, and given its own bottom padding to
+   set the gap down to the legal bar — the old grid relied on the columns' own
+   content height for that spacing. */
+.footer-row-main {
+  display: flex;
+  align-items: center;
+  padding-bottom: calc(var(--base) * 0.7);
+}
+.footer-brand-col { display: flex; flex-direction: column; gap: calc(var(--base) * 0.7); }
+.footer-brand-col .wordmark-slot { line-height: 0; }
+.footer-col-label {
+  font-size: calc(var(--base) * 0.24);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: calc(var(--base) * 0.4);
+}
+.footer-col ul { display: flex; flex-direction: column; gap: calc(var(--base) * 0.22); }
+.footer-col a {
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  transition: color 200ms ease;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-follow-col { display: flex; flex-direction: column; }
+.footer-follow-col .footer-social { display: flex; flex-direction: column; gap: calc(var(--base) * 0.3); }
+.footer-follow-col .footer-social a {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.24);
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  transition: opacity 200ms ease, color 200ms ease, transform 200ms ease;
+}
+.footer-follow-col .footer-social a:hover {
+  opacity: 1;
+  color: var(--gold);
+  transform: translateX(2px);
+}
+.footer-follow-col .footer-social svg {
+  width: calc(var(--base) * 0.44);
+  height: calc(var(--base) * 0.44);
+  fill: currentColor;
+  flex-shrink: 0;
+}
+/* Easter-egg "Social" link sitting under the Instagram/TikTok/LinkedIn   */
+/* stack. Sized at 25% of .footer-col-label (calc(var(--base) * 0.06))    */
+/* per founder direction — deliberately tiny, dimmed cream, no underline. */
+/* Hover lifts it to full opacity so it's findable for those who notice.  */
+.footer-follow-col .footer-social-easter-egg {
+  display: inline-block;
+  margin-top: calc(var(--base) * 0.45);
+  font-size: calc(var(--base) * 0.06);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.35;
+  text-decoration: none;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+.footer-follow-col .footer-social-easter-egg:hover {
+  opacity: 1;
+  color: var(--gold);
+}
+.footer-follow-col .footer-event-link {
+  display: inline-block;
+  margin-top: calc(var(--base) * 0.3);
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  opacity: 0.85;
+  text-decoration: underline;
+  transition: opacity 200ms ease, color 200ms ease, transform 200ms ease;
+}
+.footer-follow-col .footer-event-link:hover {
+  opacity: 1;
+  color: var(--gold);
+  transform: translateX(2px);
+}
+.footer-signup .signup-label {
+  font-size: calc(var(--base) * 0.28);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: calc(var(--base) * 0.3);
+  line-height: 1.3;
+  max-width: 20ch;
+}
+.footer-signup .signup-form {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  padding: 4px;
+  max-width: 420px;
+}
+.footer-signup .signup-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: calc(var(--base) * 0.22) calc(var(--base) * 0.38);
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 500;
+  color: inherit;
+  letter-spacing: 0.03em;
+  min-width: 0;
+}
+.footer-signup .signup-input::placeholder { color: currentColor; opacity: 0.5; }
+.footer-signup .signup-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
+  border: none;
+  border-radius: 9999px;
+  padding: calc(var(--base) * 0.22) calc(var(--base) * 0.5);
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 200ms ease;
+  white-space: nowrap;
+}
+.footer-signup .signup-btn:hover { background: var(--btn-primary-bg-hover); }
+.footer-signup .signup-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.footer-signup .signup-success {
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  padding: calc(var(--base) * 0.28) calc(var(--base) * 0.4);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cream, #FEFBE0);
+}
+.footer-signup .signup-error {
+  font-size: calc(var(--base) * 0.2);
+  margin-top: calc(var(--base) * 0.2);
+  color: #ffb4a8;
+  opacity: 0.95;
+}
+.footer-disclaimer {
+  font-size: calc(var(--base) * 0.18);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  opacity: 0.6;
+  padding: calc(var(--base) * 0.6) 0;
+  border-top: 1px solid rgba(254, 251, 224, 0.14);
+  margin-top: calc(var(--base) * 1.0);
+}
+.footer-disclaimer-inner {
+  /* Full-width — no reading-width cap. Disclaimer is a regulatory block      */
+  /* meant to span the footer container so it reads as deliberate compliance  */
+  /* presence, not a stray paragraph.                                         */
+  max-width: none;
+}
+/* Mini "CONSUME RESPONSIBLY" header above the regulatory copy — small,      */
+/* uppercase, tracked, less faded than the body so it acts as a section     */
+/* label. Spacing below ties it to the disclaimer paragraph.                 */
+.footer-disclaimer-heading {
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 1;
+  color: var(--cream);
+  margin-bottom: calc(var(--base) * 0.18);
+}
+.footer-legal {
+  /* Two-column row: copyright on the left, legal links on the right.
+     space-between distributes them; flex-wrap allows tablet widths to
+     gracefully wrap if the links would otherwise crowd the copyright.   */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: calc(var(--base) * 0.4);
+  border-top: 1px solid rgba(254, 251, 224, 0.14);
+  flex-wrap: wrap;
+  gap: calc(var(--base) * 0.4);
+}
+.footer-copyright {
+  font-size: calc(var(--base) * 0.19);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+/* Right-side legal links (Privacy / Accessibility / Terms of Service).
+   Match copyright type scale — small, uppercase, lower opacity by default,
+   full opacity on hover. List-style stripped; flex row with gap.          */
+.footer-legal-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--base) * 0.55);
+}
+.footer-legal-links li {
+  margin: 0;
+}
+.footer-legal-links a {
+  font-size: calc(var(--base) * 0.19);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  opacity: 0.6;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+.footer-legal-links a:hover {
+  opacity: 1;
+}
+
+/* ── SHARED RESPONSIVE ──────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+}
+@media (max-width: 980px) {
+  .footer-brand-col { grid-column: 1 / -1; margin-bottom: calc(var(--base) * 0.5); }
+  .footer-follow-col { grid-column: 1 / -1; margin-top: calc(var(--base) * 0.5); }
+  .footer-follow-col .footer-social { flex-direction: row; gap: calc(var(--base) * 0.5); }
+}
+@media (max-width: 768px) {
+  /* Header collapses to: [wordmark] ... [Cart] [Hamburger]. Desktop nav  */
+  /* and the COAs/Shop CTAs hide; both reappear inside the mobile drawer. */
+  /* .nav-right gets margin-left:auto since .site-nav (which previously   */
+  /* held that auto margin) is now display:none and contributes no flex. */
+  .site-header {
+    padding: calc(var(--base) * 0.4) var(--section-pad-x);
+  }
+  .site-header .site-nav { display: none; }
+  .site-header .nav-cta { display: none; }
+  .site-header .nav-right { margin-left: auto; }
+  .nav-hamburger { display: inline-flex; }
+
+  .footer-legal { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .footer-signup .signup-form { flex-direction: column; background: transparent; padding: 0; gap: 8px; }
+  .footer-signup .signup-input { background: rgba(255,255,255,0.12); border-radius: 9999px; }
+}
+
+/* ── 21+ AGE GATE ──────────────────────────────────────────────────────── */
+/* Site-wide compliance modal. Mounted from __root.tsx so it overlays every
+   route. Per-session persistence (sessionStorage). Two visible states inside
+   the same fixed-size cream card: question (YES/NO) and refusal (locked).
+   Card sizing uses var(--base) so it scales with the site's responsive type
+   system rather than being a fixed pixel size.                              */
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--base) * 0.4);
+}
+/* Backdrop: deep semi-transparent overlay over whatever route is behind.
+   Solid enough to obscure the underlying page but not pure black so the
+   site's color hints can faintly bleed through.                             */
+.age-gate-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.78);
+}
+/* Card: cream surface, large rounded corners, generous padding. position:
+   relative places it above the backdrop without z-index gymnastics.         */
+.age-gate-card {
+  position: relative;
+  background: var(--cream);
+  border-radius: calc(var(--base) * 0.18);
+  padding: calc(var(--base) * 0.9) calc(var(--base) * 1.0) calc(var(--base) * 0.7);
+  width: 100%;
+  max-width: calc(var(--base) * 9.5);
+  box-shadow: 0 calc(var(--base) * 0.3) calc(var(--base) * 1.0) rgba(0, 0, 0, 0.25);
+  text-align: center;
+  /* Min-height keeps the card the same total size in question state vs
+     refusal state — refusal text is shorter than the question + buttons
+     stack, but the card shouldn't reflow. Calculated as the natural height
+     of the question state.                                                  */
+  min-height: calc(var(--base) * 7.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+/* Wordmark slot: SVG injected via renderWordmark. Centered with auto
+   margins on the inline-block element inside.                               */
+.age-gate-wordmark {
+  margin: 0 auto calc(var(--base) * 0.7);
+  line-height: 0;
+}
+.age-gate-wordmark > * { margin: 0 auto; }
+
+.age-gate-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 0.8);
+  letter-spacing: 0.005em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--near-black);
+  margin: 0 0 calc(var(--base) * 0.7);
+  /* Center heading vertically in remaining space when buttons are absent
+     (refusal state). No extra rule needed — flex parent + auto margins.    */
+}
+.age-gate-heading-refused {
+  /* Refusal state: heading takes the full middle space (no buttons).
+     Vertical center via auto top+bottom margins inside the flex column.    */
+  margin: auto 0;
+  font-size: calc(var(--base) * 0.55);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.age-gate-actions {
+  display: flex;
+  gap: calc(var(--base) * 0.3);
+  justify-content: center;
+  margin-bottom: calc(var(--base) * 0.7);
+  flex-wrap: wrap;
+}
+/* Buttons match the .btn family's typographic treatment (uppercase,
+   tracked, weight 700) but are scoped to .age-gate-btn classes so they
+   inherit nothing from .btn — the global .btn rules add an arrow ::after
+   and a wipe ::before, which would be wrong here. Two variants:
+   primary (solid near-black) and secondary (outlined near-black).          */
+.age-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--base) * 0.25);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: calc(var(--base) * 0.27);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: calc(var(--base) * 0.32) calc(var(--base) * 0.85);
+  border-radius: 9999px;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 200ms ease-out, border-color 200ms ease-out;
+}
+/* Same site-wide hover gesture as .btn: left-to-right wipe + dancing arrow. */
+.age-gate-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--btn-wipe-fill, transparent);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 400ms ease-out;
+  z-index: -1;
+}
+.age-gate-btn::after {
+  content: "→";
+  display: inline-block;
+  font-size: 1.35em;
+  line-height: 1;
+  position: relative;
+  top: calc(var(--base) * -0.055);
+  transition: color 200ms ease-out;
+}
+.age-gate-btn-no-arrow::after { content: none; }
+.age-gate-btn:hover { color: var(--btn-hover-text, currentColor); }
+.age-gate-btn:hover::before { clip-path: inset(0 0 0 0); }
+.age-gate-btn:not(.age-gate-btn-no-arrow):hover::after { animation: btn-arrow-dance 400ms ease-out; }
+.age-gate-btn-primary {
+  background: var(--near-black);
+  color: var(--cream);
+  border: 2px solid var(--near-black);
+  min-width: calc(var(--base) * 4.0);
+  --btn-wipe-fill: var(--cream);
+  --btn-hover-text: var(--near-black);
+}
+.age-gate-btn-secondary {
+  background: transparent;
+  color: var(--near-black);
+  border: 2px solid var(--near-black);
+  min-width: calc(var(--base) * 2.2);
+  --btn-wipe-fill: var(--near-black);
+  --btn-hover-text: var(--cream);
+}
+
+.age-gate-divider {
+  height: 1px;
+  background: rgba(26, 26, 26, 0.18);
+  margin: 0 0 calc(var(--base) * 0.4);
+}
+.age-gate-disclosure {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(26, 26, 26, 0.7);
+  margin: 0;
+}
+
+/* Mobile: card scales down naturally via var(--base), but constrain padding
+   on tight viewports so the card has more room.                            */
+@media (max-width: 480px) {
+  .age-gate-card {
+    padding: calc(var(--base) * 0.7) calc(var(--base) * 0.7) calc(var(--base) * 0.6);
+  }
+  .age-gate-actions { gap: calc(var(--base) * 0.2); }
+}
+
+@media (max-width: 768px) {
+  /* The global mobile `p { font-size:16px }` rule also catches the age-gate
+     legal disclosure, blowing the fine print up to body size. Scope it back
+     down under .age-gate-card so it out-specifies that rule. */
+  .age-gate-card .age-gate-disclosure { font-size: 11px; line-height: 1.45; }
+}
+
+/* ── MOBILE BODY COPY SIZE ───────────────────────────────────────────────────
+   All type derives from --base, which clamp-floors at 32px on phones, so body
+   copy rendered ~11–13px across the site. Lift every paragraph to a readable
+   size on mobile. Excludes the display page-hero titles (the only large <p>). */
+@media (max-width: 768px) {
+  p:not([class*="pagehero-title"]) {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* Sale-slide fine print: "(applied in cart)" beneath 15% Sitewide on mobile,
+   beside it on desktop. Smaller + de-emphasized (cream, not the gold emph). */
+.announcement-bar-note {
+  font-weight: 600;
+  font-size: 0.7em;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+@media (min-width: 769px) {
+  .announcement-bar-note { margin-left: 0.5em; }
+}
+@media (max-width: 768px) {
+  .announcement-bar-note { display: block; margin-top: 2px; }
+}

@@ -14,7 +14,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
-import { SiteFooter } from '../components/SiteFooter'
+import { SiteFooter } from '@/legacy/components/SiteFooter'
 import { getCanImage } from '../lib/canImages'
 import { HERO_CANS } from '../lib/heroCans'
 import lemonade10 from '../assets/products/10mg-lemonade-lifestyle-v3.png.asset.json'
@@ -35,7 +35,7 @@ import wildCherryPeach60 from '../assets/products/60mg-wild-cherry-peach-lifesty
 import {
   renderWordmark,
   getBasePx,
-} from '../lib/sunrise-components'
+} from '@/legacy/lib/sunrise-components'
 import {
   render5mgActiveLockup,
   render10mgActiveLockup,
@@ -44,9 +44,9 @@ import {
   renderBlendLockup,
 } from '../lib/srlander-lockups'
 import './index.css'
-import './contact.css'
-import './home.css'
-import './products.css'
+import '@/legacy/routes/contact.css'
+import '@/legacy/routes/home.css'
+import '@/legacy/routes/products.css'
 
 // ── PRODUCTS SECTION DATA (mirrors /products page) ───────────────────────
 type Cannabinoid = 'CBG' | 'CBN' | 'THCV'

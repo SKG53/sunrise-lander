@@ -1,0 +1,1009 @@
+/* ==========================================================================
+   SUNRISE — home.css
+   Scoped with .s0X-* / .home-* / .hero-* prefixes. Tokens, type scale,
+   buttons, header/footer live in sunrise-shell.css.
+   ========================================================================== */
+
+/* ── SECTION 01 · HERO ──────────────────────────────────────────────────── */
+:where(html.lander-legacy) .home-hero {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+}
+:where(html.lander-legacy) .hero-strip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+:where(html.lander-legacy) .hero-strip-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: hero-tile-in--lg 450ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+:where(html.lander-legacy) .hero-strip-col.tier-5-bg  { background: var(--tier-5);  animation-delay: 0ms;   }
+:where(html.lander-legacy) .hero-strip-col.tier-10-bg { background: var(--tier-10); animation-delay: 110ms; }
+:where(html.lander-legacy) .hero-strip-col.tier-30-bg { background: var(--tier-30); animation-delay: 220ms; }
+:where(html.lander-legacy) .hero-strip-col.tier-60-bg { background: var(--tier-60); animation-delay: 330ms; }
+
+:where(html.lander-legacy) .hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--base) * 0.38);
+  z-index: 2;
+  text-align: center;
+  padding: 0 calc(var(--base) * 0.8);
+  pointer-events: none;
+}
+:where(html.lander-legacy) .hero-wordmark-slot {
+  line-height: 1;
+  display: block;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-wordmark-in--lg 600ms cubic-bezier(0.22, 0.61, 0.36, 1) 550ms forwards;
+}
+:where(html.lander-legacy) .hero-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.56);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--cream);
+  line-height: 1;
+  padding-left: 0.42em; /* optical center compensate for trailing letter-spacing */
+  opacity: 0;
+  transform: translateY(12px);
+  animation: hero-subtitle-in--lg 500ms cubic-bezier(0.22, 0.61, 0.36, 1) 1100ms forwards;
+}
+
+/* S01 staggered reveal: tiles sweep in L→R (0 / 110 / 220 / 330ms),
+   wordmark rises at 550ms, subtitle rises at 1100ms. Full reveal ~1.6s. */
+@keyframes hero-tile-in--lg {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes hero-wordmark-in--lg {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-subtitle-in--lg {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html.lander-legacy) .hero-strip-col,
+  :where(html.lander-legacy) .hero-wordmark-slot,
+  :where(html.lander-legacy) .hero-subtitle {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* Bouncing scroll cue — persistent down-caret at hero bottom */
+:where(html.lander-legacy) .hero-scroll-cue {
+  position: absolute;
+  bottom: calc(var(--base) * 1.2);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+  color: var(--cream);
+  opacity: 0;
+  animation:
+    hero-scroll-cue-in--lg 500ms cubic-bezier(0.22, 0.61, 0.36, 1) 1400ms forwards, hero-scroll-cue-bounce--lg 1.2s cubic-bezier(0.5, 0, 0.5, 1) 1900ms infinite;
+}
+:where(html.lander-legacy) .hero-scroll-cue svg {
+  display: block;
+  width: calc(var(--base) * 1.8);
+  height: calc(var(--base) * 1.8);
+}
+@keyframes hero-scroll-cue-in--lg {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes hero-scroll-cue-bounce--lg {
+  0%   { transform: translate(-50%, 0); }
+  20%  { transform: translate(-50%, -4px); }
+  50%  { transform: translate(-50%, 28px); }
+  80%  { transform: translate(-50%, -2px); }
+  100% { transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html.lander-legacy) .hero-scroll-cue { animation: none; opacity: 0.9; }
+}
+
+/* ── SECTION 02 · BRAND STATEMENT ───────────────────────────────────────── */
+:where(html.lander-legacy) .s02-brand-statement {
+  background: var(--cream);
+  padding: calc(var(--base) * 2.8) 0 calc(var(--base) * 2.6);
+}
+:where(html.lander-legacy) .s02-brand-statement .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+:where(html.lander-legacy) .s02-manifesto-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--base) * 0.05);
+  width: var(--s02-stack-width, 65%);
+}
+/* Each line is an inline SVG with a hardcoded natural-width viewBox and
+   outer width: 100% of the stack. preserveAspectRatio="xMidYMid meet"
+   scales each SVG uniformly to fill stack width — perfect L/R alignment
+   at every breakpoint with zero JS. Gradient lives inside each SVG
+   (<linearGradient>). See S02Line in index.tsx. */
+:where(html.lander-legacy) .s02-manifesto-line {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* Typewriter reveal: each character is a <tspan.s02-char> with an inline   */
+/* animation-delay set per-character in S02Line (200ms settle + 50ms per    */
+/* character, streamed in reading order across all four lines). The        */
+/* character appears instantly (0.05s snap) rather than fades — that's     */
+/* what gives the "typed" rhythm. Gradient fill stays on the parent <text>,*/
+/* so each letter arrives already correctly colored. Animation is gated on */
+/* the .in-view class, which an IntersectionObserver in index.tsx attaches */
+/* to .s02-manifesto-stack when the element is 15% visible in the          */
+/* viewport. This prevents the animation from firing and completing silently*/
+/* while the user is still looking at the hero above.                      */
+:where(html.lander-legacy) .s02-char {
+  opacity: 0;
+}
+:where(html.lander-legacy) .s02-manifesto-stack.in-view .s02-char {
+  animation: s02-char-in--lg 0.05s ease-out forwards;
+}
+@keyframes s02-char-in--lg {
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html.lander-legacy) .s02-char { opacity: 1; }
+  :where(html.lander-legacy) .s02-manifesto-stack.in-view .s02-char { animation: none; }
+}
+
+/* ── SECTION 03 · ORIGIN ────────────────────────────────────────────────── */
+/* ── SECTION 03 · PRODUCT INTRO ─────────────────────────────────────────── */
+/* Centered typographic statement inside .container, followed by a 4-up    */
+/* grid of PD-style tier cards (one per potency). Cards mirror the PD page */
+/* related-flavor pattern: flavor-color flooded can frame on top, meta     */
+/* block (name + descriptor) below, potency lockup painted in cream over  */
+/* the flood as a top-left corner badge.                                   */
+:where(html.lander-legacy) .s03-product-intro {
+  background: var(--cream);
+  padding: calc(var(--base) * 2.0) 0 calc(var(--base) * 2.2);
+}
+:where(html.lander-legacy) .s03-product-intro .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: calc(var(--base) * 0.5);
+}
+:where(html.lander-legacy) .s03-pi-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 1.5);
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.0;
+  margin: 0;
+}
+:where(html.lander-legacy) .s03-pi-headline .accent { color: var(--green-accent); }
+:where(html.lander-legacy) .s03-pi-subhead {
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-body);
+  max-width: 58ch;
+  margin: 0;
+}
+/* ── 4-CARD TIER GRID ─────────────────────────────────────────────────── */
+/* Mirrors PD .pd-related-grid / .pd-related-card geometry exactly so the  */
+/* visual language stays consistent between home and product detail. The   */
+/* potency-lockup overlay (.s03-card-tier) is the one home-only addition,  */
+/* positioned in the can-frame's top-left so it floats over the flavor     */
+/* flood without colliding with the centered can image.                    */
+:where(html.lander-legacy) .s03-card-grid {
+  width: 100%;
+  display: grid;
+  /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — original: repeat(4, 1fr).
+     Switched to auto-fit with capped column width so 2-card variant centers
+     instead of left-aligning. Formula yields exactly 1/4 width per track,
+     so the 4-card revival layout is visually identical to the original. */
+  grid-template-columns: repeat(auto-fit, minmax(0, calc((100% - 3 * (var(--base) * 0.4)) / 4)));
+  gap: calc(var(--base) * 0.4);
+  justify-content: center;
+  margin-top: calc(var(--base) * 1.0);
+}
+:where(html.lander-legacy) .s03-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  /* Border in the SKU's flavor color so the lower (cream) half of the card
+     reads against the cream page background. 2px gives the bottom edge
+     enough weight to register without becoming a heavy frame at the top
+     where the border sits flush against the flavor-flood can frame.
+     --card-flavor-color is set inline per card; falls back to the prior
+     warm-gray-faint stroke if absent so the cascade remains safe.        */
+  border: 2px solid var(--card-flavor-color, var(--warm-gray-faint));
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+:where(html.lander-legacy) .s03-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26, 26, 26, 0.1);
+}
+/* Inner Link wrapping can-frame + meta-text. Card itself can't be a Link
+   anymore (would invalidate nesting the Buy Now Link inside it), so the
+   clickable upper-card affordance lives here. text-decoration + color
+   reset so the painted name/descriptor render exactly as before.        */
+:where(html.lander-legacy) .s03-card-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+:where(html.lander-legacy) .s03-card-can {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--base) * 0.3);
+  overflow: hidden;
+}
+:where(html.lander-legacy) .s03-card-can img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  object-position: center;
+  /* Subtle vertical nudge down to add breathing room between the can     */
+  /* and the potency lockup at the top of the can-frame. The lockup is    */
+  /* absolutely positioned (top: 0.24×base from the frame top) and won't  */
+  /* shift; this translation moves only the can image, opening a few px   */
+  /* of clear space between the lockup baseline and the can's top edge.   */
+  /* Paint-only — no layout reflow, no impact on the lockup */
+  /* (which is also absolutely positioned within the same can-frame).    */
+  transform: translateY(calc(var(--base) * 0.18));
+}
+/* Potency lockup overlay — top-left of the flavor-flood can frame.        */
+/* Cream-painted by the locked render*mgLockup helpers, sized smaller than */
+/* the s06 tier-card lockups (28 mobile / 44 desktop) so it reads as a     */
+/* badge rather than the dominant element. pointer-events disabled so      */
+/* clicks pass through to the parent <Link>.                               */
+:where(html.lander-legacy) .s03-card-tier {
+  position: absolute;
+  top: calc(var(--base) * 0.24);
+  left: calc(var(--base) * 0.32);
+  display: inline-block;
+  pointer-events: none;
+  z-index: 2;
+}
+:where(html.lander-legacy) .s03-card-meta {
+  padding: calc(var(--base) * 0.32) calc(var(--base) * 0.32) calc(var(--base) * 0.2);
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.1);
+}
+:where(html.lander-legacy) .s03-card-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.33);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.2;
+  /* Reserve two lines of height so all four cards align their descriptor
+     + Buy Now rows horizontally even when a flavor name fits on one line
+     (e.g. "Lemonade"). Single-line names are vertically centered within
+     the reserved two-line block via flex. */
+  min-height: calc(1.2em * 2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+:where(html.lander-legacy) .s03-card-descriptor {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* Paired-descriptor in the SKU's flavor color so the two-word descriptor
+     reads as part of the same identity as the can-frame flood and the card
+     border. --card-flavor-color is set inline on .s03-card; falls back to
+     the prior --green-accent if absent so any non-S03 reuse of this class
+     keeps its old behavior.                                              */
+  color: var(--card-flavor-color, var(--green-accent));
+}
+/* lockup overlay — vertical strip anchored to the can-frame's */
+/* lower-right corner for SKUs that carry a minor ( / / */
+/* ). Painted cream by the locked render[||]Lockup helpers */
+/* and rotated -90deg so the word reads bottom-to-top. Lives */
+/* inside .s03-card-can (the only flavor-flooded portion of the card) so   */
+/* the cream painting always lands on a flavor-color field, never on the   */
+/* cream meta below.                                                       */
+/*                                                                         */
+/* Mirrors the PD .pd-related-corner fix exactly: a 0×0 positioning anchor */
+/* sits at the can-frame's bottom-right with a small buffer above the      */
+/* cream meta, and the lockup child rotates around its own bottom-left     */
+/* corner (transform-origin: 0 100%). With this pivot the visible bottom-  */
+/* right of any rotated wordmark always lands at the anchor */
+/* point — independent of wordmark width — so +, +, and + all */
+/* end at the same Y above the can/meta boundary. The only thing that      */
+/* varies is upward extent: + reaches further up the can-frame than */
+/* +/+ because its wordmark is wider. */
+/*                                                                         */
+/* Previous treatment used a full-height flex container with center-pivot  */
+/* rotation, which placed the lockup visually too high on the card —       */
+/* shorter wordmarks centered with substantial empty space */
+/* above the cream line. This bottom-anchored approach pins all variants   */
+/* to a fixed buffer above the meta area, matching the PDP convention.    */
+:where(html.lander-legacy) .s03-card-variant {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--base) * 0.15);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+:where(html.lander-legacy) .s03-card-variant > * {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: inline-block;
+  transform: rotate(-90deg);
+  transform-origin: 0 100%;
+  white-space: nowrap;
+}
+/* Buy Now CTA — full-width btn-flavor inside the card's cream lower       */
+/* portion. Reuses the global .btn system so wipe + arrow dance + color    */
+/* flip behave identically to every other site CTA. Each card sets         */
+/* --flavor-color inline (matching the can-frame flood), so each button    */
+/* solid-fills in its tier flavor and inverts to cream-on-flavor on hover. */
+/* min-width override is required because the global .btn-flavor min-width */
+/* (5.5×base ≈ 245px) would overflow a ~245px card interior at the locked  */
+/* 1100 viewport. Width 100% stretches the button to card width; standard  */
+/* internal padding is preserved so the button system stays uniform.       */
+:where(html.lander-legacy) .s03-card-cta {
+  padding: calc(var(--base) * 0.1) calc(var(--base) * 0.32) calc(var(--base) * 0.4);
+  background: var(--cream);
+}
+:where(html.lander-legacy) .s03-card-cta .btn {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Section-closing bridge CTA row — centers a .btn .btn-primary .btn-xl    */
+/* "See the Full Lineup →" link below the section's card grid. Used at     */
+/* the end of both S03 (product cards) and S06 (potency tiers) to invite   */
+/* customers into the full /products catalog from either entry pathway.    */
+/* The same button vocabulary in both locations creates a consistent       */
+/* section-closing rhythm down the home page; the .btn family's wipe and   */
+/* dancing-arrow hover behavior are inherited automatically.               */
+/*                                                                         */
+/* Margin matches the existing rhythm between section bottom and the next  */
+/* section's top padding: 1.5×base provides a clear pause that doesn't     */
+/* collide with the next section's headline. Class name is intentionally   */
+/* section-agnostic (home-section-cta-row, not s03-cta-row) so both S03    */
+/* and S06 can reuse it without duplication or scope confusion.            */
+:where(html.lander-legacy) .home-section-cta-row {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(var(--base) * 1.5);
+}
+
+/* XL size modifier for buttons in section-closing positions. The .btn     */
+/* family scales every dimension (padding, font-size, gap, arrow size,    */
+/* min-width) off the --base custom property, so redefining --base at the  */
+/* button scope with a 1.5× scaled clamp(...) preserves responsive sizing  */
+/* across viewports while making the button proportionally larger. The    */
+/* clamp matches the root --base definition (clamp(32px, 4vw, 50px))      */
+/* multiplied by 1.5 in all three terms — at desktop the button base      */
+/* lands at 75px, at mobile at 48px. Wipe and arrow-dance animations      */
+/* continue to work unmodified because they're also expressed in --base.  */
+:where(html.lander-legacy) .btn-xl {
+  --base: clamp(48px, 6vw, 75px);
+}
+
+/* ── SECTION 04 · WHAT'S INSIDE ─────────────────────────────────────────── */
+/* Three-column trifecta layout mirroring the live savorsunrise.com site:  */
+/* four ingredients (left-aligned) on the left, large can in the middle,   */
+/* four ingredients (right-aligned) on the right. On mobile, stacks to     */
+/* single column with the can between the two ingredient groups.           */
+:where(html.lander-legacy) .s04-whats-inside {
+  background: var(--cream);
+  padding: calc(var(--base) * 2.0) 0 calc(var(--base) * 2.2);
+}
+:where(html.lander-legacy) .s04-whats-inside .container {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 1.0);
+}
+:where(html.lander-legacy) .s04-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 1.5);
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.0;
+  text-align: center;
+  margin: 0;
+}
+:where(html.lander-legacy) .s04-headline .accent { color: #E0AD2C; }
+:where(html.lander-legacy) .s04-trifecta {
+  display: grid;
+  grid-template-columns: 1fr minmax(calc(var(--base) * 8), 1.1fr) 1fr;
+  gap: calc(var(--base) * 0.2);
+  align-items: stretch;
+}
+:where(html.lander-legacy) .s04-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--base) * 0.6);
+}
+:where(html.lander-legacy) .s04-col-left  { text-align: left;  align-items: flex-end; }
+:where(html.lander-legacy) .s04-col-right { text-align: right; align-items: flex-start; }
+:where(html.lander-legacy) .s04-ing {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.12);
+  max-width: calc(var(--base) * 6);
+}
+:where(html.lander-legacy) .s04-ing-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.38);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.1;
+}
+:where(html.lander-legacy) .s04-ing-desc {
+  font-size: calc(var(--base) * 0.32);
+  font-weight: 400;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+:where(html.lander-legacy) .s04-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+:where(html.lander-legacy) .s04-can {
+  width: 100%;
+  max-width: calc(var(--base) * 6.8);
+  height: auto;
+  display: block;
+}
+
+/* ── SECTION 06 · FOUR TIERS ────────────────────────────────────────────── */
+:where(html.lander-legacy) .s06-tiers {
+  background: var(--cream);
+  padding: calc(var(--base) * 1.8) 0 calc(var(--base) * 2.0);
+}
+:where(html.lander-legacy) .s06-tiers .container {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.4);
+}
+:where(html.lander-legacy) .s06-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 1.5);
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.0;
+  max-width: 22ch;
+  text-align: center;
+  align-self: center;
+}
+:where(html.lander-legacy) .s06-headline .accent { color: var(--tier-10); }
+:where(html.lander-legacy) .s06-subhead {
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-body);
+  max-width: 54ch;
+  text-align: center;
+  align-self: center;
+}
+:where(html.lander-legacy) .s06-grid {
+  display: grid;
+  /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — same centering pattern as
+     .s03-card-grid; original was repeat(4, 1fr). */
+  grid-template-columns: repeat(auto-fit, minmax(0, calc((100% - 3 * (var(--base) * 0.25)) / 4)));
+  gap: calc(var(--base) * 0.25);
+  justify-content: center;
+  margin-top: calc(var(--base) * 0.7);
+}
+:where(html.lander-legacy) .s06-card {
+  padding: calc(var(--base) * 0.7);
+  aspect-ratio: 3 / 4.4;
+  display: flex;
+  flex-direction: column;
+  color: var(--cream);
+  text-decoration: none;
+  border-radius: 4px;
+  position: relative;
+  transition: transform 200ms ease-out;
+}
+:where(html.lander-legacy) .s06-card:hover { transform: translateY(-4px); }
+:where(html.lander-legacy) .s06-card.t5  { background: var(--tier-5);  --tier-color: var(--tier-5); }
+:where(html.lander-legacy) .s06-card.t10 { background: var(--tier-10); --tier-color: var(--tier-10); }
+:where(html.lander-legacy) .s06-card.t30 { background: var(--tier-30); --tier-color: var(--tier-30); }
+:where(html.lander-legacy) .s06-card.t60 { background: var(--tier-60); --tier-color: var(--tier-60); }
+:where(html.lander-legacy) .s06-lockup-slot { line-height: 0; }
+:where(html.lander-legacy) .s06-card-meta {
+  margin-top: calc(var(--base) * 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.12);
+}
+:where(html.lander-legacy) .s06-card-name {
+  font-size: calc(var(--base) * 0.425);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cream);
+  line-height: 1.15;
+}
+:where(html.lander-legacy) .s06-card-descriptor {
+  font-size: calc(var(--base) * 0.25);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(254, 251, 224, 0.72);
+}
+:where(html.lander-legacy) .s06-card-occasion {
+  margin-top: calc(var(--base) * 0.3);
+  font-size: calc(var(--base) * 0.3);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(254, 251, 224, 0.88);
+}
+:where(html.lander-legacy) .s06-card-footer {
+  margin-top: auto;
+  padding-top: calc(var(--base) * 0.2);
+  border-top: 1px solid rgba(254, 251, 224, 0.28);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: calc(var(--base) * 0.275);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  position: relative;
+}
+/* Pill pseudo — sits behind label/arrow, wipes in left-to-right on hover */
+:where(html.lander-legacy) .s06-card-footer::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--base) * 0.123) calc(var(--base) * -0.15) calc(var(--base) * -0.077) calc(var(--base) * -0.15);
+  background: #FEFBE0;
+  border-radius: 4px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 400ms ease-out;
+  z-index: 0;
+}
+:where(html.lander-legacy) .s06-card-footer > * {
+  position: relative;
+  z-index: 1;
+}
+:where(html.lander-legacy) .s06-card-footer-label {
+  line-height: 1;
+  transition: color 200ms ease-out;
+}
+:where(html.lander-legacy) .s06-card-footer-arrow {
+  display: inline-block;
+  font-size: 1.35em;
+  line-height: 1;
+  top: calc(var(--base) * -0.025);
+  transition: color 200ms ease-out;
+}
+/* Hover: pill wipes left-to-right, text colors flip to tier color, arrow fades out at 100% and slides smoothly from 75% -> 100% */
+:where(html.lander-legacy) .s06-card:hover .s06-card-footer::before { clip-path: inset(0 0 0 0); }
+:where(html.lander-legacy) .s06-card:hover .s06-card-footer-label { color: var(--tier-color); }
+:where(html.lander-legacy) .s06-card:hover .s06-card-footer-arrow {
+  color: var(--tier-color);
+  animation: s06-arrow-dance--lg 400ms ease-out;
+}
+@keyframes s06-arrow-dance--lg {
+  0%   { margin-right: 0;   opacity: 1; }
+  25%  { margin-right: 0;   opacity: 0; }  /* fade out at 100% position */
+  26%  { margin-right: 25%; opacity: 0; }  /* teleport to 75% while invisible */
+  100% { margin-right: 0;   opacity: 1; }  /* smooth slide + fade back to 100% */
+}
+
+/* ── SECTION 07 · STORY TEASER ──────────────────────────────────────────── */
+/* Full-color editorial moment. Uses var(--tier-10) — the brand's primary  */
+/* accent, also used on the About page path-to-purchase section. Same      */
+/* color across pages means "this is the moment," creating coherence       */
+/* between Home and About. Cream text follows the same pattern as          */
+/* .a-ptp on About. The color block is the section break — border-top      */
+/* removed accordingly.                                                     */
+:where(html.lander-legacy) .s07-story {
+  background: var(--tier-10);
+  padding: calc(var(--base) * 1.8) 0;
+}
+:where(html.lander-legacy) .s07-layout {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: calc(var(--base) * 1.2);
+  align-items: center;
+}
+/* Three cans at identical height. The staircase reads from vertical      */
+/* position, not scale — leftmost sits highest, rightmost sits lowest,     */
+/* stepping down toward the copy column. Using align-items: flex-start     */
+/* anchors the row to a common ceiling so translateY values push each can  */
+/* DOWN from that ceiling by progressively more. No overlap: flex row + a  */
+/* positive gap keeps the cans cleanly separated horizontally.             */
+:where(html.lander-legacy) .s07-cans {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(var(--base) * 0.3);
+  min-height: calc(var(--base) * 8);
+}
+:where(html.lander-legacy) .s07-can {
+  height: calc(var(--base) * 7.2);
+  width: auto;
+  object-fit: contain;
+  display: block;
+  /* Subtle lift keeps the cans from looking pasted onto the red flood.    */
+  filter: drop-shadow(0 calc(var(--base) * 0.15) calc(var(--base) * 0.3) rgba(0, 0, 0, 0.22));
+}
+/* Staircase offsets — leftmost pushed above the shared ceiling, middle    */
+/* holds the line, rightmost drops below it. Total vertical spread now     */
+/* ≈ 2.7 × base (lg −1.0, md +0.4, sm +1.7) so the descent reads more      */
+/* dramatically. Both extremes stay safely inside .s07-story's 1.8 × base  */
+/* padding — the lg can keeps ~0.8 base of buffer above and the sm can     */
+/* extends ~0.9 base below its layout position, well clear of the red      */
+/* section edge.                                                            */
+:where(html.lander-legacy) .s07-can-lg { transform: translateY(calc(var(--base) * -1.0)); }
+:where(html.lander-legacy) .s07-can-md { transform: translateY(calc(var(--base) * 0.4)); }
+:where(html.lander-legacy) .s07-can-sm { transform: translateY(calc(var(--base) * 1.7)); }
+:where(html.lander-legacy) .s07-copy {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.5);
+}
+:where(html.lander-legacy) .s07-eyebrow {
+  font-size: calc(var(--base) * 0.24);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+:where(html.lander-legacy) .s07-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 1.5);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--cream);
+  line-height: 0.98;
+}
+:where(html.lander-legacy) .s07-body {
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(254, 251, 224, 0.88);
+  max-width: 52ch;
+}
+:where(html.lander-legacy) .s07-cta-row { margin-top: calc(var(--base) * 0.2); }
+
+/* ── SECTION 07 · NEAR YOU TEASER ───────────────────────────────────────── */
+/* Google Maps fills .s08-map-bg via the <S07Map /> component, with the    */
+/* nine coverage states rendered as tier-30 green polygons via the Maps    */
+/* Data Layer (no city pins). The cream .s08-card floats over the map     */
+/* via position: absolute + z-index. Background stays cream — the map IS  */
+/* the color. If the map fails to load, the section falls through to the  */
+/* site's default cream rather than flashing an unrelated tier-30 green   */
+/* brick.                                                                  */
+:where(html.lander-legacy) .s08-near-you {
+  background: var(--cream);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+:where(html.lander-legacy) .s08-inner {
+  position: relative;
+  height: calc(var(--base) * 11);
+}
+:where(html.lander-legacy) .s08-map-bg {
+  position: absolute;
+  inset: 0;
+  /* Google Maps tiles fill this element; no explicit background so the    */
+  /* map shows through without a conflicting color while tiles load.       */
+  background: #F5F3ED;
+}
+/* Google Maps marker pane sits at z-index 600 by default; the card must  */
+/* be higher to stay clickable and visually on top.                       */
+:where(html.lander-legacy) .s08-card {
+  position: absolute;
+  bottom: calc(var(--base) * 1.0);
+  left: calc(var(--base) * 1.2);
+  background: var(--cream);
+  padding: calc(var(--base) * 0.8) calc(var(--base) * 0.9);
+  border-radius: 6px;
+  max-width: calc(var(--base) * 9);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+:where(html.lander-legacy) .s08-card-eyebrow {
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+:where(html.lander-legacy) .s08-card-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.72);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.0;
+}
+:where(html.lander-legacy) .s08-card-body {
+  font-size: calc(var(--base) * 0.3);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: calc(var(--base) * 0.2);
+}
+
+/* ── SECTION 08 · REVIEWS ───────────────────────────────────────────────── */
+/* Continuous horizontal marquee. Track holds two identical sets of 6      */
+/* cards; animation translates from 0 → -50% so the second set slides in   */
+/* as the first exits, creating a seamless loop. Hover pauses motion so    */
+/* readers can linger. Direction: content enters from the right and exits  */
+/* to the left, preserving natural left-to-right reading flow.             */
+:where(html.lander-legacy) .s09-reviews {
+  background: var(--cream);
+  padding: calc(var(--base) * 2.0) 0 calc(var(--base) * 2.2);
+  overflow: hidden;
+}
+:where(html.lander-legacy) .s09-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 1.5);
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.0;
+  text-align: left;
+  margin: 0 0 calc(var(--base) * 1.0);
+  padding: 0 var(--section-pad-x);
+}
+:where(html.lander-legacy) .s09-heading .accent { color: var(--green-accent); }
+:where(html.lander-legacy) .s09-marquee {
+  width: 100%;
+  overflow: hidden;
+  /* Feathered edges — fades the first/last card into the cream background */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+:where(html.lander-legacy) .s09-marquee-track {
+  display: flex;
+  gap: calc(var(--base) * 0.6);
+  width: max-content;
+  animation: s09-marquee-scroll--lg 60s linear infinite;
+  will-change: transform;
+}
+:where(html.lander-legacy) .s09-marquee:hover .s09-marquee-track { animation-play-state: paused; }
+@keyframes s09-marquee-scroll--lg {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+:where(html.lander-legacy) .s09-card {
+  flex: 0 0 auto;
+  width: calc(var(--base) * 9);
+  min-height: calc(var(--base) * 5.5);
+  padding: calc(var(--base) * 0.9) calc(var(--base) * 0.8);
+  background: var(--cream);
+  border: 1px solid var(--warm-gray-faint);
+  border-radius: calc(var(--base) * 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.3);
+  position: relative;
+}
+:where(html.lander-legacy) .s09-card .s09-quote-mark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: calc(var(--base) * 1.4);
+  color: var(--warm-gray-light);
+  line-height: 0.7;
+  margin-bottom: calc(var(--base) * -0.1);
+}
+:where(html.lander-legacy) .s09-card .s09-quote-text {
+  font-size: calc(var(--base) * 0.38);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--near-black);
+  flex: 1;
+}
+:where(html.lander-legacy) .s09-card .s09-attribution {
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ── SECTION 09 · FAQ ───────────────────────────────────────────────────── */
+/* Home-level FAQ. Visual treatment inherits directly from .pd-faq on       */
+/* Product Detail — same list/hairline/chevron DNA so the two read as       */
+/* family. Class prefix s10-faq-* (not s09-*) to avoid collision with the   */
+/* existing s09-reviews block above.                                        */
+:where(html.lander-legacy) .s10-faq {
+  background: var(--cream);
+  padding: calc(var(--base) * 2.0) 0 calc(var(--base) * 2.2);
+}
+:where(html.lander-legacy) .s10-faq-head {
+  margin-bottom: calc(var(--base) * 1.0);
+}
+:where(html.lander-legacy) .s10-faq-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 1.5);
+  letter-spacing: 0.005em;
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: var(--near-black);
+  max-width: 22ch;
+  margin: 0;
+}
+:where(html.lander-legacy) .s10-faq-headline .accent { color: var(--green-accent); }
+:where(html.lander-legacy) .s10-faq-list {
+  border-top: 1.5px solid var(--near-black);
+}
+:where(html.lander-legacy) .s10-faq-item {
+  border-bottom: 1px solid var(--warm-gray-faint);
+}
+:where(html.lander-legacy) .s10-faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--base) * 0.55) 0;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--near-black);
+  line-height: 1.3;
+  list-style: none;
+  gap: calc(var(--base) * 0.5);
+}
+:where(html.lander-legacy) .s10-faq-q::-webkit-details-marker { display: none; }
+:where(html.lander-legacy) .s10-faq-chev {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.6);
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 240ms ease-out;
+}
+:where(html.lander-legacy) .s10-faq-item[open] .s10-faq-chev {
+  transform: rotate(45deg);
+}
+:where(html.lander-legacy) .s10-faq-a {
+  padding: 0 0 calc(var(--base) * 0.55);
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.34);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-body);
+  max-width: 72ch;
+}
+
+/* "See the full FAQ →" wayfinding link beneath the list. Right-aligned,
+   understated — link not button, since this is wayfinding, not CTA. Hover
+   color tracks the policy-page link convention (near-black → tier-10). */
+:where(html.lander-legacy) .s10-faq-more {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(var(--base) * 0.7);
+}
+:where(html.lander-legacy) .s10-faq-more-link {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.36);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--near-black);
+  text-decoration: none;
+  border-bottom: 1px solid var(--near-black);
+  padding-bottom: 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+:where(html.lander-legacy) .s10-faq-more-link:hover {
+  color: var(--tier-10);
+  border-bottom-color: var(--tier-10);
+}
+:where(html.lander-legacy) .s10-faq-more-link span {
+  display: inline-block;
+  margin-left: calc(var(--base) * 0.18);
+  transition: transform 0.2s ease;
+}
+:where(html.lander-legacy) .s10-faq-more-link:hover span {
+  transform: translateX(3px);
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  :where(html.lander-legacy) .s04-trifecta {
+    grid-template-columns: 1fr;
+    gap: calc(var(--base) * 1.2);
+  }
+  :where(html.lander-legacy) .s04-col-left,
+  :where(html.lander-legacy) .s04-col-right {
+    text-align: left;
+    align-items: flex-start;
+  }
+  :where(html.lander-legacy) .s04-ing { max-width: none; }
+  :where(html.lander-legacy) .s04-center { order: -1; }   /* can appears above ingredients on stacked layouts */
+  :where(html.lander-legacy) .s07-layout {
+    grid-template-columns: 1fr;
+    gap: calc(var(--base) * 0.8);
+  }
+  :where(html.lander-legacy) .s06-grid { grid-template-columns: repeat(2, 1fr); }
+  :where(html.lander-legacy) .s02-manifesto-stack { --s02-stack-width: 78%; }
+  :where(html.lander-legacy) .s03-card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  :where(html.lander-legacy) .home-hero { height: 220px; }
+  /* Hero strips stay 4-across (left→right) on mobile to match desktop composition
+     and the main site; the wordmark is auto-fit to available width in index.tsx. */
+  /* Keep "CRAFTED BEVERAGES" on one line on phones (tighter tracking + no wrap). */
+  :where(html.lander-legacy) .hero-subtitle {
+    font-size: calc(var(--base) * 0.5);
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+    white-space: nowrap;
+  }
+  :where(html.lander-legacy) .s08-inner { height: calc(var(--base) * 11); }
+  :where(html.lander-legacy) .s08-card { left: calc(var(--base) * 0.5); right: calc(var(--base) * 0.5); max-width: none; }
+  :where(html.lander-legacy) .s02-manifesto-stack { --s02-stack-width: 92%; }
+  :where(html.lander-legacy) .s09-card { width: calc(var(--base) * 8); }
+  /* Section headlines — match subpage S02 responsive scale (1.5 → 1.35). */
+  :where(html.lander-legacy) .s03-pi-headline,
+  :where(html.lander-legacy) .s04-headline,
+  :where(html.lander-legacy) .s06-headline,
+  :where(html.lander-legacy) .s07-headline,
+  :where(html.lander-legacy) .s09-heading,
+  :where(html.lander-legacy) .s10-faq-headline { font-size: calc(var(--base) * 1.35); }
+}
+@media (max-width: 520px) {
+  :where(html.lander-legacy) .s02-manifesto-stack { --s02-stack-width: 100%; }
+  :where(html.lander-legacy) .s09-card { width: calc(var(--base) * 7); }
+}

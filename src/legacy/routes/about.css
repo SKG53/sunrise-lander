@@ -1,0 +1,309 @@
+/* ==========================================================================
+   SUNRISE — about.css
+   Path: src/routes/about.css
+   ==========================================================================
+   Scoped .a-* styles for the About route. No @font-face — inherits Montserrat
+   from sunrise-shell.css via __root.tsx. All design tokens (--cream, --gold,
+   --near-black, --base, --tier-10, etc.) are defined globally in the shell.
+
+   Section map (6 sections before footer):
+     01 · Pagehero              (tier-5 flood — page-identity color)
+     02+03 · Intro              (centered, old S02 heading + old S03 paragraphs)
+     04 · Cans + Bullets        (2-col: cans on left, icon items on right)
+     06 · Build                 (old Heartland + How We Build, on cream)
+     07 · PTP                   (tier-5 flood — page-identity color)
+   ========================================================================== */
+
+/* ── 01 · PAGE HERO ─────────────────────────────────────────────────────── */
+/* Giant color-flood page title. Tier-5 orange — page-identity color also   */
+/* used in S07 PTP section below. Was tier-10 red prior to the products↔   */
+/* about color swap; the swap kept the structural pattern (S01 flood +     */
+/* PTP flood share the page's signature color) intact.                     */
+:where(html.lander-legacy) .a-pagehero {
+  background: var(--tier-5);
+  /* 75% of original vertical size — min-height 50vh→37.5vh + padding-block
+     2×base→1.5×base. Flex centering preserves text position; banner copy
+     remains visually centered inside the now-shorter element.          */
+  min-height: min(37.5vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--base) * 1.5) calc(var(--base) * 1);
+}
+:where(html.lander-legacy) .a-pagehero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(calc(var(--base) * 1.5), 9vw, calc(var(--base) * 4.2));
+  letter-spacing: 0.015em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cream);
+  margin: 0;
+}
+:where(html.lander-legacy) .a-pagehero-title span {
+  opacity: 0;
+  animation: pagehero-char-in--lg 0.05s ease-out forwards;
+}
+:where(html.lander-legacy) .a-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
+:where(html.lander-legacy) .a-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
+:where(html.lander-legacy) .a-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
+:where(html.lander-legacy) .a-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
+:where(html.lander-legacy) .a-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
+:where(html.lander-legacy) .a-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
+:where(html.lander-legacy) .a-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
+:where(html.lander-legacy) .a-pagehero-title span:nth-child(8) { animation-delay: 0.55s; }
+@keyframes pagehero-char-in--lg {
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html.lander-legacy) .a-pagehero-title span { opacity: 1; animation: none; }
+}
+
+/* ── 02 + 03 · INTRO (centered) ─────────────────────────────────────────── */
+/* Centered layout. Old S02 heading "Born in the heart / of America" + 3   */
+/* paragraphs from old S03. No image. Occupies S02 and S03 slots.          */
+:where(html.lander-legacy) .a-intro {
+  padding: calc(var(--base) * 2.4) 0 calc(var(--base) * 2.4);
+}
+:where(html.lander-legacy) .a-intro-inner {
+  text-align: center;
+  max-width: 64ch;
+  margin: 0 auto;
+}
+:where(html.lander-legacy) .a-intro-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 1.5);
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--near-black);
+  margin: 0 auto calc(var(--base) * 0.9);
+  max-width: 22ch;
+}
+:where(html.lander-legacy) .a-intro-headline .accent { color: var(--tier-5); }
+:where(html.lander-legacy) .a-intro-body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-body);
+  text-align: left;
+}
+:where(html.lander-legacy) .a-intro-body p + p { margin-top: calc(var(--base) * 0.5); }
+
+/* Emphasizer: short bold phrase inline with body text.
+   Montserrat 900, brand gradient fill. */
+:where(html.lander-legacy) .a-intro-emphasizer {
+  font-weight: 900;
+  background: linear-gradient(90deg, #4F308D, #822665, #94264B, #BF252D, #CC382C, #DC531F, #E76B37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── 04 · CANS + BULLETS (merged) ───────────────────────────────────────── */
+/* Two horizontal rows stacked vertically: 3 cans side-by-side on top      */
+/* (all identical size), 3 icon bullets side-by-side beneath. Old standalone*/
+/* .a-icons section was deleted; its content folded into this section.    */
+/* .a-icons-* class names preserved so the icon item shape stays consistent*/
+/* — only the wrapping layout context changed.                             */
+:where(html.lander-legacy) .a-cans {
+  padding: calc(var(--base) * 1.6) 0 calc(var(--base) * 2.0);
+}
+:where(html.lander-legacy) .a-cans-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;
+  gap: calc(var(--base) * 0.6);
+  margin-bottom: calc(var(--base) * 1.2);
+}
+:where(html.lander-legacy) .a-cans-can {
+  /* Uniform sizing: width-locked (not max-width), so all three cans render  */
+  /* at exactly the same on-screen footprint regardless of intrinsic image   */
+  /* dimensions. Height auto + object-fit contain preserves aspect ratio.    */
+  /* Smaller than the prior horizontal trio (5.4 base) to leave clean        */
+  /* vertical space above the icon row.                                      */
+  width: calc(var(--base) * 3.6);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Icon list — 3-column horizontal row mirroring the cans row above.       */
+/* Each item keeps the in-item icon|content split (icon on left of its     */
+/* 2-col mini-grid, title + body on right).                                 */
+:where(html.lander-legacy) .a-icons-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--base) * 0.8);
+  align-items: start;
+}
+:where(html.lander-legacy) .a-icons-item {
+  display: grid;
+  grid-template-columns: calc(var(--base) * 1.4) 1fr;
+  gap: calc(var(--base) * 0.5);
+  align-items: start;
+}
+:where(html.lander-legacy) .a-icons-icon {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+:where(html.lander-legacy) .a-icons-content {
+  padding-top: calc(var(--base) * 0.05);
+}
+:where(html.lander-legacy) .a-icons-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 0.42);
+  letter-spacing: 0.005em;
+  line-height: 1.15;
+  color: var(--near-black);
+  margin-bottom: calc(var(--base) * 0.16);
+}
+:where(html.lander-legacy) .a-icons-body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.30);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-body);
+  margin: 0;
+}
+
+/* Responsive — at narrow viewports the 3-col icon row collapses to a     */
+/* single column. Cans row keeps flex-row but lets items shrink/wrap.     */
+@media (max-width: 768px) {
+  :where(html.lander-legacy) .a-icons-list { grid-template-columns: 1fr; }
+  :where(html.lander-legacy) .a-cans-row { flex-wrap: wrap; }
+}
+
+/* ── 06 · BUILD (old Heartland + How We Build merged) ───────────────────── */
+/* Route 66 heartland intro + three in-house pillars. On cream — no green */
+/* flood.                                                                 */
+:where(html.lander-legacy) .a-build {
+  background: var(--cream);
+  padding: calc(var(--base) * 1.8) 0 calc(var(--base) * 2.0);
+}
+:where(html.lander-legacy) .a-build-head {
+  margin-bottom: calc(var(--base) * 1.2);
+}
+:where(html.lander-legacy) .a-build-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 1.2);
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--near-black);
+  margin-bottom: calc(var(--base) * 0.5);
+  max-width: 18ch;
+}
+:where(html.lander-legacy) .a-build-headline .accent { color: var(--tier-5); }
+:where(html.lander-legacy) .a-build-lead {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-body);
+  max-width: 56ch;
+}
+:where(html.lander-legacy) .a-build-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: calc(var(--base) * 0.8);
+}
+:where(html.lander-legacy) .a-build-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.3);
+  padding-top: calc(var(--base) * 0.55);
+  border-top: 2px solid var(--gold);
+}
+:where(html.lander-legacy) .a-build-pillar-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 0.7);
+  letter-spacing: 0.02em;
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: var(--near-black);
+}
+:where(html.lander-legacy) .a-build-pillar-body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.34);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+/* ── 07 · PATH TO PURCHASE ──────────────────────────────────────────────────
+   Tier-5 orange flood — bookends the page to its S01 pagehero. --on-color-text
+   is the token .btn-on-color uses for its text color, keeping the solid CTA
+   in brand-color harmony with the band flood. Was tier-10 red prior to the
+   products↔about page-color swap.
+   ========================================================================== */
+:where(html.lander-legacy) .a-ptp {
+  background: var(--tier-5);
+  --on-color-text: var(--tier-5);
+  color: var(--cream);
+  padding: calc(var(--base) * 1.6) 0;
+}
+:where(html.lander-legacy) .a-ptp-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: calc(var(--base) * 1.2);
+  align-items: center;
+}
+:where(html.lander-legacy) .a-ptp-copy {
+  display: flex;
+  flex-direction: column;
+}
+:where(html.lander-legacy) .a-ptp-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 1.4);
+  letter-spacing: 0.01em;
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: calc(var(--base) * 0.4);
+}
+:where(html.lander-legacy) .a-ptp-body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(254, 251, 224, 0.85);
+  max-width: 40ch;
+}
+:where(html.lander-legacy) .a-ptp-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.3);
+  align-items: flex-start;
+  justify-self: end;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :where(html.lander-legacy) .a-ptp-inner { grid-template-columns: 1fr; }
+  :where(html.lander-legacy) .a-ptp-ctas { justify-self: start; flex-direction: row; }
+  :where(html.lander-legacy) .a-build-pillars { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  :where(html.lander-legacy) .a-build-pillars { grid-template-columns: 1fr; }
+  :where(html.lander-legacy) .a-intro-headline { font-size: calc(var(--base) * 1.35); }
+  :where(html.lander-legacy) .a-build-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html.lander-legacy) .a-ptp-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html.lander-legacy) .a-icons-item { grid-template-columns: calc(var(--base) * 1.3) 1fr; }
+}
+@media (max-width: 520px) {
+  :where(html.lander-legacy) .a-ptp-ctas { flex-direction: column; width: 100%; }
+  :where(html.lander-legacy) .a-ptp-ctas .btn { width: 100%; text-align: center; }
+}

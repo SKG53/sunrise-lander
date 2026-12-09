@@ -1,0 +1,1048 @@
+/* ==========================================================================
+   SUNRISE — products.$slug.css
+   Scoped .pd-* styles for the dynamic product detail route. All 24 SKUs
+   render through this stylesheet. Per-SKU color is injected inline via
+   style={{ background: product.color }}; this file handles everything else.
+   ========================================================================== */
+
+/* ── EYEBROW ────────────────────────────────────────────────────────────── */
+:where(html.lander-legacy) .pd-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.24);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: calc(var(--base) * 0.45);
+}
+:where(html.lander-legacy) .pd-eyebrow-on-color { color: rgba(254, 251, 224, 0.75); }
+
+:where(html.lander-legacy) .pd-section-head { margin-bottom: calc(var(--base) * 1.0); }
+:where(html.lander-legacy) .pd-section-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 1.15);
+  letter-spacing: 0.005em;
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: var(--near-black);
+  max-width: 16ch;
+}
+:where(html.lander-legacy) .pd-section-headline .accent { color: var(--flavor-color, var(--green-accent)); }
+
+/* ── 01 · BREADCRUMB ────────────────────────────────────────────────────── */
+:where(html.lander-legacy) .pd-breadcrumb {
+  padding: calc(var(--base) * 0.6) 0 0;
+}
+:where(html.lander-legacy) .pd-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) * 0.18);
+  list-style: none;
+  padding: 0;
+}
+:where(html.lander-legacy) .pd-breadcrumb li {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.30);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+:where(html.lander-legacy) .pd-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color 160ms ease-out;
+}
+:where(html.lander-legacy) .pd-breadcrumb a:hover { color: var(--gold); }
+:where(html.lander-legacy) .pd-breadcrumb-current { color: var(--near-black); font-weight: 800; }
+
+/* ── 02 · PRODUCT HERO ──────────────────────────────────────────────────── */
+:where(html.lander-legacy) .pd-hero {
+  /* Vertical padding tightened so the entire S01 (gallery + meta + CTAs) fits
+     above the fold on standard laptop/desktop viewports. The can's intrinsic
+     height — driven by aspect-ratio: 4/5 on a wide left column — was the
+     dominant height contributor; capping it via .pd-hero-can max-height below
+     does most of the work, this padding trim removes the residual margin. */
+  padding: calc(var(--base) * 0.5) 0 calc(var(--base) * 1.0);
+}
+:where(html.lander-legacy) .pd-hero-grid {
+  /* auto 1fr (was 1.25fr 1fr): the gallery column shrinks to the can's
+     intrinsic width (driven by the .pd-hero-can aspect-ratio + max-height
+     cap) and the meta column takes the remaining width minus the gap.
+     This eliminates the empty whitespace that previously appeared between
+     the right edge of the can and the column gap on wide viewports — the
+     1.25fr left column reserved more space than the can actually used.
+     Effect: can and meta sit at a natural visual distance regardless of
+     viewport width, anchored by the gap below.                          */
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(var(--base) * 1.4);
+  align-items: start;
+}
+
+:where(html.lander-legacy) .pd-hero-can {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  /* Height cap: keeps the can from dominating the viewport on wide screens.
+     65vh (was 60vh — modest size bump per founder note that the can read
+     small) still leaves ~35vh for header + meta column + CTAs, which lands
+     the bottom button inside the fold on standard laptop+ viewports. The
+     aspect-ratio constraint then drives WIDTH down (instead of stretching
+     height up), so the can stays correctly proportioned in a narrower frame.
+     min() cap: phones with locked viewport meta (width=1100) compute vh
+     against a huge logical viewport height (~2380px on iPhone 14 Pro),
+     making 65vh = ~1547px — which combined with aspect-ratio 4/5 forces
+     the can to want 1238px wide (wider than the entire viewport). The
+     520px cap matches the home hero height and keeps the can ≤416 wide
+     after aspect math, fitting comfortably in the 1fr meta column.
+     margin: 0 — was 0 auto. The .pd-hero-gallery wrapper is now sized to
+     the can's intrinsic width via width: fit-content, so auto-centering the
+     can inside its (now exactly can-width) wrapper is a no-op. Removing it
+     is what makes the thumb strip's left edge land flush with the can's
+     left edge — the wonkiness fix.                                       */
+  max-height: min(65vh, 520px);
+  width: auto;
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px rgba(26, 26, 26, 0.12);
+}
+:where(html.lander-legacy) .pd-hero-can img {
+  /* 82% (was 75%) — image fills more of the colored frame so the can reads
+     larger without enlarging the frame itself. Combined with the 60vh→65vh
+     frame bump above, the can renders ~17% larger overall.               */
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  object-position: center;
+}
+/* Gallery wrapper: stacks the main can frame above the optional thumbnail
+   strip inside the left grid cell, so the hero grid stays a clean 2-column
+   layout (can-column / meta-column). Strip is hidden when only one image.
+   width: fit-content shrinks the wrapper to its widest child (the can frame,
+   sized by aspect-ratio + max-height); max-width: 100% caps it at the grid
+   cell's available width on viewports where the can's natural width would
+   exceed the cell. Result: the thumb strip below sits in a container exactly
+   as wide as the can, so its left edge aligns with the can's left edge. */
+:where(html.lander-legacy) .pd-hero-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.4);
+  min-width: 0;
+  width: fit-content;
+  max-width: 100%;
+}
+:where(html.lander-legacy) .pd-hero-thumbs {
+  display: flex;
+  gap: calc(var(--base) * 0.25);
+  flex-wrap: wrap;
+}
+:where(html.lander-legacy) .pd-hero-thumb {
+  width: calc(var(--base) * 1.6);
+  height: calc(var(--base) * 1.6);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 160ms ease-out, transform 160ms ease-out;
+}
+:where(html.lander-legacy) .pd-hero-thumb:hover { transform: translateY(-1px); }
+:where(html.lander-legacy) .pd-hero-thumb.is-active { border-color: var(--near-black); }
+:where(html.lander-legacy) .pd-hero-thumb img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  object-position: center;
+}
+
+:where(html.lander-legacy) .pd-hero-meta {
+  /* No top padding — the flavor headline is the first element on every SKU
+     and sits flush with the top of its column, aligned with the top of the
+ can frame in the adjacent column. The lockup that briefly
+ occupied this slot above the headline on +/+/+ SKUs was
+ removed; identity is now communicated only in S02. */
+  min-width: 0;
+}
+
+:where(html.lander-legacy) .pd-hero-flavor {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 1.15);
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--flavor-color, var(--near-black));
+  margin-bottom: calc(var(--base) * 0.35);
+}
+:where(html.lander-legacy) .pd-hero-descriptor {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.3);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  /* Paired-descriptor pill — text and outline in the SKU's flavor color so
+     it reads as part of the SKU identity rather than as neutral chrome.
+     --flavor-color is set on <main> at the route level so the var resolves
+     to the active SKU; falls back to near-black for any rare non-PD reuse
+     of this class.                                                        */
+  color: var(--flavor-color, var(--near-black));
+  padding: calc(var(--base) * 0.2) calc(var(--base) * 0.5);
+  border: 1.5px solid var(--flavor-color, var(--near-black));
+  border-radius: 9999px;
+  line-height: 1;
+  margin-bottom: calc(var(--base) * 0.6);
+}
+:where(html.lander-legacy) .pd-hero-blurb {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-body);
+  max-width: 46ch;
+  margin-bottom: calc(var(--base) * 0.75);
+}
+:where(html.lander-legacy) .pd-hero-blurb p {
+  margin: 0;
+}
+:where(html.lander-legacy) .pd-hero-blurb p + p {
+  margin-top: calc(var(--base) * 0.4);
+}
+:where(html.lander-legacy) .pd-hero-blurb-rest {
+  margin-top: calc(var(--base) * 0.4);
+}
+:where(html.lander-legacy) .pd-hero-blurb-rest p + p {
+  margin-top: calc(var(--base) * 0.4);
+}
+:where(html.lander-legacy) .pd-hero-blurb-toggle {
+  display: inline-block;
+  margin-top: calc(var(--base) * 0.3);
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.36);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+:where(html.lander-legacy) .pd-hero-blurb-toggle:hover {
+  opacity: 0.7;
+}
+:where(html.lander-legacy) .pd-hero-price {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--base) * 0.12);
+  margin-bottom: calc(var(--base) * 0.5);
+}
+:where(html.lander-legacy) .pd-price-amount {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.7);
+  font-weight: 900;
+  color: var(--near-black);
+  letter-spacing: 0.005em;
+}
+:where(html.lander-legacy) .pd-price-unit {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.32);
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+:where(html.lander-legacy) .pd-hero-qty {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.3);
+  margin-bottom: calc(var(--base) * 0.55);
+}
+:where(html.lander-legacy) .pd-qty-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+:where(html.lander-legacy) .pd-qty-btn {
+  width: calc(var(--base) * 0.85);
+  height: calc(var(--base) * 0.85);
+  border: 1.5px solid var(--near-black);
+  background: transparent;
+  border-radius: 9999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 800;
+  color: var(--near-black);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 160ms ease-out, color 160ms ease-out;
+  line-height: 1;
+}
+:where(html.lander-legacy) .pd-qty-btn:hover { background: var(--near-black); color: var(--cream); }
+:where(html.lander-legacy) .pd-qty-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.42);
+  font-weight: 900;
+  color: var(--near-black);
+  min-width: calc(var(--base) * 0.9);
+  text-align: center;
+}
+:where(html.lander-legacy) .pd-hero-ctas {
+  display: flex;
+  gap: calc(var(--base) * 0.3);
+  flex-wrap: wrap;
+}
+
+/* ── 03 · STAT STRIP (12oz + 3 claim badges) ───────────────────────────── */
+/* Flavor-color flooded band — 12oz lockup in the first column, three claim
+   badges in the rest. Each claim renders horizontally (icon LEFT / label
+   RIGHT) rather than the prior stacked icon-with-baked-text layout, which
+   collapses the section's vertical height and lets the band feel composed
+   rather than empty. The baked-in wordmark inside each SVG is cropped out
+   at import (viewBox swap in products_.$slug.tsx) so the SVG paints icon-
+   only; the label sits beside it as HTML in cream. The 12oz lockup is a
+   brand-locked spec that internally hardcodes "OUNCE"/"CAN" to #1A1A1A; we
+   override every descendant color to cream via the rule below so the whole
+   composed lockup reads as a single cream unit against the flavor field.
+   No top/bottom borders — the color block IS the section break.           */
+:where(html.lander-legacy) .pd-stats {
+  background: var(--flavor-color, var(--near-black));
+  color: var(--cream);
+  padding: calc(var(--base) * 0.7) 0;
+}
+:where(html.lander-legacy) .pd-stats-grid {
+  /* Flex row instead of equal-width grid so each claim takes only the
+     width its content needs (icon square + variable-width wordmark) and
+     the four items distribute across the row evenly. The "NATURAL VEGAN"
+     wordmark is meaningfully wider than the other two; equal-width grid
+     columns would either crush it or waste space around the shorter
+     wordmarks. space-between gives every gap the same size while letting
+     individual items size to content.                                    */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--base) * 0.3);
+}
+:where(html.lander-legacy) .pd-stat {
+  display: flex;
+  flex-direction: row;
+  gap: calc(var(--base) * 0.22);
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+:where(html.lander-legacy) .pd-stat-lockup {
+  line-height: 0;
+  white-space: nowrap;
+}
+/* Force every span inside the 12oz lockup to cream — overrides the inline
+   color="#1A1A1A" emitted by the brand-locked render12ozStatBlock for the
+   "OUNCE" and "CAN" portions so the lockup reads against the flavor band.
+   The function output is unchanged; only its display-layer color adapts.  */
+:where(html.lander-legacy) .pd-stats .pd-stat-lockup,
+:where(html.lander-legacy) .pd-stats .pd-stat-lockup * {
+  color: var(--cream) !important;
+}
+
+/* Claim badges — icon (cls-2 graphic) on the left, wordmark (cls-1 text)
+   on the right, both sourced from the same canonical claim SVG via
+   per-half viewBox crops at import. The icon container is a square; the
+   wordmark container matches its own height and lets the SVG width
+   auto-derive from the natural viewBox aspect (1.96:1 gluten-free,
+   2.27:1 zero-alcohol, 2.57:1 natural-vegan). Both inherit color: cream
+   from .pd-claim — cls-2 already uses fill: currentColor in the source,
+   and cls-1's hardcoded #424241 fill is rewritten to currentColor at
+   crop time so cream cascades without needing an !important override.
+
+   Sizing dials: --claim-icon-size and --claim-text-size are split so
+   the icon glyph can read with more visual weight than the wordmark
+   without changing the wordmark size. At equal sizes the icon's small
+   graphic shape was visually lost against the wordmark's heavier
+   letterform mass; sizing the icon up (1.4×) versus the wordmark (1.2×)
+   re-establishes the icon as the visual anchor with the wordmark as
+   its label. The 12oz lockup is sized independently via its own render
+   call (base * 2.64) as the band's focal stat.                          */
+:where(html.lander-legacy) .pd-claim {
+  --claim-icon-size: calc(var(--base) * 1.4);
+  --claim-text-size: calc(var(--base) * 1.2);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--base) * 0.22);
+  color: var(--cream);
+  flex-shrink: 1;
+  min-width: 0;
+}
+:where(html.lander-legacy) .pd-claim-icon {
+  width: var(--claim-icon-size);
+  height: var(--claim-icon-size);
+  display: block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+:where(html.lander-legacy) .pd-claim-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+:where(html.lander-legacy) .pd-claim-text {
+  height: var(--claim-text-size);
+  display: block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+:where(html.lander-legacy) .pd-claim-text svg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+/* ── 04 · WHAT'S INSIDE (verbatim mirror of home .s04-whats-inside) ─────── */
+/* Markup, classes, values, and ingredient alignment mirror home's S05       */
+/* exactly. If home.css s04-* values change, update both in the same patch.  */
+:where(html.lander-legacy) .pd-ingredients {
+  background: var(--cream);
+  padding: calc(var(--base) * 2.0) 0 calc(var(--base) * 2.2);
+}
+:where(html.lander-legacy) .pd-ingredients .container {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 1.0);
+}
+:where(html.lander-legacy) .pd-inside-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 1.5);
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.0;
+  text-align: center;
+  margin: 0;
+}
+:where(html.lander-legacy) .pd-inside-headline .accent { color: var(--flavor-color, var(--green-accent)); }
+:where(html.lander-legacy) .pd-inside-trifecta {
+  display: grid;
+  grid-template-columns: 1fr minmax(calc(var(--base) * 8), 1.1fr) 1fr;
+  gap: calc(var(--base) * 0.2);
+  align-items: stretch;
+}
+:where(html.lander-legacy) .pd-inside-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--base) * 0.6);
+}
+/* Inward-pointing alignment: left column right-aligned, right column left-
+   aligned, so both columns' ingredient lines hug the center can.            */
+:where(html.lander-legacy) .pd-inside-col-left  { text-align: left;  align-items: flex-end; }
+:where(html.lander-legacy) .pd-inside-col-right { text-align: right; align-items: flex-start; }
+:where(html.lander-legacy) .pd-inside-ing {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.12);
+  max-width: calc(var(--base) * 6);
+}
+:where(html.lander-legacy) .pd-inside-ing-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.38);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.1;
+}
+:where(html.lander-legacy) .pd-inside-ing-desc {
+  font-size: calc(var(--base) * 0.32);
+  font-weight: 400;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+:where(html.lander-legacy) .pd-inside-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+:where(html.lander-legacy) .pd-inside-can {
+  width: 100%;
+  max-width: calc(var(--base) * 6.8);
+  height: auto;
+  display: block;
+}
+
+/* ── 05 · OTHERS IN TIER ────────────────────────────────────────────────── */
+:where(html.lander-legacy) .pd-related {
+  padding: calc(var(--base) * 1.6) 0 calc(var(--base) * 1.8);
+}
+/* Scoped centering for the related-products section heading only — keeps
+   the FAQ heading (which also uses .pd-section-head) left-aligned per its
+   existing visual rhythm. Founder request: center this heading so it pairs
+   with the now-centered name/descriptor/CTA stack on each card below.    */
+:where(html.lander-legacy) .pd-related .pd-section-head { text-align: center; }
+:where(html.lander-legacy) .pd-related .pd-section-headline {
+  margin-left: auto;
+  margin-right: auto;
+}
+:where(html.lander-legacy) .pd-related-grid {
+  /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — original was
+     display: grid; grid-template-columns: repeat(5, 1fr).
+     Switched to flex with capped basis + justify-content: center so live
+     PD pages (10mg = 2 siblings, 60mg = 4 siblings) show their incomplete
+     row centered instead of left-aligned. With 5 siblings (revival), the
+     row fills exactly — visually identical to the original 5-col grid. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--base) * 0.4);
+}
+:where(html.lander-legacy) .pd-related-card {
+  /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis matches the
+     original 5-col grid track width (1/5 minus 4 gap allocations). */
+  flex: 0 0 calc((100% - 4 * (var(--base) * 0.4)) / 5);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  /* 2px flavor-color outline so the lower (cream meta + CTA) portion of
+     the card reads against the cream page background. Matches the home
+     S03 cards (.s03-card border) for visual consistency between home and
+     product detail. --pd-related-color is set inline per card; falls back
+     to cream for any rare non-PD reuse.                                  */
+  border: 2px solid var(--pd-related-color, var(--cream));
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+:where(html.lander-legacy) .pd-related-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26, 26, 26, 0.15);
+}
+:where(html.lander-legacy) .pd-related-can {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  /* Flavor-color flood matches home S03 .s03-card-can. Replaces the prior
+     rgba(26,26,26,0.04) faint gray field, which read as a placeholder
+     swatch rather than a SKU-colored card. --pd-related-color is set
+     inline on the parent card; fallback ensures the prior look is reused
+     if the var is somehow missing.                                        */
+  background: var(--pd-related-color, rgba(26, 26, 26, 0.04));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--base) * 0.3);
+  font-size: calc(var(--base) * 0.18);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.32);
+  overflow: hidden;
+}
+:where(html.lander-legacy) .pd-related-can:not(.has-image)::before {
+  content: 'Can Image';
+}
+:where(html.lander-legacy) .pd-related-can img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  object-position: center;
+}
+:where(html.lander-legacy) .pd-related-meta {
+  padding: calc(var(--base) * 0.32) calc(var(--base) * 0.32) calc(var(--base) * 0.28);
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: calc(var(--base) * 0.1);
+}
+:where(html.lander-legacy) .pd-related-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.33);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--near-black);
+  line-height: 1.2;
+  text-align: center;
+}
+:where(html.lander-legacy) .pd-related-descriptor {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.22);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-accent);
+  text-align: center;
+}
+
+/* CTA — solid filled pill in the SKU's flavor color, cream label/arrow.
+   Border in the same flavor color is what keeps the button visible when
+   the cream wipe completes on hover (cream pill on cream meta would
+   otherwise blend into the card background and "disappear"). margin-top:
+   auto (via `auto` in shorthand) pins the CTA to the bottom of the card
+   so all CTAs align horizontally across the row regardless of meta-block
+   height. Hover state: a cream ::before pseudo wipes left-to-right inside
+   the pill, and the label + arrow flip from cream to the flavor color so
+   they remain readable against the cream wipe. Mirrors .p-flavor-cta on
+   the Products grid one-for-one so the two grids feel like the same
+   component.                                                             */
+:where(html.lander-legacy) .pd-related-cta {
+  margin: auto calc(var(--base) * 0.32) calc(var(--base) * 0.32);
+  padding: calc(var(--base) * 0.32) calc(var(--base) * 0.5);
+  background: var(--pd-related-color, var(--near-black));
+  border: 2px solid var(--pd-related-color, var(--near-black));
+  border-radius: 9999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--base) * 0.22);
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.255);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+:where(html.lander-legacy) .pd-related-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 400ms ease-out;
+  z-index: 0;
+}
+:where(html.lander-legacy) .pd-related-cta-label,
+:where(html.lander-legacy) .pd-related-cta-arrow {
+  position: relative;
+  z-index: 1;
+  transition: color 200ms ease-out;
+}
+:where(html.lander-legacy) .pd-related-cta-label {
+  line-height: 1;
+}
+:where(html.lander-legacy) .pd-related-cta-arrow {
+  display: inline-block;
+  font-size: 1.15em;
+  line-height: 1;
+}
+:where(html.lander-legacy) .pd-related-card:hover .pd-related-cta::before {
+  clip-path: inset(0 0 0 0);
+}
+:where(html.lander-legacy) .pd-related-card:hover .pd-related-cta-label,
+:where(html.lander-legacy) .pd-related-card:hover .pd-related-cta-arrow {
+  color: var(--pd-related-color, var(--near-black));
+}
+:where(html.lander-legacy) .pd-related-card:hover .pd-related-cta-arrow {
+  animation: pd-related-arrow-dance--lg 400ms ease-out;
+}
+@keyframes pd-related-arrow-dance--lg {
+  0%   { transform: translateX(0);                       opacity: 1; }
+  25%  { transform: translateX(0);                       opacity: 0; }
+  26%  { transform: translateX(calc(var(--base) * -0.4)); opacity: 0; }
+  100% { transform: translateX(0);                       opacity: 1; }
+}
+/* lockup — vertical strip anchored to the can-frame's bottom */
+/* right corner. Lives inside .pd-related-can (via RelatedCan's children   */
+/* prop) so absolute positioning is scoped to the flavor-flooded portion  */
+/* of the card.                                                            */
+/*                                                                         */
+/* Rotation pivot is the lockup's own bottom-left corner (transform-origin */
+/* 0 100%) — NOT center. With center-pivot the visible vertical extent     */
+/* scales with text width (W), so +'s longer wordmark pushed below the */
+/* cream line while shorter +/+ sat noticeably higher above it. With */
+/* bottom-left pivot, the visible bottom-right of the rotated text always  */
+/* lands at the pivot point regardless of W — all three end */
+/* at the same Y, with bottoms ~0.15×base above the can/meta boundary.     */
+/* The variants differ only in how far up the can-frame they extend (W is  */
+/* the post-rotation visible height): + reaches further up because */
+/* its wordmark is wider, +/+ are more compact. */
+/*                                                                         */
+/* Corner is a 0×0 positioning anchor at the can-frame's bottom-right,     */
+/* lifted by a small buffer above cream. The lockup is absolute-positioned */
+/* with bottom: 0; left: 0 of that anchor; rotation places visible content */
+/* up-and-left from the anchor into the flooded area. Pre-rotation layout  */
+/* extends right past can-frame-right but is invisible — only the rotated  */
+/* paint region renders, and that's inside .pd-related-can's bounds.       */
+/* Painted cream for on-color contrast. pointer-events: none keeps clicks  */
+/* on the parent <Link>.                                                   */
+:where(html.lander-legacy) .pd-related-corner {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--base) * 0.15);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+:where(html.lander-legacy) .pd-related-corner > * {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: inline-block;
+  transform: rotate(-90deg);
+  transform-origin: 0 100%;
+  white-space: nowrap;
+}
+
+/* ── 06 · STORY (variant only — three-element band on flavor flood) ─
+   Layout: three peer elements on a flex row distributed by space-evenly.
+   The container's width drives the spacing — each gap (including the two
+   outer edge gaps) gets equal share of free space. Children are sized
+ intrinsically so the rhythm adapts to whichever + flavor
+   the SKU has.
+
+ E1.pd--icon — inline-SVG icon component. Background
+                                 circle filled with the SKU's flavor color
+                                 to match the section flood (renders
+                                 invisible); cream glyph reads on the flood.
+                                 Sized via width/height in CSS (base * 4.8)
+                                 since the inline <svg> has no intrinsic
+                                 dimensions.
+ E2.pd--lockup — host for the brand-locked +30 MG /
+ (or / ) potency lockup. Painted at
+                                 base * 1.8 in cream via innerHTML in
+                                 useEffect.
+ E3.pd--right — italic "Best for {X}" subhead + three
+                                 stacked body paragraphs.
+
+   Vertical alignment via align-items: center centers each peer at its own
+   midline. The icon (square) and the copy block (tall) have very different
+   heights; centering keeps the lockup visually balanced between them.
+
+   Section height tuning (founder request: shave 30-40% off vertical):
+     · icon       4.8base  → 3.6base  (still ~225% of original 1.6 anchor)
+     · padding    1.2base  → 0.65base (was generous, now moderate)
+     · body LH    1.5      → 1.4      (tightens 3-paragraph stack)
+     · right gap  0.24base → 0.18base (between bestfor + 3 body lines)
+     · bestfor mb 0.15base → 0.10base (between subhead and first body)
+   Combined, these reduce section height roughly from ~360px to ~245px at
+   base 50px (~32% reduction), with copy block and icon now near-equal
+   height anchors and padding still readable as intentional margin.       */
+:where(html.lander-legacy) .pd-variant {
+  color: var(--cream);
+  padding: calc(var(--base) * 0.65) 0;
+}
+:where(html.lander-legacy) .pd-variant-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: calc(var(--base) * 0.8);
+  flex-wrap: wrap;
+}
+:where(html.lander-legacy) .pd-variant-icon {
+  /* Inline-SVG; CSS owns size since the SVG itself declares no width/height.
+     base * 3.6 (was 4.8 — 25% smaller). Still ~225% of the original 1.6
+     anchor size, so the icon remains the dominant visual element while
+     the section as a whole reads more compact.                          */
+  width: calc(var(--base) * 3.6);
+  height: calc(var(--base) * 3.6);
+  display: block;
+  flex-shrink: 0;
+}
+:where(html.lander-legacy) .pd-variant-lockup {
+  display: inline-block;
+  line-height: 0;
+  flex-shrink: 0;
+  /* Host for the brand-locked +30 MG / potency lockup. Empty
+     in SSR markup; hydration-time useEffect writes the lockup HTML via
+     innerHTML at base * 1.8 in cream against the flavor-color flood.    */
+}
+:where(html.lander-legacy) .pd-variant-right {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.18);
+  min-width: 0;
+  /* Capped width keeps the three-element rhythm balanced — without this,
+     the copy block would consume any extra horizontal space and crowd
+     the icon and lockup against the left edge. 46ch matches the hero
+     blurb's max-width for a consistent reading line across the page. */
+  max-width: 46ch;
+}
+:where(html.lander-legacy) .pd-variant-bestfor {
+  font-family: 'Montserrat', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: calc(var(--base) * 0.46);
+  letter-spacing: 0.005em;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: calc(var(--base) * 0.10);
+}
+:where(html.lander-legacy) .pd-variant-body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.32);
+  font-weight: 400;
+  line-height: 1.4;
+  color: rgba(254, 251, 224, 0.9);
+  margin: 0;
+}
+
+/* ── 07 · FAQ ───────────────────────────────────────────────────────────── */
+:where(html.lander-legacy) .pd-faq {
+  padding: calc(var(--base) * 1.6) 0 calc(var(--base) * 1.8);
+}
+:where(html.lander-legacy) .pd-faq-list {
+  border-top: 1.5px solid var(--near-black);
+}
+:where(html.lander-legacy) .pd-faq-item {
+  border-bottom: 1px solid var(--warm-gray-faint);
+}
+:where(html.lander-legacy) .pd-faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--base) * 0.55) 0;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--near-black);
+  line-height: 1.3;
+  list-style: none;
+  gap: calc(var(--base) * 0.5);
+}
+:where(html.lander-legacy) .pd-faq-q::-webkit-details-marker { display: none; }
+:where(html.lander-legacy) .pd-faq-chev {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.6);
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 240ms ease-out;
+}
+:where(html.lander-legacy) .pd-faq-item[open] .pd-faq-chev {
+  transform: rotate(45deg);
+}
+:where(html.lander-legacy) .pd-faq-a {
+  padding: 0 0 calc(var(--base) * 0.55);
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.34);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-body);
+  max-width: 62ch;
+}
+
+/* "See the full FAQ →" wayfinding link beneath the PDP FAQ list. Matches
+   home + products page treatment for consistency. Wayfinding link, not CTA. */
+:where(html.lander-legacy) .pd-faq-more {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(var(--base) * 0.7);
+}
+:where(html.lander-legacy) .pd-faq-more-link {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.36);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--near-black);
+  text-decoration: none;
+  border-bottom: 1px solid var(--near-black);
+  padding-bottom: 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+:where(html.lander-legacy) .pd-faq-more-link:hover {
+  color: var(--tier-10);
+  border-bottom-color: var(--tier-10);
+}
+:where(html.lander-legacy) .pd-faq-more-link span {
+  display: inline-block;
+  margin-left: calc(var(--base) * 0.18);
+  transition: transform 0.2s ease;
+}
+:where(html.lander-legacy) .pd-faq-more-link:hover span {
+  transform: translateX(3px);
+}
+
+/* ── 08 · PATH TO PURCHASE (per-SKU flavor color flood, inline-styled) ──── */
+:where(html.lander-legacy) .pd-ptp {
+  color: var(--cream);
+  padding: calc(var(--base) * 1.6) 0;
+  /* background set inline via product.color per-SKU */
+}
+:where(html.lander-legacy) .pd-ptp-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: calc(var(--base) * 1.2);
+  align-items: center;
+}
+:where(html.lander-legacy) .pd-ptp-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: calc(var(--base) * 1.4);
+  letter-spacing: 0.01em;
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: calc(var(--base) * 0.35);
+}
+/* PtP headline wrap rules:                                                  */
+/*   line 1 ("Now you know") — must always render on a single line; nowrap.  */
+/*   line 2 (flavor name)    — natural wrap, allowed to break onto 1–2 lines */
+/*                             for longer flavors (e.g. "Strawberry          */
+/*                             Watermelon", "Blueberry Pomegranate").        */
+:where(html.lander-legacy) .pd-ptp-line-1 {
+  white-space: nowrap;
+}
+:where(html.lander-legacy) .pd-ptp-line-2 {
+  display: inline;
+}
+:where(html.lander-legacy) .pd-ptp-body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: calc(var(--base) * 0.4);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(254, 251, 224, 0.85);
+  max-width: 40ch;
+}
+:where(html.lander-legacy) .pd-ptp-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.3);
+  align-items: flex-start;
+  justify-self: end;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :where(html.lander-legacy) .pd-hero-grid { grid-template-columns: 1fr; gap: calc(var(--base) * 0.8); }
+  :where(html.lander-legacy) .pd-hero-can { max-width: calc(var(--base) * 10); margin: 0 auto; }
+  /* On mobile the grid collapses to one column. The gallery wrapper is
+     width: fit-content (base style), so it shrink-wraps to the can's mobile
+     max-width (10base). margin: 0 auto re-centers that shrink-wrapped unit
+     inside the full-bleed grid cell, keeping the can+thumbs visually
+     centered as a unit on phones. The desktop alignment fix (thumb-strip
+     flush-left with can) is preserved because both still share a left edge
+     within the now-centered gallery wrapper. */
+  :where(html.lander-legacy) .pd-hero-gallery { margin: 0 auto; }
+  :where(html.lander-legacy) .pd-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis replaces
+     grid-template-columns. Original: .pd-related-grid { grid-template-columns: repeat(3, 1fr); } */
+  :where(html.lander-legacy) .pd-related-card { flex-basis: calc((100% - 2 * (var(--base) * 0.4)) / 3); }
+  /* section is a flex row on desktop (space-evenly). On tablet
+     and below it stacks: column direction, items centered, comfortable
+     vertical gap. The icon, lockup, and copy still appear in the same
+     reading order, just stacked instead of distributed horizontally. */
+  :where(html.lander-legacy) .pd-variant-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--base) * 0.7);
+  }
+  :where(html.lander-legacy) .pd-variant-right { text-align: center; align-items: center; }
+  :where(html.lander-legacy) .pd-ptp-inner { grid-template-columns: 1fr; }
+  :where(html.lander-legacy) .pd-ptp-ctas { justify-self: start; flex-direction: row; }
+}
+@media (max-width: 980px) {
+  :where(html.lander-legacy) .pd-inside-trifecta {
+    grid-template-columns: 1fr;
+    gap: calc(var(--base) * 1.2);
+  }
+  :where(html.lander-legacy) .pd-inside-col-left,
+  :where(html.lander-legacy) .pd-inside-col-right {
+    text-align: left;
+    align-items: flex-start;
+  }
+  :where(html.lander-legacy) .pd-inside-ing { max-width: none; }
+  :where(html.lander-legacy) .pd-inside-center { order: -1; }
+}
+@media (max-width: 768px) {
+  :where(html.lander-legacy) .pd-section-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html.lander-legacy) .pd-ptp-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html.lander-legacy) .pd-inside-headline { font-size: calc(var(--base) * 1.35); }
+  /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis replaces
+     grid-template-columns. Original: .pd-related-grid { grid-template-columns: repeat(2, 1fr); } */
+  :where(html.lander-legacy) .pd-related-card { flex-basis: calc((100% - (var(--base) * 0.4)) / 2); }
+  :where(html.lander-legacy) .pd-variant-grid { gap: calc(var(--base) * 0.55); }
+  :where(html.lander-legacy) .pd-variant-bestfor { font-size: calc(var(--base) * 0.42); }
+}
+@media (max-width: 520px) {
+  :where(html.lander-legacy) .pd-ptp-ctas { flex-direction: column; width: 100%; }
+  :where(html.lander-legacy) .pd-ptp-ctas .btn { width: 100%; text-align: center; }
+  :where(html.lander-legacy) .pd-hero-ctas { flex-direction: column; width: 100%; }
+  :where(html.lander-legacy) .pd-hero-ctas .btn { width: 100%; text-align: center; }
+}
+
+/* ── Shopify wiring: pack selector ──────────────────────────────────────── */
+/* Each pack button shows the pack name (e.g. "12 PACK") on top and an     */
+/* optional "Save X%" sub-line below, computed live from the variant       */
+/* price ladder (see savingsByPack memo in the route). The smallest pack   */
+/* is the baseline and never displays a savings badge — there's nothing   */
+/* to compare it against. align-items: stretch on the row means the       */
+/* baseline button auto-matches the height of the taller siblings so the  */
+/* row stays visually even.                                                */
+/*                                                                         */
+/* Color treatment uses the product's flavor color throughout: the         */
+/* savings line is painted in --flavor-color when the button is idle (a   */
+/* small punch of brand color on the cream background), and shifts to     */
+/* cream when the button is selected (selected = flavor-color flooded     */
+/* background, so cream-on-color preserves contrast). The pack-name line  */
+/* keeps its existing near-black / cream treatment so the savings line    */
+/* reads as supporting metadata rather than a primary content tier.       */
+:where(html.lander-legacy) .pd-hero-pack {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.75rem 0 calc(var(--base) * 0.55);
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+:where(html.lander-legacy) .pd-pack-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(26, 26, 26, 0.25);
+  background: transparent;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+:where(html.lander-legacy) .pd-pack-btn-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+:where(html.lander-legacy) .pd-pack-btn-savings {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flavor-color, #1a1a1a);
+  line-height: 1;
+}
+:where(html.lander-legacy) .pd-pack-btn:hover {
+  border-color: rgba(26, 26, 26, 0.5);
+}
+:where(html.lander-legacy) .pd-pack-btn.is-selected {
+  background: var(--flavor-color, #1a1a1a);
+  border-color: var(--flavor-color, #1a1a1a);
+  color: #fefbe0;
+}
+:where(html.lander-legacy) .pd-pack-btn.is-selected .pd-pack-btn-savings {
+  color: #fefbe0;
+}

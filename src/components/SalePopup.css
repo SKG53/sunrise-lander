@@ -1,0 +1,127 @@
+/* SALE POPUP (lib/sale.ts). Same visual language as the age gate and the old
+   Spin & Save card: cream card, near-black type, pill buttons, var(--base). */
+.sale-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998; /* one below .age-gate */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--base) * 0.4);
+}
+.sale-pop-backdrop { position: absolute; inset: 0; background: rgba(26, 26, 26, 0.78); }
+.sale-pop-card {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--base) * 9.5);
+  max-height: 94vh;
+  overflow: hidden auto;
+  background: var(--cream);
+  color: var(--near-black);
+  border-radius: calc(var(--base) * 0.18);
+  padding: calc(var(--base) * 0.8) calc(var(--base) * 0.8) calc(var(--base) * 0.6);
+  box-shadow: 0 calc(var(--base) * 0.3) calc(var(--base) * 1) rgba(0, 0, 0, 0.25);
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+}
+.sale-pop-close {
+  position: absolute;
+  top: calc(var(--base) * 0.18);
+  right: calc(var(--base) * 0.28);
+  background: none;
+  border: 0;
+  font-size: calc(var(--base) * 0.6);
+  line-height: 1;
+  color: var(--near-black);
+  cursor: pointer;
+}
+.sale-pop-wordmark { display: flex; justify-content: center; margin-bottom: 14px; line-height: 0; }
+.sale-pop-card .sale-pop-kicker {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--near-black);
+  margin: 4px 0 20px;
+}
+/* Two deals stacked, one on top of the other at every size (founder, Nov 13);
+   each: gold ribbon, tier lockups underneath. */
+.sale-pop-deals {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  margin: 0 0 18px;
+  padding: 14px 0;
+  border-top: 1.5px solid rgba(26, 26, 26, 0.1);
+  border-bottom: 1.5px solid rgba(26, 26, 26, 0.1);
+}
+.sale-pop-deal { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 8px; }
+.sale-pop-divider { flex: none; width: 100%; height: 1.5px; margin: 12px 0; background: rgba(26, 26, 26, 0.1); }
+/* Gold ribbon per deal (SaleRibbon, shared with the home/products block). */
+.sale-pop-card .sale-pop-ribbon { width: 220px; max-width: 100%; }
+.sale-pop-tiers { display: flex; align-items: center; gap: 6px; }
+.sale-pop-lockup { display: inline-flex; flex: none; line-height: 0; white-space: nowrap; }
+.sale-pop-and { font-size: 18px; font-weight: 900; color: var(--near-black); line-height: 1; }
+.sale-pop-card .sale-pop-body { text-wrap: balance; font-size: 15px; font-weight: 700; line-height: 1.4; margin: 0 0 18px; color: var(--near-black); }
+.sale-pop-card .sale-pop-note { text-wrap: balance; font-size: 13px; line-height: 1.4; color: var(--text-secondary); margin: 0 0 18px; }
+.sale-pop-cta {
+  display: inline-block;
+  background: var(--tier-10);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 13px 34px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.sale-pop-cta:hover { background: var(--tier-10-hover); }
+@media (max-width: 520px) {
+  .sale-pop-card { padding: 26px 20px 20px; }
+  .sale-pop-card .sale-pop-kicker { font-size: 28px; }
+  .sale-pop-deals { padding: 12px 0; }
+  .sale-pop-divider { margin: 10px 0; }
+  .sale-pop-card .sale-pop-ribbon { width: 180px; }
+  .sale-pop-card .sale-pop-body { font-size: 14px; }
+}
+
+/* BLACK FRIDAY MEGA SALE card (Nov 27): same lines as the Mega block and the
+   GM6 email; the big line carries the wordmark gradient, as in the email.
+   Nov 29: every line is sized to the CARD's width (container units), so
+   nothing wraps or spills out on any screen (the card stays 9.5 base wide
+   while phones between 431 and 1000px were getting the 40px desktop type).
+   The px line before each min() is the fallback for browsers without
+   container units. */
+.sale-pop-card {
+  container-type: inline-size;
+  /* Nov 29: the card used to stay 304px wide on every screen up to ~800px,
+     so on bigger phones it sat small in the middle. Now up to 88% of the
+     screen (max 440px), never narrower than before. */
+  max-width: max(calc(var(--base) * 9.5), min(440px, 88vw));
+}
+.sale-pop-mega { margin: 0 0 16px; display: flex; flex-direction: column; align-items: center; line-height: 1; font-family: 'Montserrat', sans-serif; }
+.sale-pop-mega .sale-pop-kicker { margin: 0; white-space: nowrap; font-size: 26px; font-size: min(34px, 11cqi); }
+/* Nov 30: EXTENDED SALE (13 letters, ≈12.4em with tracking) caps at 7.8cqi. */
+.sale-pop-mega-name { margin-top: 6px; font-size: 17px; font-size: min(20px, 7.8cqi); font-weight: 800; letter-spacing: 0.22em; padding-left: 0.22em; color: var(--gold); white-space: nowrap; }
+.sale-pop-mega-big {
+  margin-top: 14px;
+  font-size: 30px;
+  font-size: min(40px, 12.4cqi);
+  font-weight: 900;
+  line-height: 1.02;
+  background: linear-gradient(90deg, #4F308D, #822665, #BF252D, #DC531F);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sale-pop-mega-line { display: block; white-space: nowrap; }
+.sale-pop-mega-every { margin-top: 10px; font-size: 13px; font-size: min(15px, 8cqi); font-weight: 800; letter-spacing: 0.16em; padding-left: 0.16em; color: var(--near-black); white-space: nowrap; }
+@media (max-width: 520px) {
+  .sale-pop-mega .sale-pop-kicker { font-size: min(28px, 11cqi); }
+  .sale-pop-mega-name { font-size: min(17px, 7.8cqi); }
+  .sale-pop-mega-big { font-size: min(36px, 12.4cqi); }
+  .sale-pop-mega-every { font-size: min(13px, 8cqi); }
+}

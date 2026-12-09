@@ -10,7 +10,7 @@
 /* (same treatment on every page, only the bg color changes); amber +     */
 /* cream runs close to WCAG large-text contrast — monitor in production   */
 /* and add a subtle text-shadow if it reads too soft.                     */
-.p-pagehero {
+:where(html:not(.lander-legacy)) .p-pagehero {
   background: var(--tier-10);
   /* 75% of original vertical size — min-height 50vh→37.5vh + padding-block
      2×base→1.5×base. Flex centering preserves text position; banner copy
@@ -21,7 +21,7 @@
   justify-content: center;
   padding: calc(var(--base) * 1.5) calc(var(--base) * 1);
 }
-.p-pagehero-title {
+:where(html:not(.lander-legacy)) .p-pagehero-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: clamp(calc(var(--base) * 1.5), 9vw, calc(var(--base) * 4.2));
@@ -38,23 +38,23 @@
 /* for step-based overlay animations). 50ms between characters =         */
 /* brisk typing rhythm matching home S02; 0.20s initial delay lets the   */
 /* page settle visually before the title starts.                         */
-.p-pagehero-title span {
+:where(html:not(.lander-legacy)) .p-pagehero-title span {
   opacity: 0;
   animation: pagehero-char-in 0.05s ease-out forwards;
 }
-.p-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
-.p-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
-.p-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
-.p-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
-.p-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
-.p-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
-.p-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
-.p-pagehero-title span:nth-child(8) { animation-delay: 0.55s; }
+:where(html:not(.lander-legacy)) .p-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
+:where(html:not(.lander-legacy)) .p-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
+:where(html:not(.lander-legacy)) .p-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
+:where(html:not(.lander-legacy)) .p-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
+:where(html:not(.lander-legacy)) .p-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
+:where(html:not(.lander-legacy)) .p-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
+:where(html:not(.lander-legacy)) .p-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
+:where(html:not(.lander-legacy)) .p-pagehero-title span:nth-child(8) { animation-delay: 0.55s; }
 @keyframes pagehero-char-in {
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .p-pagehero-title span { opacity: 1; animation: none; }
+  :where(html:not(.lander-legacy)) .p-pagehero-title span { opacity: 1; animation: none; }
 }
 
 /* ── 02 · HERO ──────────────────────────────────────────────────────────── */
@@ -64,13 +64,13 @@
 /* then a cream page-intro module (bold H1 + short body), then the first    */
 /* dense content section. Padding tuned to ABOUT's values (2.4 / 2.0) —     */
 /* the Effects grid below has the visual weight of About's Origin section. */
-.p-hero {
-  padding: calc(var(--base) * 2.4) 0 calc(var(--base) * 0.8);
+:where(html:not(.lander-legacy)) .p-hero {
+  padding: calc(var(--base) * 1.8) 0 calc(var(--base) * 0.6); /* desktop rhythm −25% (was 2.4 / 0.8) */
 }
-.p-hero-inner {
+:where(html:not(.lander-legacy)) .p-hero-inner {
   text-align: center;
 }
-.p-hero-headline {
+:where(html:not(.lander-legacy)) .p-hero-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.5);
@@ -80,10 +80,9 @@
   color: var(--near-black);
   margin: 0 auto calc(var(--base) * 0.6);
   max-width: 18ch;
-  text-align: center;
 }
-.p-hero-headline .accent { color: var(--tier-10); }
-.p-hero-body {
+:where(html:not(.lander-legacy)) .p-hero-headline .accent { color: var(--tier-10); }
+:where(html:not(.lander-legacy)) .p-hero-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.42);
   font-weight: 400;
@@ -94,19 +93,19 @@
   margin-right: auto;
 }
 
-/* ── FIND YOUR EFFECT (4-card: Core + //) ─────────────────────── */
-.p-effects {
+/* ── FIND YOUR EFFECT (4-card: Core + CBG/CBN/THCV) ─────────────────────── */
+:where(html:not(.lander-legacy)) .p-effects {
   background: var(--cream);
-  padding: calc(var(--base) * 1.2) 0 calc(var(--base) * 2.2);
+  padding: calc(var(--base) * 0.9) 0 calc(var(--base) * 1.65); /* desktop rhythm −25% (was 1.2 / 2.2) */
 }
-.p-effects .container {
+:where(html:not(.lander-legacy)) .p-effects .container {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.35);
 }
-.p-effects-headline {
+:where(html:not(.lander-legacy)) .p-effects-headline {
   font-family: 'Montserrat', sans-serif;
-  font-size: calc(var(--base) * 1.0);
+  font-size: calc(var(--base) * 1.5);
   font-weight: 900;
   letter-spacing: 0.015em;
   text-transform: uppercase;
@@ -117,11 +116,11 @@
   justify-content: center;
   gap: 0.4em;
 }
-.p-effects-headline .accent { color: var(--tier-10); }
+:where(html:not(.lander-legacy)) .p-effects-headline .accent { color: var(--tier-10); }
 /* SUNRISE wordmark mounted client-side via renderWordmark(); sized to the
    headline so it sits at the same cap height as "FIND YOUR", per DTC Card 02. */
-.p-effects-wordmark { display: inline-flex; }
-.p-effects-subhead {
+:where(html:not(.lander-legacy)) .p-effects-wordmark { display: inline-flex; }
+:where(html:not(.lander-legacy)) .p-effects-subhead {
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
   line-height: 1.5;
@@ -131,13 +130,13 @@
   margin-right: auto;
   text-align: center;
 }
-.p-effects-grid {
+:where(html:not(.lander-legacy)) .p-effects-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: calc(var(--base) * 0.3);
   margin-top: calc(var(--base) * 0.6);
 }
-.p-effect-card {
+:where(html:not(.lander-legacy)) .p-effect-card {
   padding: calc(var(--base) * 0.8) calc(var(--base) * 0.7);
   color: var(--cream);
   border-radius: 4px;
@@ -148,13 +147,13 @@
   min-height: calc(var(--base) * 6.5);
   min-width: 0;
 }
-.p-effect-icon {
+:where(html:not(.lander-legacy)) .p-effect-icon {
   width: calc(var(--base) * 2.08);
   height: calc(var(--base) * 2.08);
   flex-shrink: 0;
   margin-bottom: calc(var(--base) * 0.2);
 }
-.p-effect-symbol {
+:where(html:not(.lander-legacy)) .p-effect-symbol {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,7 +162,7 @@
   min-height: calc(var(--base) * 1.05);
   margin-bottom: calc(var(--base) * 0.25);
 }
-.p-effect-bestfor {
+:where(html:not(.lander-legacy)) .p-effect-bestfor {
   font-size: calc(var(--base) * 0.22);
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -173,36 +172,45 @@
   min-height: calc(var(--base) * 0.6);
   margin-bottom: calc(var(--base) * 0.25);
 }
-.p-effect-body {
+:where(html:not(.lander-legacy)) .p-effect-body {
   font-size: calc(var(--base) * 0.26);
   font-weight: 400;
   line-height: 1.45;
   color: rgba(254, 251, 224, 0.85);
   max-width: 26ch;
 }
-.p-effect-spacer {
+:where(html:not(.lander-legacy)) .p-effect-spacer {
   flex: 1;
   min-height: calc(var(--base) * 0.3);
 }
-.p-effect-foot {
+:where(html:not(.lander-legacy)) .p-effect-foot {
   font-size: calc(var(--base) * 0.21);
   font-weight: 800;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: rgba(254, 251, 224, 0.85);
 }
+/* Collapse wrapper + toggle are a MOBILE-ONLY disclosure (see the <=768 block).
+   On desktop/tablet the wrapper dissolves (display:contents) so body/spacer/foot
+   are direct flex children of the card exactly as before, and the toggle is
+   hidden — desktop layout is unchanged. These hooks (p-effect-collapse /
+   -toggle / -grid--collapsible) exist only on the products page, so /hbe, which
+   shares .p-effect* classes and imports this file, is unaffected. */
+:where(html:not(.lander-legacy)) .p-effect-collapse,
+:where(html:not(.lander-legacy)) .p-effect-collapse-inner { display: contents; }
+:where(html:not(.lander-legacy)) .p-effect-toggle { display: none; }
 
 /* ── SWITCHER ───────────────────────────────────────────────────────────── */
-.p-switcher {
+:where(html:not(.lander-legacy)) .p-switcher {
   background: var(--cream);
-  padding: calc(var(--base) * 0.4) 0 calc(var(--base) * 2.2);
+  padding: calc(var(--base) * 0.3) 0 calc(var(--base) * 1.65); /* desktop rhythm −25% (was 0.4 / 2.2) */
 }
-.p-switcher .container {
+:where(html:not(.lander-legacy)) .p-switcher .container {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.35);
 }
-.p-switcher-headline {
+:where(html:not(.lander-legacy)) .p-switcher-headline {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 1.0);
   font-weight: 900;
@@ -212,8 +220,8 @@
   line-height: 1.0;
   text-align: center;
 }
-.p-switcher-headline .accent { color: var(--tier-10); }
-.p-switcher-subhead {
+:where(html:not(.lander-legacy)) .p-switcher-headline .accent { color: var(--tier-10); }
+:where(html:not(.lander-legacy)) .p-switcher-subhead {
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
   line-height: 1.5;
@@ -224,7 +232,7 @@
   text-align: center;
 }
 
-.p-switcher-bar {
+:where(html:not(.lander-legacy)) .p-switcher-bar {
   display: grid;
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — original: repeat(4, 1fr).
      auto-fit creates one track per child, so 2 buttons fill the pill 50/50
@@ -236,7 +244,7 @@
   overflow: hidden;
   margin-top: calc(var(--base) * 0.6);
 }
-.p-switch {
+:where(html:not(.lander-legacy)) .p-switch {
   padding: calc(var(--base) * 0.55) calc(var(--base) * 0.3);
   text-align: center;
   background: transparent;
@@ -250,16 +258,16 @@
   align-items: center;
   gap: calc(var(--base) * 0.18);
 }
-.p-switch:last-child { border-right: none; }
-.p-switch:hover { background: rgba(26, 26, 26, 0.04); }
-.p-switch-lockup {
+:where(html:not(.lander-legacy)) .p-switch:last-child { border-right: none; }
+:where(html:not(.lander-legacy)) .p-switch:hover { background: rgba(26, 26, 26, 0.04); }
+:where(html:not(.lander-legacy)) .p-switch-lockup {
   line-height: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: calc(var(--base) * 1.2);
 }
-.p-switch-name {
+:where(html:not(.lander-legacy)) .p-switch-name {
   font-size: calc(var(--base) * 0.34);
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -271,19 +279,41 @@
   gap: calc(var(--base) * 0.04);
   line-height: 1.1;
 }
-.p-switch-name span { white-space: nowrap; }
-.p-switch.active .p-switch-name { color: var(--cream); }
-.p-switch.active:hover { filter: brightness(0.95); }
+:where(html:not(.lander-legacy)) .p-switch-name span { white-space: nowrap; }
+:where(html:not(.lander-legacy)) .p-switch.active .p-switch-name { color: var(--cream); }
+:where(html:not(.lander-legacy)) .p-switch.active:hover { filter: brightness(0.95); }
+
+/* 5mg COMING SOON switcher cell — inert (rendered as a <div>, not a button, so it
+   never switches the panel), greyed to match the home tiers coming-soon treatment.
+   A translucent overlay mutes the painted 5mg lockup; the "Coming Soon" label sits
+   above it at full contrast. pointer-events:none makes the cell non-interactive. */
+:where(html:not(.lander-legacy)) .p-switch-soon {
+  position: relative;
+  cursor: default;
+  pointer-events: none;
+}
+:where(html:not(.lander-legacy)) .p-switch-soon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(120, 120, 120, 0.32);
+  z-index: 1;
+}
+:where(html:not(.lander-legacy)) .p-switch-soon .p-switch-name {
+  position: relative;
+  z-index: 2;
+  color: var(--near-black);
+}
 
 /* ── PANEL (lockup-left layout) ─────────────────────────────────────────── */
-.p-panel {
+:where(html:not(.lander-legacy)) .p-panel {
   color: var(--cream);
   padding: calc(var(--base) * 1.1) calc(var(--base) * 1.0);
   border-radius: 6px;
   margin-top: calc(var(--base) * 0.5);
   transition: background 300ms ease-out;
 }
-.p-panel-head {
+:where(html:not(.lander-legacy)) .p-panel-head {
   display: grid;
   /* Fixed first column = widest lockup (60mg ≈ 5.43× base at panel scale).
      5.5 leaves a small residual gap inside the column plus the 1.2× gap
@@ -296,16 +326,17 @@
   border-bottom: 1px solid rgba(254, 251, 224, 0.25);
   margin-bottom: calc(var(--base) * 0.9);
 }
-.p-panel-lockup {
+:where(html:not(.lander-legacy)) .p-panel-lockup {
   line-height: 0;
   align-self: center;
   flex-shrink: 0;
 }
-.p-panel-head-text {
+:where(html:not(.lander-legacy)) .p-panel-head-text {
   display: flex;
   flex-direction: column;
 }
-.p-panel-eyebrow {
+:where(html:not(.lander-legacy)) .p-panel-toggle { display: none; }   /* desktop: full detail shown, no accordion */
+:where(html:not(.lander-legacy)) .p-panel-eyebrow {
   font-size: calc(var(--base) * 0.22);
   font-weight: 800;
   letter-spacing: 0.3em;
@@ -313,7 +344,7 @@
   color: rgba(254, 251, 224, 0.75);
   margin-bottom: calc(var(--base) * 0.2);
 }
-.p-panel-tier-name {
+:where(html:not(.lander-legacy)) .p-panel-tier-name {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 1.0);
   font-weight: 900;
@@ -323,7 +354,7 @@
   line-height: 1.0;
   margin-bottom: calc(var(--base) * 0.4);
 }
-.p-panel-copy {
+:where(html:not(.lander-legacy)) .p-panel-copy {
   font-size: calc(var(--base) * 0.38);
   font-weight: 400;
   line-height: 1.5;
@@ -337,9 +368,9 @@
    feedback. Each card sets its own --flavor-color via inline style, which
    floods the can container and paints the BUY NOW CTA. The CTA is pinned
    to card bottom via margin-top: auto so all CTAs align horizontally
- across the row regardless of whether the card has the pill
+   across the row regardless of whether the card has the cannabinoid pill
    below the descriptor.                                                   */
-.p-flavor-grid {
+:where(html:not(.lander-legacy)) .p-flavor-grid {
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — original was
      display: grid; grid-template-columns: repeat(3, 1fr).
      Switched to flex with capped basis + justify-content: center so an
@@ -351,7 +382,7 @@
   justify-content: center;
   gap: calc(var(--base) * 0.4);
 }
-.p-flavor-card {
+:where(html:not(.lander-legacy)) .p-flavor-card {
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis matches the
      original 3-col grid track width (1/3 minus 2 gap allocations). Combined
      with the parent's flex-wrap, cards naturally drop to row 2 after 3. */
@@ -367,11 +398,11 @@
   transition: transform 180ms ease-out, box-shadow 180ms ease-out;
   cursor: pointer;
 }
-.p-flavor-card:hover {
+:where(html:not(.lander-legacy)) .p-flavor-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(26, 26, 26, 0.15);
 }
-.p-flavor-can {
+:where(html:not(.lander-legacy)) .p-flavor-can {
   position: relative;
   aspect-ratio: 3 / 4;
   background: var(--flavor-color, rgba(26, 26, 26, 0.04));
@@ -386,22 +417,16 @@
   color: rgba(254, 251, 224, 0.55);
   overflow: hidden;
 }
-.p-flavor-can:not(.has-image)::before {
+:where(html:not(.lander-legacy)) .p-flavor-can:not(.has-image)::before {
   content: 'Can Image';
 }
-.p-flavor-can.has-image {
-  aspect-ratio: auto;
-  background: var(--flavor-color);
-  padding: calc(var(--base) * 0.55) calc(var(--base) * 0.28);
-}
-.p-flavor-can img {
-  width: 100%;
-  height: calc(var(--base) * 4.75);
+:where(html:not(.lander-legacy)) .p-flavor-can img {
+  width: 75%;
+  height: 75%;
   object-fit: contain;
   object-position: center;
-  filter: drop-shadow(0 calc(var(--base) * 0.11) calc(var(--base) * 0.14) rgba(0, 0, 0, 0.3));
 }
-.p-flavor-meta {
+:where(html:not(.lander-legacy)) .p-flavor-meta {
   padding: calc(var(--base) * 0.42) calc(var(--base) * 0.38) calc(var(--base) * 0.32);
   background: var(--cream);
   display: flex;
@@ -410,7 +435,7 @@
   text-align: center;
   gap: calc(var(--base) * 0.1);
 }
-.p-flavor-name {
+:where(html:not(.lander-legacy)) .p-flavor-name {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.34);
   font-weight: 900;
@@ -420,20 +445,20 @@
   line-height: 1.15;
   text-align: center;
 }
-.p-flavor-descriptor {
+:where(html:not(.lander-legacy)) .p-flavor-descriptor {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.22);
   font-weight: 700;
-  color: var(--flavor-color, var(--near-black));
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
+  color: var(--green-accent);
+  text-align: center;
 }
-.p-flavor-pill {
+:where(html:not(.lander-legacy)) .p-flavor-pill {
   display: inline-block;
   align-self: center;
   padding: calc(var(--base) * 0.08) calc(var(--base) * 0.24);
-  border: 1px solid var(--flavor-color, var(--near-black));
+  border: 1px solid var(--flavor-color, var(--warm-gray-faint));
   border-radius: 9999px;
   font-size: calc(var(--base) * 0.18);
   font-weight: 700;
@@ -446,7 +471,7 @@
 /* CTA — solid filled pill in the SKU's flavor color, cream label/arrow.
    margin-top: auto (via `auto` in shorthand) pins it to the bottom of the
    card so all CTAs align horizontally across a row regardless of meta-
- block height (cards with the pill are otherwise taller).
+   block height (cards with the cannabinoid pill are otherwise taller).
    Hover state: a cream ::before pseudo wipes left-to-right inside the
    pill, and the label + arrow flip from cream to the flavor color so
    they remain readable against the cream wipe. Mirrors the home s06
@@ -454,7 +479,7 @@
    adapted for a solid-filled default state instead of a text-on-color
    default — the wipe paints cream over the flavor flood rather than
    creating a pill from nothing.                                          */
-.p-flavor-cta {
+:where(html:not(.lander-legacy)) .p-flavor-cta {
   margin: auto calc(var(--base) * 0.38) calc(var(--base) * 0.42);
   padding: calc(var(--base) * 0.32) calc(var(--base) * 0.5);
   background: var(--flavor-color, var(--near-black));
@@ -473,7 +498,7 @@
   position: relative;
   overflow: hidden;
 }
-.p-flavor-cta::before {
+:where(html:not(.lander-legacy)) .p-flavor-cta::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -482,44 +507,32 @@
   transition: clip-path 400ms ease-out;
   z-index: 0;
 }
-.p-flavor-cta-label,
-.p-flavor-cta-arrow {
+:where(html:not(.lander-legacy)) .p-flavor-cta-label,
+:where(html:not(.lander-legacy)) .p-flavor-cta-arrow {
   position: relative;
   z-index: 1;
   transition: color 200ms ease-out;
 }
-.p-flavor-cta-label {
+:where(html:not(.lander-legacy)) .p-flavor-cta-label {
   line-height: 1;
 }
-.p-flavor-cta-arrow {
+/* Two labels share the CTA: "Buy Now" (desktop) and "Shop" (mobile, shown in
+   the <=768 block). Desktop hides the short one. */
+:where(html:not(.lander-legacy)) .p-flavor-cta-label--short { display: none; }
+:where(html:not(.lander-legacy)) .p-flavor-cta-arrow {
   display: inline-block;
-  font-size: 1.25em;
-  font-weight: 900;
-  -webkit-text-stroke: 0.7px currentColor;
+  font-size: 1.15em;
   line-height: 1;
 }
-/* Match the hero card Shop buttons: heavier weight + tighter tracking, and an
-   arrow that nudges left<->right continuously at all widths (previously the
-   bounce was mobile-only; the mobile block below re-declares it harmlessly). */
-.p-panel--collapsible .p-flavor-cta { font-weight: 800; letter-spacing: 0.07em; }
-.p-panel--collapsible .p-flavor-cta-arrow { animation: p-flavor-arrow-bounce 1.4s ease-in-out infinite; }
-.p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(1) .p-flavor-cta-arrow { animation-duration: 1.30s; animation-delay: -0.20s; }
-.p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(2) .p-flavor-cta-arrow { animation-duration: 1.55s; animation-delay: -0.65s; }
-.p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(3) .p-flavor-cta-arrow { animation-duration: 1.42s; animation-delay: -0.40s; }
-.p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(4) .p-flavor-cta-arrow { animation-duration: 1.68s; animation-delay: -0.90s; }
-.p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(5) .p-flavor-cta-arrow { animation-duration: 1.36s; animation-delay: -0.15s; }
-.p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(6) .p-flavor-cta-arrow { animation-duration: 1.60s; animation-delay: -0.75s; }
-@media (hover: hover) {
-  .p-flavor-card:hover .p-flavor-cta::before {
-    clip-path: inset(0 0 0 0);
-  }
-  .p-flavor-card:hover .p-flavor-cta-label,
-  .p-flavor-card:hover .p-flavor-cta-arrow {
-    color: var(--flavor-color, var(--near-black));
-  }
-  .p-flavor-card:hover .p-flavor-cta-arrow {
-    animation: p-flavor-arrow-dance 400ms ease-out;
-  }
+:where(html:not(.lander-legacy)) .p-flavor-card:hover .p-flavor-cta::before {
+  clip-path: inset(0 0 0 0);
+}
+:where(html:not(.lander-legacy)) .p-flavor-card:hover .p-flavor-cta-label,
+:where(html:not(.lander-legacy)) .p-flavor-card:hover .p-flavor-cta-arrow {
+  color: var(--flavor-color, var(--near-black));
+}
+:where(html:not(.lander-legacy)) .p-flavor-card:hover .p-flavor-cta-arrow {
+  animation: p-flavor-arrow-dance 400ms ease-out;
 }
 @keyframes p-flavor-arrow-dance {
   0%   { transform: translateX(0);                       opacity: 1; }
@@ -528,16 +541,16 @@
   100% { transform: translateX(0);                       opacity: 1; }
 }
 
-/* lockup — vertical strip on the card's right edge, visually
+/* Cannabinoid lockup — vertical strip on the card's right edge, visually
    centered. Span fills card height as a flex container; child lockup is
- rotated -90deg (CCW) so the word reads bottom-to-top. The
+   rotated -90deg (CCW) so the cannabinoid word reads bottom-to-top. The
    strip's content lands over the can area (the card's vertical center
    falls within the can portion at 3:4), so the lockup is painted in cream
    for on-color contrast against the tier-flooded panel showing through
    the semi-transparent card background. pointer-events: none keeps the
    click on the parent <a>. Mirrors the .pd-related-corner pattern so the
    Products grid and the PD related grid feel like the same component.   */
-.p-flavor-corner {
+:where(html:not(.lander-legacy)) .p-flavor-corner {
   position: absolute;
   top: 0;
   right: 0;
@@ -549,7 +562,7 @@
   pointer-events: none;
   z-index: 2;
 }
-.p-flavor-corner > * {
+:where(html:not(.lander-legacy)) .p-flavor-corner > * {
   display: inline-block;
   transform: rotate(-90deg);
   transform-origin: center;
@@ -557,30 +570,30 @@
 }
 
 /* ── WHAT'S INSIDE (ported from about.css) ──────────────────────────────── */
-.p-inside {
+:where(html:not(.lander-legacy)) .p-inside {
   background: var(--cream);
-  padding: calc(var(--base) * 1.8) 0 calc(var(--base) * 2.0);
+  padding: calc(var(--base) * 1.35) 0 calc(var(--base) * 1.5); /* desktop rhythm −25% (was 1.8 / 2.0) */
 }
-.p-inside-head {
+:where(html:not(.lander-legacy)) .p-inside-head {
   margin-bottom: calc(var(--base) * 1.2);
   text-align: center;
 }
-.p-inside-headline {
+:where(html:not(.lander-legacy)) .p-inside-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
-  font-size: calc(var(--base) * 1.0);
+  font-size: calc(var(--base) * 1.4);
   letter-spacing: 0.005em;
   line-height: 1.0;
   text-transform: uppercase;
   color: var(--near-black);
   margin: 0 auto calc(var(--base) * 0.4);
 }
-.p-inside-headline > span {
+:where(html:not(.lander-legacy)) .p-inside-headline > span {
   display: block;
   white-space: nowrap;
 }
-.p-inside-headline .accent { color: var(--tier-10); }
-.p-inside-lead {
+:where(html:not(.lander-legacy)) .p-inside-headline .accent { color: var(--tier-10); }
+:where(html:not(.lander-legacy)) .p-inside-lead {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.38);
   font-weight: 400;
@@ -590,19 +603,19 @@
   margin-left: auto;
   margin-right: auto;
 }
-.p-inside-pillars {
+:where(html:not(.lander-legacy)) .p-inside-pillars {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: calc(var(--base) * 0.8);
 }
-.p-inside-pillar {
+:where(html:not(.lander-legacy)) .p-inside-pillar {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.3);
   padding-top: calc(var(--base) * 0.55);
   border-top: 2px solid var(--gold);
 }
-.p-inside-pillar-title {
+:where(html:not(.lander-legacy)) .p-inside-pillar-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 0.7);
@@ -612,7 +625,7 @@
   color: var(--near-black);
   text-align: center;
 }
-.p-inside-pillar-body {
+:where(html:not(.lander-legacy)) .p-inside-pillar-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.34);
   font-weight: 400;
@@ -622,39 +635,39 @@
 }
 
 /* ── TRANSPARENCY (unchanged) ───────────────────────────────────────────── */
-.p-transparency {
+:where(html:not(.lander-legacy)) .p-transparency {
   background: var(--cream);
-  padding: calc(var(--base) * 1.6) 0 calc(var(--base) * 1.8);
+  padding: calc(var(--base) * 1.2) 0 calc(var(--base) * 1.35); /* desktop rhythm −25% (was 1.6 / 1.8) */
 }
-.p-transparency-inner {
+:where(html:not(.lander-legacy)) .p-transparency-inner {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: calc(var(--base) * 1.2);
   align-items: center;
 }
-.p-transparency-copy {
+:where(html:not(.lander-legacy)) .p-transparency-copy {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.4);
 }
-.p-transparency-headline {
+:where(html:not(.lander-legacy)) .p-transparency-headline {
   font-family: 'Montserrat', sans-serif;
-  font-size: calc(var(--base) * 1.0);
+  font-size: calc(var(--base) * 1.4);
   font-weight: 900;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--near-black);
   line-height: 1.0;
 }
-.p-transparency-headline .accent { color: var(--tier-10); }
-.p-transparency-body {
+:where(html:not(.lander-legacy)) .p-transparency-headline .accent { color: var(--tier-10); }
+:where(html:not(.lander-legacy)) .p-transparency-body {
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
   line-height: 1.55;
   color: var(--text-body);
   max-width: 52ch;
 }
-.p-transparency-ctas {
+:where(html:not(.lander-legacy)) .p-transparency-ctas {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.3);
@@ -669,23 +682,23 @@
    in sync with the band flood. Was tier-5 prior to the products↔about page-
    color swap.
    ========================================================================== */
-.p-ptp {
+:where(html:not(.lander-legacy)) .p-ptp {
   background: var(--tier-10);
   --on-color-text: var(--tier-10);
   color: var(--cream);
   padding: calc(var(--base) * 1.6) 0;
 }
-.p-ptp-inner {
+:where(html:not(.lander-legacy)) .p-ptp-inner {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: calc(var(--base) * 1.2);
   align-items: center;
 }
-.p-ptp-copy {
+:where(html:not(.lander-legacy)) .p-ptp-copy {
   display: flex;
   flex-direction: column;
 }
-.p-ptp-headline {
+:where(html:not(.lander-legacy)) .p-ptp-headline {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 1.4);
   font-weight: 900;
@@ -695,11 +708,11 @@
   line-height: 1.0;
   margin-bottom: calc(var(--base) * 0.4);
 }
-.p-ptp-headline span {
+:where(html:not(.lander-legacy)) .p-ptp-headline span {
   display: block;
   white-space: nowrap;
 }
-.p-ptp-body {
+:where(html:not(.lander-legacy)) .p-ptp-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
@@ -707,7 +720,7 @@
   color: rgba(254, 251, 224, 0.85);
   max-width: 40ch;
 }
-.p-ptp-ctas {
+:where(html:not(.lander-legacy)) .p-ptp-ctas {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.3);
@@ -716,44 +729,44 @@
 }
 
 /* ── FAQ (new: accordion) ───────────────────────────────────────────────── */
-.p-faq {
+:where(html:not(.lander-legacy)) .p-faq {
   background: var(--cream);
-  padding: calc(var(--base) * 1.8) 0 calc(var(--base) * 2.2);
+  padding: calc(var(--base) * 1.35) 0 calc(var(--base) * 1.65); /* desktop rhythm −25% (was 1.8 / 2.2) */
 }
-.p-faq .container {
+:where(html:not(.lander-legacy)) .p-faq .container {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.4);
 }
-.p-faq-headline {
+:where(html:not(.lander-legacy)) .p-faq-headline {
   font-family: 'Montserrat', sans-serif;
-  font-size: calc(var(--base) * 1.0);
+  font-size: calc(var(--base) * 1.5);
   font-weight: 900;
   letter-spacing: 0.015em;
   text-transform: uppercase;
   color: var(--near-black);
   line-height: 1.0;
 }
-.p-faq-headline .accent { color: var(--tier-10); }
-.p-faq-subhead {
+:where(html:not(.lander-legacy)) .p-faq-headline .accent { color: var(--tier-10); }
+:where(html:not(.lander-legacy)) .p-faq-subhead {
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
   line-height: 1.5;
   color: var(--text-body);
   max-width: 58ch;
 }
-.p-faq-list {
+:where(html:not(.lander-legacy)) .p-faq-list {
   margin-top: calc(var(--base) * 0.5);
   display: flex;
   flex-direction: column;
 }
-.p-faq-item {
+:where(html:not(.lander-legacy)) .p-faq-item {
   border-top: 1px solid rgba(26, 26, 26, 0.15);
 }
-.p-faq-item:last-child {
+:where(html:not(.lander-legacy)) .p-faq-item:last-child {
   border-bottom: 1px solid rgba(26, 26, 26, 0.15);
 }
-.p-faq-q {
+:where(html:not(.lander-legacy)) .p-faq-q {
   width: 100%;
   padding: calc(var(--base) * 0.55) 0;
   display: flex;
@@ -766,14 +779,14 @@
   cursor: pointer;
   font-family: 'Montserrat', sans-serif;
 }
-.p-faq-q-text {
+:where(html:not(.lander-legacy)) .p-faq-q-text {
   font-size: calc(var(--base) * 0.44);
   font-weight: 700;
   letter-spacing: 0.005em;
   color: var(--near-black);
   line-height: 1.3;
 }
-.p-faq-q-icon {
+:where(html:not(.lander-legacy)) .p-faq-q-icon {
   width: calc(var(--base) * 0.6);
   height: calc(var(--base) * 0.6);
   border-radius: 50%;
@@ -788,19 +801,19 @@
   transition: transform 300ms ease-out, background 300ms ease-out;
   line-height: 1;
 }
-.p-faq-item.open .p-faq-q-icon {
+:where(html:not(.lander-legacy)) .p-faq-item.open .p-faq-q-icon {
   transform: rotate(45deg);
   background: var(--tier-10);
 }
-.p-faq-a {
+:where(html:not(.lander-legacy)) .p-faq-a {
   max-height: 0;
   overflow: hidden;
   transition: max-height 400ms ease-out;
 }
-.p-faq-item.open .p-faq-a {
+:where(html:not(.lander-legacy)) .p-faq-item.open .p-faq-a {
   max-height: 500px;
 }
-.p-faq-a-inner {
+:where(html:not(.lander-legacy)) .p-faq-a-inner {
   padding: 0 calc(var(--base) * 0.9) calc(var(--base) * 0.6) 0;
   font-size: calc(var(--base) * 0.38);
   line-height: 1.6;
@@ -811,12 +824,12 @@
 /* "See the full FAQ →" wayfinding link beneath the list. Same treatment
    as the home-page FAQ link — right-aligned, near-black with hover-to-
    tier-10 + arrow nudge. Wayfinding link, not CTA. */
-.p-faq-more {
+:where(html:not(.lander-legacy)) .p-faq-more {
   display: flex;
   justify-content: flex-end;
   margin-top: calc(var(--base) * 0.7);
 }
-.p-faq-more-link {
+:where(html:not(.lander-legacy)) .p-faq-more-link {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.36);
   font-weight: 600;
@@ -827,35 +840,35 @@
   padding-bottom: 2px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.p-faq-more-link:hover {
+:where(html:not(.lander-legacy)) .p-faq-more-link:hover {
   color: var(--tier-10);
   border-bottom-color: var(--tier-10);
 }
-.p-faq-more-link span {
+:where(html:not(.lander-legacy)) .p-faq-more-link span {
   display: inline-block;
   margin-left: calc(var(--base) * 0.18);
   transition: transform 0.2s ease;
 }
-.p-faq-more-link:hover span {
+:where(html:not(.lander-legacy)) .p-faq-more-link:hover span {
   transform: translateX(3px);
 }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .p-effects-grid { grid-template-columns: repeat(2, 1fr); }
-  .p-inside-pillars { grid-template-columns: 1fr 1fr; }
-  .p-ptp-inner { grid-template-columns: 1fr; }
-  .p-ptp-ctas { justify-self: start; flex-direction: row; }
+  :where(html:not(.lander-legacy)) .p-effects-grid { grid-template-columns: repeat(2, 1fr); }
+  :where(html:not(.lander-legacy)) .p-inside-pillars { grid-template-columns: 1fr 1fr; }
+  :where(html:not(.lander-legacy)) .p-ptp-inner { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .p-ptp-ctas { justify-self: start; flex-direction: row; }
 }
 @media (max-width: 980px) {
-  .p-panel-head { grid-template-columns: 1fr; gap: calc(var(--base) * 0.7); }
-  .p-transparency-inner { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .p-panel-head { grid-template-columns: 1fr; gap: calc(var(--base) * 0.7); }
+  :where(html:not(.lander-legacy)) .p-transparency-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis replaces
      grid-template-columns since .p-flavor-grid is now display: flex.
      Original: .p-flavor-grid { grid-template-columns: 1fr 1fr; } */
-  .p-flavor-card { flex-basis: calc((100% - (var(--base) * 0.4)) / 2); }
+  :where(html:not(.lander-legacy)) .p-flavor-card { flex-basis: calc((100% - (var(--base) * 0.4)) / 2); }
 
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — the 2x2 switcher
      layout (and its border-bottom + border-right rules) only applies when
@@ -865,68 +878,92 @@
        .p-switcher-bar { grid-template-columns: repeat(2, 1fr); }
        .p-switch:nth-child(1), .p-switch:nth-child(2) { border-bottom: ...; }
        .p-switch:nth-child(2) { border-right: none; } */
-  .p-switcher-bar:has(> .p-switch:nth-child(3)) {
+  :where(html:not(.lander-legacy)) .p-switcher-bar:has(> .p-switch:nth-child(3)) {
     grid-template-columns: repeat(2, 1fr);
   }
-  .p-switcher-bar:has(> .p-switch:nth-child(3)) > .p-switch:nth-child(1),
-  .p-switcher-bar:has(> .p-switch:nth-child(3)) > .p-switch:nth-child(2) {
+  :where(html:not(.lander-legacy)) .p-switcher-bar:has(> .p-switch:nth-child(3)) > .p-switch:nth-child(1),
+  :where(html:not(.lander-legacy)) .p-switcher-bar:has(> .p-switch:nth-child(3)) > .p-switch:nth-child(2) {
     border-bottom: 1.5px solid var(--near-black);
   }
-  .p-switcher-bar:has(> .p-switch:nth-child(3)) > .p-switch:nth-child(2) {
+  :where(html:not(.lander-legacy)) .p-switcher-bar:has(> .p-switch:nth-child(3)) > .p-switch:nth-child(2) {
     border-right: none;
   }
-  .p-inside-pillars { grid-template-columns: 1fr; }
-  .p-inside-headline { font-size: calc(var(--base) * 1.0); }
-  .p-hero-headline { font-size: calc(var(--base) * 1.25); white-space: nowrap; }
+  :where(html:not(.lander-legacy)) .p-inside-pillars { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .p-inside-headline { font-size: calc(var(--base) * 1.15); }
+  :where(html:not(.lander-legacy)) .p-transparency-headline { font-size: calc(var(--base) * 1.15); }
+  :where(html:not(.lander-legacy)) .p-ptp-headline { font-size: calc(var(--base) * 1.15); }
+  :where(html:not(.lander-legacy)) .p-effects-headline,
+  :where(html:not(.lander-legacy)) .p-faq-headline { font-size: calc(var(--base) * 1.25); }
+  /* Tier 2 headline. WATCH: a prior pass found base*1.35 overflowed the longer
+     line ("SIP AND POUR.") at ~314px content width; base*1.15 fit with margin.
+     Tier 2 mobile is base*1.25 — between the two — so verify on a narrow phone;
+     nowrap keeps the two-line layout. */
+  :where(html:not(.lander-legacy)) .p-hero-headline { font-size: calc(var(--base) * 1.25); white-space: nowrap; }
+  /* Products page hero: 40% smaller on mobile (min-height 37.5vh->22.5vh,
+     padding-block base*1.5->base*0.9). */
+  :where(html:not(.lander-legacy)) .p-pagehero { min-height: 22.5vh; padding-block: calc(var(--base) * 0.9); }
 }
 @media (max-width: 520px) {
   /* HIDDEN FOR ACTIVE POTENCY CLEANUP 2026-05-08 — flex-basis replaces
      grid-template-columns. Original: .p-flavor-grid { grid-template-columns: 1fr; } */
-  .p-flavor-card { flex-basis: calc((100% - (var(--base) * 0.4)) / 2); }
-  .p-effects-grid { grid-template-columns: 1fr; }
-  .p-ptp-headline { font-size: calc(var(--base) * 1.0); }
-  .p-ptp-ctas { flex-direction: column; width: 100%; }
-  .p-ptp-ctas .btn { width: 100%; text-align: center; }
-  .p-faq-q-text { font-size: calc(var(--base) * 0.38); }
-  .p-inside-headline > span { white-space: normal; }
+  :where(html:not(.lander-legacy)) .p-flavor-card { flex-basis: calc((100% - (var(--base) * 0.4)) / 2); }
+  :where(html:not(.lander-legacy)) .p-effects-grid { grid-template-columns: 1fr; }
+  /* Products page keeps a 2x2 grid on the narrowest phones (cards are compact
+     here because their detail is collapsed). /hbe uses the plain
+     .p-effects-grid above and stays single-column. */
+  :where(html:not(.lander-legacy)) .p-effects-grid--collapsible { grid-template-columns: repeat(2, 1fr); }
+  :where(html:not(.lander-legacy)) .p-ptp-headline { font-size: calc(var(--base) * 1.15); }
+  :where(html:not(.lander-legacy)) .p-ptp-ctas { flex-direction: column; width: 100%; }
+  :where(html:not(.lander-legacy)) .p-ptp-ctas .btn { width: 100%; text-align: center; }
+  :where(html:not(.lander-legacy)) .p-faq-q-text { font-size: calc(var(--base) * 0.38); }
+  :where(html:not(.lander-legacy)) .p-inside-headline > span { white-space: normal; }
 }
 
-/* ── Potency panel accordion (mobile) — ported from the main site ──────────────
-   Only the active tier's panel shows; its descriptor text collapses behind a
-   bouncing + toggle (flavor grid stays visible for the active tier). Scoped to
-   .p-panel--collapsible so /neverpull/hbe's static panel is untouched. */
-.p-panel-toggle { display: none; }   /* desktop: full detail shown, no accordion */
-.p-switch-soon { position: relative; cursor: default; pointer-events: none; }
-.p-switch-soon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(120, 120, 120, 0.32);
-  z-index: 1;
-}
-.p-switch-soon .p-switch-name {
-  position: relative;
-  z-index: 2;
-  color: var(--near-black);
-}
+/* Tier switcher directly under the sale block (intro hidden, Nov 18):
+   founder wants the selector higher. ≈33px from the sale note on desktop,
+   ≈24px on phones. */
+:where(html:not(.lander-legacy)) .p-switcher.is-under-sale { padding-top: 0; }
+/* #lineup target (Dec 11 notice button): land below the sticky header. */
+:where(html:not(.lander-legacy)) #lineup { scroll-margin-top: 150px; }
+@media (max-width: 768px) { :where(html:not(.lander-legacy)) #lineup { scroll-margin-top: 125px; } }
+:where(html:not(.lander-legacy)) .p-switcher.is-under-sale .p-switcher-bar { margin-top: 18px; }
 @media (max-width: 768px) {
-  
-  .p-panel--collapsible .p-panel-head {
+  :where(html:not(.lander-legacy)) .p-switcher.is-under-sale .p-switcher-bar { margin-top: 14px; }
+}
+
+@media (max-width: 768px) {
+  /* Broad section-gap standardization (mobile) — see home.css. p-hero (S02) is
+     already uniform via the shell +section rule (excluded). p-switcher keeps
+     top:0 so the p-hero->p-switcher gap stays base*1.6. */
+  :where(html:not(.lander-legacy)) .p-switcher { padding-top: 0; padding-bottom: calc(var(--base) * 0.8); }
+  :where(html:not(.lander-legacy)) .p-effects,
+  :where(html:not(.lander-legacy)) .p-inside,
+  :where(html:not(.lander-legacy)) .p-transparency,
+  :where(html:not(.lander-legacy)) .p-ptp,
+  :where(html:not(.lander-legacy)) .p-faq { padding-block: calc(var(--base) * 0.8); }
+}
+
+/* Flavor-card can images 20% larger on mobile only (75% → 90% of the frame).
+   object-fit: contain preserves aspect ratio; the can is height-bound inside the
+   3/4 frame, so scaling both dimensions from 75% to 90% enlarges the can ~1.2×.
+   Applies to every .p-flavor-card can (products grid; hbe.tsx imports this file
+   too). Desktop unchanged. */
+@media (max-width: 768px) {
+  :where(html:not(.lander-legacy)) .p-flavor-can img { width: 90%; height: 90%; }
+}
+
+@media (max-width: 768px) {
+  /* Product panel accordion (mobile): collapse the tier detail — descriptors,
+     name, copy — behind a bouncing + so the panel shows just the potency lockup
+     by default. Lockup + toggle share the top row; the detail spans below and
+     expands when .p-panel--open. Applies to whichever tier is active; 5mg is
+     never shown, so it is handled too without appearing. */
+  :where(html:not(.lander-legacy)) .p-panel-head {
     grid-template-columns: auto 1fr;
     align-items: center;
-    column-gap: calc(var(--base) * 0.6);
-    row-gap: 0;
-    padding-bottom: 0;
-    border-bottom: 0;
-    margin-bottom: calc(var(--base) * 0.4);
+    gap: calc(var(--base) * 0.4) calc(var(--base) * 0.6);
   }
-  .p-panel--collapsible.p-panel--open .p-panel-head {
-    row-gap: calc(var(--base) * 0.4);
-    padding-bottom: calc(var(--base) * 0.9);
-    border-bottom: 1px solid rgba(254, 251, 224, 0.25);
-    margin-bottom: calc(var(--base) * 0.9);
-  }
-  .p-panel--collapsible .p-panel-toggle {
+  :where(html:not(.lander-legacy)) .p-panel-toggle {
     display: block;
     justify-self: end;
     align-self: center;
@@ -943,14 +980,14 @@
     line-height: 1;
     animation: p-plus-bounce 0.9s ease-in-out infinite;
   }
-  .p-panel--collapsible .p-panel-head-text {
+  :where(html:not(.lander-legacy)) .p-panel-head-text {
     grid-column: 1 / -1;
     max-height: 0;
     overflow: hidden;
     opacity: 0;
     transition: max-height 0.3s ease, opacity 0.25s ease;
   }
-  .p-panel--collapsible.p-panel--open .p-panel-head-text {
+  :where(html:not(.lander-legacy)) .p-panel--open .p-panel-head-text {
     max-height: calc(var(--base) * 14);
     opacity: 1;
   }
@@ -960,53 +997,202 @@
   50%      { transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .p-panel-toggle { animation: none; }
+  :where(html:not(.lander-legacy)) .p-panel-toggle,
+  :where(html:not(.lander-legacy)) .p-effect-toggle { animation: none; }
 }
 
-.p-flavor-cta-label--short { display: none; }  /* desktop: single-line --full label */
-/* ── Flavor-card CTA on mobile — centered "Learn More", no arrow, word hops ──
-   Ported/adapted from the main site (single label on the lander). Scoped to
-   .p-panel--collapsible so /neverpull/hbe keeps its CTA as-is. */
 @media (max-width: 768px) {
-  .p-panel--collapsible .p-flavor-cta { font-size: 11px; letter-spacing: 0.06em; }
-  /* Mobile: single "Order Now" label + arrow that bounces left<->right at a
-     per-card cadence. Hover is gated behind @media (hover: hover) so touch
-     never triggers the wipe; the bounce replaces the old short-label hop. */
-  .p-panel--collapsible .p-flavor-cta-label--short { display: none; }
-  .p-panel--collapsible .p-flavor-cta-label--full { display: inline-block; }
-  .p-panel--collapsible .p-flavor-cta-arrow {
-    display: inline-block;
-    animation: p-flavor-arrow-bounce 1.4s ease-in-out infinite;
-  }
-  .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(1) .p-flavor-cta-arrow { animation-duration: 1.30s; animation-delay: -0.20s; }
-  .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(2) .p-flavor-cta-arrow { animation-duration: 1.55s; animation-delay: -0.65s; }
-  .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(3) .p-flavor-cta-arrow { animation-duration: 1.42s; animation-delay: -0.40s; }
-  .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(4) .p-flavor-cta-arrow { animation-duration: 1.68s; animation-delay: -0.90s; }
-  .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(5) .p-flavor-cta-arrow { animation-duration: 1.36s; animation-delay: -0.15s; }
-  .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(6) .p-flavor-cta-arrow { animation-duration: 1.60s; animation-delay: -0.75s; }
-}
-@keyframes p-flavor-arrow-bounce {
-  0%, 100% { transform: translateX(calc(var(--base) * -0.22)); }
-  50%      { transform: translateX(calc(var(--base) * 0.22)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .p-panel--collapsible .p-flavor-cta-arrow { animation: none; }
-}
-
-/* ── Cannabinoid/BLEND corner tag on mobile — confine to the can's aspect and
-   center the rotated lockup (ported from the main site; without this the wide
-   "BLEND" lockup runs off the card). ──────────────────────────────────────── */
-@media (max-width: 768px) {
-  .p-flavor-corner {
+  /* Cannabinoid corner tag (+CBG/+CBN/+THCV): on mobile the 2-col cards are
+     taller relative to the can, so the full-card-height strip centered the tag
+     BELOW the can ("slipped below the line"). Constrain the strip to the can's
+     height — padding-bottom:133.333% equals the card width × 4/3 (the can's 3:4
+     aspect), since padding % is relative to the card width — then absolutely
+     center the tag within it. Horizontal placement (right strip) is unchanged. */
+  :where(html:not(.lander-legacy)) .p-flavor-corner {
     display: block;
     bottom: auto;
     height: 0;
     padding-bottom: 133.333%;
   }
-  .p-flavor-corner > * {
+  :where(html:not(.lander-legacy)) .p-flavor-corner > * {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(-90deg);
+  }
+}
+
+/* Mobile only: stack the S04 "Find your SUNRISE" headline so "FIND YOUR" sits on
+   one line and the SUNRISE wordmark drops to a second line beneath it. Desktop
+   keeps them side-by-side (flex row). Column + centered; nowrap keeps "FIND YOUR"
+   unbroken. Shared class — also applies to the /hbe "Find your SUNRISE" section. */
+@media (max-width: 768px) {
+  :where(html:not(.lander-legacy)) .p-effects-headline { flex-direction: column; align-items: center; }
+  :where(html:not(.lander-legacy)) .p-effects-headline > span:first-child { white-space: nowrap; }
+}
+
+/* ── EFFECT CARDS · mobile disclosure (2x2 grid + collapse) ──────────────────
+   Products page only (hooks p-effect-collapse / -toggle live solely in
+   products.tsx). Below "Best for X" the body + paired descriptor collapse into
+   a tap-to-open disclosure; the "+" rotates 45deg into an "x" when open. Cards
+   are compact so the 2x2 grid (set at <=1024 and kept at <=520) reads cleanly. */
+@media (max-width: 768px) {
+  /* Compact card: no forced tall min-height, tighter padding for narrow cells. */
+  :where(html:not(.lander-legacy)) .p-effect-card {
+    min-height: 0;
+    padding: calc(var(--base) * 0.7) calc(var(--base) * 0.42);
+  }
+  :where(html:not(.lander-legacy)) .p-effect-bestfor { margin-bottom: calc(var(--base) * 0.1); }
+  /* Bigger top icon (blue) and "Best for" subtext (red) on mobile; scoped to the
+     products grid so the shared /hbe cards are unaffected. */
+  :where(html:not(.lander-legacy)) .p-effects-grid--collapsible .p-effect-icon {
+    width: calc(var(--base) * 3.0);
+    height: calc(var(--base) * 3.0);
+  }
+  :where(html:not(.lander-legacy)) .p-effects-grid--collapsible .p-effect-bestfor { font-size: calc(var(--base) * 0.34); }
+
+  /* Toggle: plain cream "+" (no border/circle) to match the site's other plus
+     signs; bigger, and bounced — staggered per card (below) so they draw
+     attention without moving in unison. */
+  :where(html:not(.lander-legacy)) .p-effect-toggle {
+    display: inline-block;
+    margin-top: calc(var(--base) * 0.1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cream);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    animation: p-plus-bounce 0.9s ease-in-out infinite;
+  }
+  :where(html:not(.lander-legacy)) .p-effect-toggle-glyph {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: calc(var(--base) * 1.12);
+    line-height: 1;
+    transition: transform 0.28s ease;
+  }
+  :where(html:not(.lander-legacy)) .p-effect-card:nth-child(1) .p-effect-toggle { animation-duration: 0.82s; animation-delay: -0.10s; }
+  :where(html:not(.lander-legacy)) .p-effect-card:nth-child(2) .p-effect-toggle { animation-duration: 1.06s; animation-delay: -0.48s; }
+  :where(html:not(.lander-legacy)) .p-effect-card:nth-child(3) .p-effect-toggle { animation-duration: 0.92s; animation-delay: -0.27s; }
+  :where(html:not(.lander-legacy)) .p-effect-card:nth-child(4) .p-effect-toggle { animation-duration: 1.14s; animation-delay: -0.63s; }
+  :where(html:not(.lander-legacy)) .p-effect-card.is-open .p-effect-toggle-glyph { transform: rotate(45deg); }
+
+  /* Collapse: animate height via grid-template-rows 0fr->1fr (inner clips). */
+  :where(html:not(.lander-legacy)) .p-effect-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    transition: grid-template-rows 0.32s ease;
+  }
+  :where(html:not(.lander-legacy)) .p-effect-card.is-open .p-effect-collapse { grid-template-rows: 1fr; }
+  :where(html:not(.lander-legacy)) .p-effect-collapse-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--base) * 0.3);
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: calc(var(--base) * 0.28);
+    transition: opacity 0.22s ease;
+  }
+  :where(html:not(.lander-legacy)) .p-effect-card.is-open .p-effect-collapse-inner { opacity: 1; }
+  /* Expand text was rendering at the desktop base (~8px/7px on phones) — far too
+     small to read. Bump the body sentence and the paired descriptor for mobile. */
+  :where(html:not(.lander-legacy)) .p-effects-grid--collapsible .p-effect-body { font-size: calc(var(--base) * 0.44); line-height: 1.4; }
+  :where(html:not(.lander-legacy)) .p-effects-grid--collapsible .p-effect-foot { font-size: calc(var(--base) * 0.32); }
+  /* Spacer only exists to bottom-pin the foot on desktop; not needed compact. */
+  :where(html:not(.lander-legacy)) .p-effect-spacer { display: none; }
+}
+
+/* Subtle vertical hop for the flavor-card CTA "Shop" word on mobile
+   (touch has no hover, so the hover dance never fires there). Amplitude ~3px. */
+@keyframes p-flavor-shop-hop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+@media (max-width: 768px) {
+  /* ── Tier panel: kill the collapsed dead space ──────────────────────────
+     The panel head inherits padding-bottom/border-bottom/margin-bottom sized
+     for the expanded state. When collapsed, drop them so the lockup row sits
+     just above the flavor grid; restore the full spacing + divider when open.
+     Scoped to .p-panel--collapsible so /hbe's static panel is untouched. */
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-panel-head {
+    row-gap: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+    margin-bottom: calc(var(--base) * 0.4);
+  }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible.p-panel--open .p-panel-head {
+    row-gap: calc(var(--base) * 0.4);
+    padding-bottom: calc(var(--base) * 0.9);
+    border-bottom: 1px solid rgba(254, 251, 224, 0.25);
+    margin-bottom: calc(var(--base) * 0.9);
+  }
+
+  /* ── Flavor-card CTA on mobile: centered "Shop", no arrow, word hops ─────
+     Scoped to .p-panel--collapsible so /hbe keeps its "Buy Now" CTA as-is. */
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-cta-label--full { display: none; }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-cta-arrow { display: none; }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-cta {
+    font-size: 12px;               /* up from ~8px (base*0.255 at 32px base) */
+    white-space: nowrap;
+  }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-cta-label--short {
+    display: inline-block;         /* inline-block so the hop transform applies */
+    animation: p-flavor-shop-hop 1.4s ease-in-out infinite;
+  }
+  /* Per-card cadences: distinct durations + offset (negative) starts so the
+     words drift out of sync rather than moving as one. Covers up to 6 cards. */
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(1) .p-flavor-cta-label--short { animation-duration: 1.30s; animation-delay: -0.20s; }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(2) .p-flavor-cta-label--short { animation-duration: 1.55s; animation-delay: -0.65s; }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(3) .p-flavor-cta-label--short { animation-duration: 1.42s; animation-delay: -0.40s; }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(4) .p-flavor-cta-label--short { animation-duration: 1.68s; animation-delay: -0.90s; }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(5) .p-flavor-cta-label--short { animation-duration: 1.36s; animation-delay: -0.15s; }
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-grid .p-flavor-card:nth-child(6) .p-flavor-cta-label--short { animation-duration: 1.60s; animation-delay: -0.75s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(html:not(.lander-legacy)) .p-panel--collapsible .p-flavor-cta-label--short { animation: none; }
+}
+
+@media (max-width: 768px) {
+  /* "Full Ingredient Breakdown" (first CTA) → filled red, matching the homepage
+     primary button. The second CTA ("Download COAs") stays the secondary outline. */
+  :where(html:not(.lander-legacy)) .p-transparency-ctas .btn:first-child {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-color);
+    border-color: var(--btn-primary-bg);
+  }
+}
+
+/* ── Products: stacked-potency layout (mobile) ───────────────────────────────
+   All live tiers render as their own .p-panel inside .p-panel-stack. Desktop is
+   unchanged: the wrapper is transparent (display:contents) so panels behave as
+   the old single panel did, and only the switched-to (.p-panel--active) one
+   shows. Mobile shows the full stack; the switcher acts as jump-nav. Bound to
+   .p-panel-stack (products page only) so /hbe's single static panel is untouched. */
+:where(html:not(.lander-legacy)) .p-panel-stack { display: contents; }
+
+@media (min-width: 769px) {
+  /* Desktop keeps the swap: show only the active tier, hide the others. */
+  :where(html:not(.lander-legacy)) .p-panel-stack .p-panel--collapsible:not(.p-panel--active) { display: none; }
+}
+
+@media (max-width: 768px) {
+  /* Mobile: real vertical stack. The stack owns the inter-panel gap, so the
+     panels' own margin-top is zeroed to avoid doubling it. scroll-margin-top
+     keeps a jumped-to panel clear of the sticky announcement bar + header. */
+  :where(html:not(.lander-legacy)) .p-panel-stack {
+    display: grid;
+    gap: calc(var(--base) * 0.5);
+  }
+  :where(html:not(.lander-legacy)) .p-panel-stack .p-panel {
+    margin-top: 0;
+    scroll-margin-top: calc(var(--base) * 3.2);
   }
 }

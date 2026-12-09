@@ -4,8 +4,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
-import { SiteHeader } from '../components/SiteHeader'
-import { SiteFooter } from '../components/SiteFooter'
+import { SiteHeader } from '@/legacy/components/SiteHeader'
+import { SiteFooter } from '@/legacy/components/SiteFooter'
 import {
   renderWordmark,
   render10mgLockup,
@@ -15,10 +15,10 @@ import {
   renderCBNLockup,
   renderTHCVLockup,
   getBasePx,
-} from '../lib/sunrise-components'
-import './contact.css'
-import './home.css'
-import './products.css'
+} from '@/legacy/lib/sunrise-components'
+import '@/legacy/routes/contact.css'
+import '@/legacy/routes/home.css'
+import '@/legacy/routes/products.css'
 
 import { HBE_EVENT_NAME as EVENT_NAME } from '@/lib/eventNames'
 

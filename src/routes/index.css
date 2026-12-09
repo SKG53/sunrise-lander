@@ -210,7 +210,7 @@
 }
 /* Button arrow nudges left<->right continuously (desktop + mobile), matching the
    lower flavor cards. Reuses p-flavor-arrow-bounce (defined in products.css). */
-.lh-fys-buy-arrow { display: inline-block; font-weight: 900; animation: p-flavor-arrow-bounce 1.4s ease-in-out infinite; }
+.lh-fys-buy-arrow { display: inline-block; font-weight: 900; animation: p-flavor-arrow-bounce--lg 1.4s ease-in-out infinite; }
 .lh-fys-cards .lh-fys-card:nth-child(1) .lh-fys-buy-arrow { animation-duration: 1.34s; animation-delay: -0.20s; }
 .lh-fys-cards .lh-fys-card:nth-child(2) .lh-fys-buy-arrow { animation-duration: 1.52s; animation-delay: -0.60s; }
 .lh-fys-cards .lh-fys-card:nth-child(3) .lh-fys-buy-arrow { animation-duration: 1.42s; animation-delay: -0.38s; }

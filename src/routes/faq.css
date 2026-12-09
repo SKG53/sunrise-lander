@@ -29,7 +29,7 @@
 /* ── 01 · PAGE HERO ─────────────────────────────────────────────────────── */
 /* Tier-30 green flood. Title is short (3 chars) so we cap nth-child rules
    at :nth-child(3). Animation timing mirrors policy page convention. */
-.faq-pagehero {
+:where(html:not(.lander-legacy)) .faq-pagehero {
   background: var(--tier-30);
   /* "FAQ" is only 3 characters, so the standard 37.5vh policy-hero flood
      reads as a giant empty green block on mobile. Cap to a shorter min-
@@ -40,7 +40,7 @@
   justify-content: center;
   padding: calc(var(--base) * 1.1) calc(var(--base) * 1);
 }
-.faq-pagehero-title {
+:where(html:not(.lander-legacy)) .faq-pagehero-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: clamp(calc(var(--base) * 2.0), 9vw, calc(var(--base) * 4.2));
@@ -51,26 +51,26 @@
   color: var(--cream);
   margin: 0;
 }
-.faq-pagehero-title span {
+:where(html:not(.lander-legacy)) .faq-pagehero-title span {
   opacity: 0;
   animation: pagehero-char-in 0.05s ease-out forwards;
 }
-.faq-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
-.faq-pagehero-title span:nth-child(2) { animation-delay: 0.28s; }
-.faq-pagehero-title span:nth-child(3) { animation-delay: 0.36s; }
+:where(html:not(.lander-legacy)) .faq-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
+:where(html:not(.lander-legacy)) .faq-pagehero-title span:nth-child(2) { animation-delay: 0.28s; }
+:where(html:not(.lander-legacy)) .faq-pagehero-title span:nth-child(3) { animation-delay: 0.36s; }
 @keyframes pagehero-char-in {
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .faq-pagehero-title span { opacity: 1; animation: none; }
+  :where(html:not(.lander-legacy)) .faq-pagehero-title span { opacity: 1; animation: none; }
 }
 
 /* ── 02 · BODY ──────────────────────────────────────────────────────────── */
-.faq-body {
+:where(html:not(.lander-legacy)) .faq-body {
   background: var(--cream);
   padding: calc(var(--base) * 2.0) 0 calc(var(--base) * 2.6);
 }
-.faq-body-inner {
+:where(html:not(.lander-legacy)) .faq-body-inner {
   display: grid;
   grid-template-columns: minmax(0, 14rem) 1fr;
   gap: calc(var(--base) * 1.6);
@@ -80,14 +80,14 @@
 /* ── Section menu (left column) ─────────────────────────────────────────── */
 /* Sticks to top of viewport as user scrolls through Q&A. Offset accounts
    for the sticky site-header (variable height, ~3.5rem at typical base). */
-.faq-menu {
+:where(html:not(.lander-legacy)) .faq-menu {
   position: sticky;
   top: calc(var(--base) * 1.6);
   align-self: start;
   padding-right: calc(var(--base) * 0.4);
   border-right: 1px solid var(--warm-gray-faint);
 }
-.faq-menu-label {
+:where(html:not(.lander-legacy)) .faq-menu-label {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   font-size: calc(var(--base) * 0.28);
@@ -96,7 +96,7 @@
   color: var(--text-body);
   margin: 0 0 calc(var(--base) * 0.5);
 }
-.faq-menu-list {
+:where(html:not(.lander-legacy)) .faq-menu-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -104,7 +104,7 @@
   flex-direction: column;
   gap: calc(var(--base) * 0.18);
 }
-.faq-menu-list a {
+:where(html:not(.lander-legacy)) .faq-menu-list a {
   display: flex;
   align-items: baseline;
   gap: calc(var(--base) * 0.25);
@@ -117,10 +117,12 @@
   line-height: 1.35;
   transition: color 0.15s ease;
 }
-.faq-menu-list a:hover {
+:where(html:not(.lander-legacy)) .faq-menu-list a:hover {
   color: var(--gold);
 }
-.faq-menu-num {
+:where(html:not(.lander-legacy)) .faq-menu-num {
+  /* Section numbers hidden from display (markup kept in code) */
+  display: none;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   font-size: calc(var(--base) * 0.30);
@@ -128,35 +130,37 @@
   letter-spacing: 0.06em;
   flex-shrink: 0;
 }
-.faq-menu-list a:hover .faq-menu-num {
+:where(html:not(.lander-legacy)) .faq-menu-list a:hover .faq-menu-num {
   color: var(--gold);
 }
 
 /* ── Q&A content (right column) ─────────────────────────────────────────── */
-.faq-content {
+:where(html:not(.lander-legacy)) .faq-content {
   max-width: 68ch;
 }
-.faq-content .faq-section {
+:where(html:not(.lander-legacy)) .faq-content .faq-section {
   margin: 0 0 calc(var(--base) * 1.6);
   padding-top: calc(var(--base) * 0.8);
   /* Scroll-margin keeps the section header visible below the sticky site
      header when an anchor link jumps the user to a section. */
   scroll-margin-top: calc(var(--base) * 1.6);
 }
-.faq-content .faq-section:first-child {
+:where(html:not(.lander-legacy)) .faq-content .faq-section:first-child {
   padding-top: 0;
 }
-.faq-content .faq-section + .faq-section {
+:where(html:not(.lander-legacy)) .faq-content .faq-section + .faq-section {
   border-top: 1px solid var(--warm-gray-faint);
 }
 
-.faq-section-head {
+:where(html:not(.lander-legacy)) .faq-section-head {
   display: flex;
   align-items: baseline;
   gap: calc(var(--base) * 0.4);
   margin: 0 0 calc(var(--base) * 0.6);
 }
-.faq-section-num {
+:where(html:not(.lander-legacy)) .faq-section-num {
+  /* Section numbers hidden from display (markup kept in code) */
+  display: none;
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   font-size: calc(var(--base) * 0.32);
@@ -164,7 +168,7 @@
   color: var(--tier-30);
   flex-shrink: 0;
 }
-.faq-section-title {
+:where(html:not(.lander-legacy)) .faq-section-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 0.85);
@@ -175,19 +179,19 @@
   margin: 0;
 }
 
-.faq-section-items {
+:where(html:not(.lander-legacy)) .faq-section-items {
   display: flex;
   flex-direction: column;
 }
-.faq-item {
+:where(html:not(.lander-legacy)) .faq-item {
   padding: calc(var(--base) * 0.5) 0;
   border-bottom: 1px solid var(--warm-gray-faintest, rgba(26, 26, 26, 0.06));
 }
-.faq-item:last-child {
+:where(html:not(.lander-legacy)) .faq-item:last-child {
   border-bottom: none;
 }
 
-.faq-q {
+:where(html:not(.lander-legacy)) .faq-q {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   font-size: calc(var(--base) * 0.48);
@@ -196,30 +200,30 @@
   margin: 0 0 calc(var(--base) * 0.28);
 }
 
-.faq-a {
+:where(html:not(.lander-legacy)) .faq-a {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
   line-height: 1.65;
   color: var(--text-body);
 }
-.faq-a p {
+:where(html:not(.lander-legacy)) .faq-a p {
   margin: 0 0 calc(var(--base) * 0.35);
 }
-.faq-a p:last-child {
+:where(html:not(.lander-legacy)) .faq-a p:last-child {
   margin-bottom: 0;
 }
 
 /* Inline links — match the policy-page convention (near-black with
    underline, hover to tier-10). Keeps the policy/info pages visually
    consistent across the support cluster. */
-.faq-a a {
+:where(html:not(.lander-legacy)) .faq-a a {
   color: var(--near-black);
   text-decoration: none;
   border-bottom: 1px solid var(--near-black);
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.faq-a a:hover {
+:where(html:not(.lander-legacy)) .faq-a a:hover {
   color: var(--tier-10);
   border-bottom-color: var(--tier-10);
 }
@@ -230,30 +234,30 @@
    content (non-sticky on mobile — sticky behavior fights with the sticky
    site-header on small screens and saves no real estate anyway). */
 @media (max-width: 900px) {
-  .faq-body-inner {
+  :where(html:not(.lander-legacy)) .faq-body-inner {
     grid-template-columns: 1fr;
     gap: calc(var(--base) * 1.0);
   }
-  .faq-menu {
+  :where(html:not(.lander-legacy)) .faq-menu {
     position: static;
     padding-right: 0;
     padding-bottom: calc(var(--base) * 0.6);
     border-right: none;
     border-bottom: 1px solid var(--warm-gray-faint);
   }
-  .faq-menu-list {
+  :where(html:not(.lander-legacy)) .faq-menu-list {
     flex-direction: row;
     flex-wrap: wrap;
     gap: calc(var(--base) * 0.2) calc(var(--base) * 0.6);
   }
-  .faq-menu-list a {
+  :where(html:not(.lander-legacy)) .faq-menu-list a {
     padding: calc(var(--base) * 0.1) 0;
   }
-  .faq-content {
+  :where(html:not(.lander-legacy)) .faq-content {
     max-width: none;
   }
 }
 @media (max-width: 540px) {
-  .faq-section-title { font-size: calc(var(--base) * 0.7); }
-  .faq-q { font-size: calc(var(--base) * 0.44); }
+  :where(html:not(.lander-legacy)) .faq-section-title { font-size: calc(var(--base) * 0.7); }
+  :where(html:not(.lander-legacy)) .faq-q { font-size: calc(var(--base) * 0.44); }
 }

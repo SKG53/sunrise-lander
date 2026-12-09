@@ -17,7 +17,7 @@ export const Route = createFileRoute("/age-verification-policy")({
     links: [
       {
         rel: "canonical",
-        href: "https://savorsunrise.com/age-verification-policy",
+        href: "https://srbev.com/age-verification-policy",
       },
     ],
   }),
@@ -67,7 +67,7 @@ function AgeVerificationPolicyPage() {
 
                 <h4 className="av-policy-subheading">1. At site entry</h4>
                 <p>
-                  When you visit www.savorsunrise.com for the first time, you
+                  When you visit srbev.com for the first time, you
                   will be asked to confirm that you are 21 years of age or
                   older before you can browse the site. By clicking "I am
                   21+," you represent that you have read and agree to our{" "}
@@ -122,7 +122,7 @@ function AgeVerificationPolicyPage() {
                   carrier's redelivery attempts, the package will be returned
                   to us, and you will be refunded for the product cost (less
                   non-refundable shipping fees). See our{" "}
-                  <a href="/neverpull/shipping-policy">Shipping Policy</a> for full
+                  <a href="/shipping-policy">Shipping Policy</a> for full
                   details.
                 </p>
 
@@ -163,15 +163,15 @@ function AgeVerificationPolicyPage() {
 
                 <h3 className="av-policy-heading">Compliance with law</h3>
                 <p>
- Our age-verification practices are designed to comply with
- applicable federal and state laws governing the sale of
- products, including the
- Agriculture Improvement Act of 2018 (the "2018 Farm Bill"),
- state laws, and applicable consumer-protection
- regulations. State and local laws change frequently; we
- update our verification practices and our list of
- serviceable shipping destinations as needed.
- </p>
+                  Our age-verification practices are designed to comply with
+                  applicable federal and state laws governing the sale of
+                  hemp-derived cannabinoid products, including the
+                  Agriculture Improvement Act of 2018 (the "2018 Farm Bill"),
+                  state hemp laws, and applicable consumer-protection
+                  regulations. State and local laws change frequently; we
+                  update our verification practices and our list of
+                  serviceable shipping destinations as needed.
+                </p>
 
                 <h3 className="av-policy-heading">Contact</h3>
                 <p>

@@ -1,16 +1,16 @@
-// The 15 live 4 PACK variants, for the "Build Your Box" deal prototypes
-// (/neverpull/buy1get2, /neverpull/buy3get2 → components/BuildYourBox.tsx).
-// Brief: SUNRISE_WebDesign_Lander_BuildYourBox_Prototypes_2026-10-11.
+// The 15 live "4 PACK" variants. Ported from the lander (sunrise-lander
+// src/lib/liveFourPacks.ts @ b1e3421) for the main-site Build Your Box pages
+// (components/BuildYourBox.tsx) and the cart's free-item picker (lib/deals.ts).
 //
-// Variant IDs verified in Shopify Admin Oct 11 2026: all 15 are "4 PACK",
-// ACTIVE and availableForSale, at $20.95 (10 mg) / $24.95 (30 mg) / $28.95 (60 mg).
+// Variant IDs verified in Shopify Admin Oct 11 2026 and re-checked against the
+// live discount rules Oct 28 2026: all 15 are "4 PACK", ACTIVE, at $20.95
+// (10 mg) / $24.95 (30 mg) / $28.95 (60 mg).
 // ⚠ Shopify also has 5 mg products with the same flavor names (Blackberry,
 // Blood Orange, Passionfruit Mango, Blueberry Lemonade). Use THESE IDs only.
 //
-// Names, descriptors, colors, tiers and cannabinoids mirror the CANS array in
-// routes/neverpull.tryfreecan.tsx (Peach Mango uses the corrected #E59177).
-// Slugs match lib/heroCans HERO_CANS keys. Prices are re-fetched from the
-// Storefront API on load; `fallbackPrice` is used only if that fetch fails.
+// Slugs match the main-site PDP slugs and public/images/cans/<slug>.webp.
+// Prices are re-fetched from the Storefront API on load; `fallbackPrice` is
+// used only if that fetch fails.
 
 export type Tier = 10 | 30 | 60;
 export type Cannabinoid = "CBG" | "CBN" | "THCV";
@@ -184,3 +184,9 @@ export const FREE_10MG: FourPack[] = LIVE_FOUR_PACKS.filter((p) =>
 
 export const packBySlug = (slug: string | null | undefined): FourPack | null =>
   LIVE_FOUR_PACKS.find((p) => p.slug === slug) ?? null;
+
+export const packByVariantId = (variantId: string | null | undefined): FourPack | null =>
+  LIVE_FOUR_PACKS.find((p) => p.variantId === variantId) ?? null;
+
+/** Card-sized can render for grids/cart rows (see public/images/cans/card/). */
+export const cardCanSrc = (slug: string) => `/images/cans/card/${slug}.webp`;

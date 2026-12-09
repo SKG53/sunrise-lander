@@ -7,7 +7,7 @@
 //   • no COAs, no Shop button to the seltzers and no cart (Add to Cart is inert).
 // SiteHeader itself is untouched.
 import { useEffect, useRef, useState } from "react";
-import { renderWordmark, getBasePx } from "../../lib/sunrise-components";
+import { renderWordmark, getBasePx } from "@/legacy/lib/sunrise-components";
 import { pickerHref, type Mark } from "../../lib/newLines";
 
 const MAIN = "https://www.savorsunrise.com";

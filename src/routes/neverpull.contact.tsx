@@ -3,9 +3,9 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
-import "./contact.css";
+import { SiteHeader } from "@/legacy/components/SiteHeader";
+import { SiteFooter } from "@/legacy/components/SiteFooter";
+import "@/legacy/routes/contact.css";
 
 // Accepted topic values for the URL param routing layer. Keep in sync with
 // Find page hrefs: /contact?topic=wholesale, /contact?topic=retailer-request.

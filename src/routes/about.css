@@ -19,7 +19,7 @@
 /* used in S07 PTP section below. Was tier-10 red prior to the products↔   */
 /* about color swap; the swap kept the structural pattern (S01 flood +     */
 /* PTP flood share the page's signature color) intact.                     */
-.a-pagehero {
+:where(html:not(.lander-legacy)) .a-pagehero {
   background: var(--tier-5);
   /* 75% of original vertical size — min-height 50vh→37.5vh + padding-block
      2×base→1.5×base. Flex centering preserves text position; banner copy
@@ -30,7 +30,7 @@
   justify-content: center;
   padding: calc(var(--base) * 1.5) calc(var(--base) * 1);
 }
-.a-pagehero-title {
+:where(html:not(.lander-legacy)) .a-pagehero-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: clamp(calc(var(--base) * 1.5), 9vw, calc(var(--base) * 4.2));
@@ -41,37 +41,37 @@
   color: var(--cream);
   margin: 0;
 }
-.a-pagehero-title span {
+:where(html:not(.lander-legacy)) .a-pagehero-title span {
   opacity: 0;
   animation: pagehero-char-in 0.05s ease-out forwards;
 }
-.a-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
-.a-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
-.a-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
-.a-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
-.a-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
-.a-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
-.a-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
-.a-pagehero-title span:nth-child(8) { animation-delay: 0.55s; }
+:where(html:not(.lander-legacy)) .a-pagehero-title span:nth-child(1) { animation-delay: 0.20s; }
+:where(html:not(.lander-legacy)) .a-pagehero-title span:nth-child(2) { animation-delay: 0.25s; }
+:where(html:not(.lander-legacy)) .a-pagehero-title span:nth-child(3) { animation-delay: 0.30s; }
+:where(html:not(.lander-legacy)) .a-pagehero-title span:nth-child(4) { animation-delay: 0.35s; }
+:where(html:not(.lander-legacy)) .a-pagehero-title span:nth-child(5) { animation-delay: 0.40s; }
+:where(html:not(.lander-legacy)) .a-pagehero-title span:nth-child(6) { animation-delay: 0.45s; }
+:where(html:not(.lander-legacy)) .a-pagehero-title span:nth-child(7) { animation-delay: 0.50s; }
+:where(html:not(.lander-legacy)) .a-pagehero-title span:nth-child(8) { animation-delay: 0.55s; }
 @keyframes pagehero-char-in {
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .a-pagehero-title span { opacity: 1; animation: none; }
+  :where(html:not(.lander-legacy)) .a-pagehero-title span { opacity: 1; animation: none; }
 }
 
 /* ── 02 + 03 · INTRO (centered) ─────────────────────────────────────────── */
 /* Centered layout. Old S02 heading "Born in the heart / of America" + 3   */
 /* paragraphs from old S03. No image. Occupies S02 and S03 slots.          */
-.a-intro {
-  padding: calc(var(--base) * 2.4) 0 calc(var(--base) * 2.4);
+:where(html:not(.lander-legacy)) .a-intro {
+  padding: calc(var(--base) * 2.4) 0 calc(var(--base) * 1.3);
 }
-.a-intro-inner {
+:where(html:not(.lander-legacy)) .a-intro-inner {
   text-align: center;
-  max-width: 64ch;
+  max-width: none;
   margin: 0 auto;
 }
-.a-intro-headline {
+:where(html:not(.lander-legacy)) .a-intro-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.5);
@@ -80,10 +80,11 @@
   text-transform: uppercase;
   color: var(--near-black);
   margin: 0 auto calc(var(--base) * 0.9);
-  max-width: 22ch;
+  max-width: none;
 }
-.a-intro-headline .accent { color: var(--tier-5); }
-.a-intro-body {
+:where(html:not(.lander-legacy)) .a-intro-headline .accent { color: var(--tier-5); }
+:where(html:not(.lander-legacy)) .a-intro-br-m { display: none; }
+:where(html:not(.lander-legacy)) .a-intro-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
@@ -91,11 +92,11 @@
   color: var(--text-body);
   text-align: left;
 }
-.a-intro-body p + p { margin-top: calc(var(--base) * 0.5); }
+:where(html:not(.lander-legacy)) .a-intro-body p + p { margin-top: calc(var(--base) * 0.5); }
 
 /* Emphasizer: short bold phrase inline with body text.
    Montserrat 900, brand gradient fill. */
-.a-intro-emphasizer {
+:where(html:not(.lander-legacy)) .a-intro-emphasizer {
   font-weight: 900;
   background: linear-gradient(90deg, #4F308D, #822665, #94264B, #BF252D, #CC382C, #DC531F, #E76B37);
   -webkit-background-clip: text;
@@ -110,10 +111,37 @@
 /* .a-icons section was deleted; its content folded into this section.    */
 /* .a-icons-* class names preserved so the icon item shape stays consistent*/
 /* — only the wrapping layout context changed.                             */
-.a-cans {
-  padding: calc(var(--base) * 1.6) 0 calc(var(--base) * 2.0);
+:where(html:not(.lander-legacy)) .a-cans {
+  padding: 0 0 calc(var(--base) * 2.0);
 }
-.a-cans-row {
+/* Auto-scrolling marquee of all 15 cans (both viewports). No scrollbar — the
+   track animates continuously; the set is duplicated in the markup so the -50%
+   loop is seamless. Pauses on hover; stops under reduced-motion. */
+:where(html:not(.lander-legacy)) .a-cans-scroll {
+  overflow: hidden;
+  margin-bottom: calc(var(--base) * 1.3);
+}
+:where(html:not(.lander-legacy)) .a-cans-track {
+  display: flex;
+  width: max-content;
+  animation: a-cans-marquee 45s linear infinite;
+}
+:where(html:not(.lander-legacy)) .a-cans-scroll:hover .a-cans-track { animation-play-state: paused; }
+@keyframes a-cans-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html:not(.lander-legacy)) .a-cans-track { animation: none; }
+}
+:where(html:not(.lander-legacy)) .a-cans-scroll-can {
+  flex: 0 0 auto;
+  width: calc(var(--base) * 3.2);
+  height: auto;
+  object-fit: contain;
+  margin-right: calc(var(--base) * 0.5);
+}
+:where(html:not(.lander-legacy)) .a-cans-row {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -121,7 +149,7 @@
   gap: calc(var(--base) * 0.6);
   margin-bottom: calc(var(--base) * 1.2);
 }
-.a-cans-can {
+:where(html:not(.lander-legacy)) .a-cans-can {
   /* Uniform sizing: width-locked (not max-width), so all three cans render  */
   /* at exactly the same on-screen footprint regardless of intrinsic image   */
   /* dimensions. Height auto + object-fit contain preserves aspect ratio.    */
@@ -137,28 +165,28 @@
 /* Icon list — 3-column horizontal row mirroring the cans row above.       */
 /* Each item keeps the in-item icon|content split (icon on left of its     */
 /* 2-col mini-grid, title + body on right).                                 */
-.a-icons-list {
+:where(html:not(.lander-legacy)) .a-icons-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: calc(var(--base) * 0.8);
   align-items: start;
 }
-.a-icons-item {
+:where(html:not(.lander-legacy)) .a-icons-item {
   display: grid;
   grid-template-columns: calc(var(--base) * 1.4) 1fr;
   gap: calc(var(--base) * 0.5);
   align-items: start;
 }
-.a-icons-icon {
+:where(html:not(.lander-legacy)) .a-icons-icon {
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
   display: block;
 }
-.a-icons-content {
+:where(html:not(.lander-legacy)) .a-icons-content {
   padding-top: calc(var(--base) * 0.05);
 }
-.a-icons-title {
+:where(html:not(.lander-legacy)) .a-icons-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 0.42);
@@ -167,7 +195,7 @@
   color: var(--near-black);
   margin-bottom: calc(var(--base) * 0.16);
 }
-.a-icons-body {
+:where(html:not(.lander-legacy)) .a-icons-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.30);
   font-weight: 400;
@@ -179,21 +207,21 @@
 /* Responsive — at narrow viewports the 3-col icon row collapses to a     */
 /* single column. Cans row keeps flex-row but lets items shrink/wrap.     */
 @media (max-width: 768px) {
-  .a-icons-list { grid-template-columns: 1fr; }
-  .a-cans-row { flex-wrap: wrap; }
+  :where(html:not(.lander-legacy)) .a-icons-list { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .a-cans-row { flex-wrap: wrap; }
 }
 
 /* ── 06 · BUILD (old Heartland + How We Build merged) ───────────────────── */
 /* Route 66 heartland intro + three in-house pillars. On cream — no green */
 /* flood.                                                                 */
-.a-build {
+:where(html:not(.lander-legacy)) .a-build {
   background: var(--cream);
   padding: calc(var(--base) * 1.8) 0 calc(var(--base) * 2.0);
 }
-.a-build-head {
+:where(html:not(.lander-legacy)) .a-build-head {
   margin-bottom: calc(var(--base) * 1.2);
 }
-.a-build-headline {
+:where(html:not(.lander-legacy)) .a-build-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.2);
@@ -204,8 +232,8 @@
   margin-bottom: calc(var(--base) * 0.5);
   max-width: 18ch;
 }
-.a-build-headline .accent { color: var(--tier-5); }
-.a-build-lead {
+:where(html:not(.lander-legacy)) .a-build-headline .accent { color: var(--tier-5); }
+:where(html:not(.lander-legacy)) .a-build-lead {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
@@ -213,19 +241,19 @@
   color: var(--text-body);
   max-width: 56ch;
 }
-.a-build-pillars {
+:where(html:not(.lander-legacy)) .a-build-pillars {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: calc(var(--base) * 0.8);
 }
-.a-build-pillar {
+:where(html:not(.lander-legacy)) .a-build-pillar {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.3);
   padding-top: calc(var(--base) * 0.55);
   border-top: 2px solid var(--gold);
 }
-.a-build-pillar-title {
+:where(html:not(.lander-legacy)) .a-build-pillar-title {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 0.7);
@@ -234,7 +262,7 @@
   text-transform: uppercase;
   color: var(--near-black);
 }
-.a-build-pillar-body {
+:where(html:not(.lander-legacy)) .a-build-pillar-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.34);
   font-weight: 400;
@@ -248,23 +276,23 @@
    in brand-color harmony with the band flood. Was tier-10 red prior to the
    products↔about page-color swap.
    ========================================================================== */
-.a-ptp {
+:where(html:not(.lander-legacy)) .a-ptp {
   background: var(--tier-5);
   --on-color-text: var(--tier-5);
   color: var(--cream);
   padding: calc(var(--base) * 1.6) 0;
 }
-.a-ptp-inner {
+:where(html:not(.lander-legacy)) .a-ptp-inner {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: calc(var(--base) * 1.2);
   align-items: center;
 }
-.a-ptp-copy {
+:where(html:not(.lander-legacy)) .a-ptp-copy {
   display: flex;
   flex-direction: column;
 }
-.a-ptp-headline {
+:where(html:not(.lander-legacy)) .a-ptp-headline {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: calc(var(--base) * 1.4);
@@ -274,7 +302,7 @@
   color: var(--cream);
   margin-bottom: calc(var(--base) * 0.4);
 }
-.a-ptp-body {
+:where(html:not(.lander-legacy)) .a-ptp-body {
   font-family: 'Montserrat', sans-serif;
   font-size: calc(var(--base) * 0.4);
   font-weight: 400;
@@ -282,7 +310,7 @@
   color: rgba(254, 251, 224, 0.85);
   max-width: 40ch;
 }
-.a-ptp-ctas {
+:where(html:not(.lander-legacy)) .a-ptp-ctas {
   display: flex;
   flex-direction: column;
   gap: calc(var(--base) * 0.3);
@@ -292,18 +320,28 @@
 
 /* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .a-ptp-inner { grid-template-columns: 1fr; }
-  .a-ptp-ctas { justify-self: start; flex-direction: row; }
-  .a-build-pillars { grid-template-columns: 1fr 1fr; }
+  :where(html:not(.lander-legacy)) .a-ptp-inner { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .a-ptp-ctas { justify-self: start; flex-direction: row; }
+  :where(html:not(.lander-legacy)) .a-build-pillars { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 768px) {
-  .a-build-pillars { grid-template-columns: 1fr; }
-  .a-intro-headline { font-size: calc(var(--base) * 1.35); }
-  .a-build-headline { font-size: calc(var(--base) * 1.0); }
-  .a-ptp-headline { font-size: calc(var(--base) * 1.0); }
-  .a-icons-item { grid-template-columns: calc(var(--base) * 1.3) 1fr; }
+  :where(html:not(.lander-legacy)) .a-build-pillars { grid-template-columns: 1fr; }
+  :where(html:not(.lander-legacy)) .a-intro-headline { font-size: calc(var(--base) * 1.35); }
+  :where(html:not(.lander-legacy)) .a-intro-br-d { display: none; }
+  :where(html:not(.lander-legacy)) .a-intro-br-m { display: inline; }
+  :where(html:not(.lander-legacy)) .a-build-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .a-ptp-headline { font-size: calc(var(--base) * 1.0); }
+  :where(html:not(.lander-legacy)) .a-icons-item { grid-template-columns: calc(var(--base) * 1.3) 1fr; }
 }
 @media (max-width: 520px) {
-  .a-ptp-ctas { flex-direction: column; width: 100%; }
-  .a-ptp-ctas .btn { width: 100%; text-align: center; }
+  :where(html:not(.lander-legacy)) .a-ptp-ctas { flex-direction: column; width: 100%; }
+  :where(html:not(.lander-legacy)) .a-ptp-ctas .btn { width: 100%; text-align: center; }
+}
+
+@media (max-width: 768px) {
+  /* Broad section-gap standardization (mobile) — see home.css. a-intro (S02) is
+     excluded (shell +section rule). a-cans keeps top:0 for a base*1.6 S02->S03 gap. */
+  :where(html:not(.lander-legacy)) .a-cans { padding-top: 0; padding-bottom: calc(var(--base) * 0.8); }
+  :where(html:not(.lander-legacy)) .a-build,
+  :where(html:not(.lander-legacy)) .a-ptp { padding-block: calc(var(--base) * 0.8); }
 }

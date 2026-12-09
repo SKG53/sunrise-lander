@@ -104,6 +104,30 @@ main { flex: 1; width: 100%; }
    isolation: isolate contains the wipe pseudo at z-index: -1 — wipe paints
    above the button's own background but below text content, no wrapping spans
    needed. */
+
+/* ── BUTTON SYSTEM MAP — where the moving parts live ─────────────────────────
+   It reads as many rules, but it's ONE mechanism + per-variant tokens, not a
+   rule per button. Three places to know:
+     • ENGINE: `.btn` + `.btn:hover` / `::before` / `::after` (directly below).
+       The whole gesture, defined once for every button. Don't add per-variant
+       hover rules — set the two tokens instead.
+     • VARIANT TOKENS: each `.btn-*` (and the age-gate `.age-gate-btn-*` twins)
+       only declares two custom props —
+         --btn-wipe-fill   : color that slides in on hover
+         --btn-hover-text  : color text + arrow flip to while filled
+       That pair is how a variant inverts for context (cream-on-flood vs
+       dark-on-cream). Add a new button style by declaring these two, nothing
+       more.
+     • MOBILE OFF-SWITCH: the `@media (max-width: 768px)` block further down.
+       Touch has no hover, so it CANCELS the gesture — un-slides the wipe, stops
+       the arrow, and repoints each --btn-hover-text to the variant's OWN
+       resting color so the (non-firing) flip is a no-op.
+   ⚠ GOTCHA: because that mobile block rewrites --btn-hover-text to a resting
+   value, any rule that fills a button by default on mobile must set `color` to
+   the real destination token (e.g. --on-color-text), NOT --btn-hover-text —
+   down there it's no longer the "flipped" color. Using it is exactly what made
+   the on-color-ghost CTA render cream-on-cream.
+   ─────────────────────────────────────────────────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -254,6 +278,22 @@ main { flex: 1; width: 100%; }
 /* Sale slide flips the whole field to the complementary deep purple. */
 .announcement-bar.is-sale { background: var(--tier-60); }
 .announcement-bar.is-sale:hover { background: #241730; }
+/* CYBER WEEK EXTENDED SALE (Nov 30): the Mega sale slide sits on the night
+   panel, navy #21285A → near-black #1A1A1A. The gradient is an overlay that
+   fades in, so the gold ↔ night swap keeps the bar's 450 ms fade. */
+.announcement-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, #21285A 0%, #1A1A1A 100%);
+  opacity: 0;
+  transition: opacity 450ms ease-out;
+  pointer-events: none;
+}
+.announcement-bar.is-sale.is-mega { background: #1A1A1A; }
+.announcement-bar.is-sale.is-mega::before { opacity: 1; }
+.announcement-bar.is-sale.is-mega:hover::before { opacity: 0; }
 
 /* Slides are stacked in one grid cell and cross left→right. */
 .announcement-bar-track { display: grid; position: relative; z-index: 2; }
@@ -279,6 +319,7 @@ main { flex: 1; width: 100%; }
 .announcement-bar-emph { font-weight: 700; }
 .announcement-bar.is-sale .announcement-bar-slide { color: var(--cream); }
 .announcement-bar.is-sale .announcement-bar-emph { color: var(--gold); }
+.announcement-bar-name { font-weight: 800; }
 
 /* Desktop only: bar 50% taller with 2-step-larger slide type. Mobile unchanged. */
 @media (min-width: 769px) {
@@ -286,14 +327,10 @@ main { flex: 1; width: 100%; }
   .announcement-bar-slide { font-size: calc(var(--base) * 0.36); }
 }
 
-/* Mobile: match the main site's announcement bar exactly (same fixed px, so the
-   vertical size and slide font size are identical across both sites). */
-@media (max-width: 768px) {
-  .announcement-bar { padding-block: 18px; padding-inline: 14px; }
-  .announcement-bar-slide { font-size: 14px; letter-spacing: 0.08em; }
-}
-
-/* Mini fireworks — the Spin & Save particle style, scaled for the bar. */
+/* Mini fireworks — the Spin & Save particle style, scaled for the bar.
+   Nov 30: also fired once by the Cyber Week block and the cart (`fw-layer`);
+   --fw-fly / --fw-len let them scale up (defaults = the bar's sizes). */
+.fw-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: visible; }
 .announcement-bar-fw { position: absolute; inset: -6px -2%; z-index: 1; pointer-events: none; overflow: visible; }
 .ann-burst { position: absolute; width: 0; height: 0; opacity: 0; animation: ann-burst-pop 1.2s ease-out forwards; }
 .ann-burst::before {
@@ -314,7 +351,7 @@ main { flex: 1; width: 100%; }
   top: 0;
   left: 0;
   width: 3px;
-  height: 13px;
+  height: var(--fw-len, 13px);
   margin-left: -1.5px;
   border-radius: 999px;
   background: currentColor;
@@ -336,7 +373,7 @@ main { flex: 1; width: 100%; }
 @keyframes ann-particle-fly {
   0% { transform: rotate(var(--rotate)) translateY(0) scale(1); opacity: 1; }
   50% { opacity: 0.95; }
-  100% { transform: rotate(var(--rotate)) translateY(36px) scale(0.1); opacity: 0; }
+  100% { transform: rotate(var(--rotate)) translateY(var(--fw-fly, 36px)) scale(0.1); opacity: 0; }
 }
 /* Reduced motion: still rotate (so both messages are seen) but drop the
    horizontal slide to a plain fade; fireworks are suppressed in the component. */
@@ -355,10 +392,19 @@ main { flex: 1; width: 100%; }
   align-items: center;
   gap: calc(var(--base) * 0.8);
   position: sticky;
-  top: calc(var(--base) * 0.74);
+  /* Sticks flush under the announcement bar. Desktop bar height =
+     2*0.345 + 0.36 (font, line-height 1) = 1.05*base; the mobile media query
+     below overrides this to a fixed 50px to match the mobile bar. The old
+     0.74*base was calibrated to a shorter bar and let the header slide up
+     under it on scroll. */
+  top: calc(var(--base) * 1.05);
   z-index: 50;
 }
-.site-header .wordmark-slot { line-height: 0; flex-shrink: 0; }
+.site-header .wordmark-slot { line-height: 0; flex-shrink: 0; white-space: nowrap; }
+/* Logo lockup must NEVER wrap or shrink — the wordmark + ™ stay on one line no
+   matter how crowded the nav gets. Protecting the logo shifts any tight-fit
+   pressure onto the nav instead of splitting the mark across two lines. */
+.site-header > a { flex-shrink: 0; white-space: nowrap; }
 .site-header .site-nav { display: flex; gap: calc(var(--base) * 0.7); margin-left: auto; }
 .site-header .nav-right { display: flex; gap: calc(var(--base) * 0.2); align-items: center; flex-shrink: 0; }
 .site-nav a {
@@ -387,19 +433,6 @@ main { flex: 1; width: 100%; }
 .nav-cta.outline:hover { background: var(--near-black); color: var(--cream); }
 .nav-cta.solid { background: var(--tier-10); color: var(--cream); border: 1.5px solid var(--tier-10); }
 .nav-cta.solid:hover { background: var(--tier-10-hover); border-color: var(--tier-10-hover); }
-
-/* ── LANDER HEADER (index / route only) ─────────────────────────────────────
-   Reuses .site-header for a byte-identical cream bar + height. Only diverges
-   in two ways: (1) there is no .site-nav to carry the right-push, so nav-right
-   takes the auto margin itself; (2) the lander has no mobile drawer, so the
-   COAs/Shop CTAs must stay visible on mobile (undoing the shared header's
-   .site-header .nav-cta { display:none } collapse). Combined-class selector
-   (0,0,3,0) beats the shared rule (0,0,2,0) regardless of source order.
-   ========================================================================== */
-.site-header.lander-header .nav-right { margin-left: auto; }
-@media (max-width: 768px) {
-  .site-header.lander-header .nav-cta { display: inline-block; }
-}
 
 /* ── HAMBURGER BUTTON ───────────────────────────────────────────────────────
    Visible only below 768px (toggled in the responsive block at the bottom of
@@ -582,24 +615,16 @@ main { flex: 1; width: 100%; }
 
 /* ── SITE FOOTER ────────────────────────────────────────────────────────── */
 .site-footer {
-  /* Trimmed from 1.3x top after the footer was stripped to logo + legal bar —
-     the old value was breathing room for a five-column link grid that no
-     longer exists. */
-  padding: calc(var(--base) * 0.8) var(--section-pad-x) calc(var(--base) * 0.5);
+  padding: calc(var(--base) * 1.3) var(--section-pad-x) calc(var(--base) * 0.6);
   background: var(--near-black);
   color: var(--cream);
 }
 .footer-inner { max-width: var(--container-max); margin: 0 auto; }
-/* Footer stripped to logo + legal bar (see SiteFooter.tsx). What was a
-   5-column grid (Brand+Signup | Shop | Company | Support | Follow) now holds
-   a single child: the wordmark. Kept as a flex row rather than a grid so the
-   dead column tracks don't reserve width, and given its own bottom padding to
-   set the gap down to the legal bar — the old grid relied on the columns' own
-   content height for that spacing. */
 .footer-row-main {
-  display: flex;
-  align-items: center;
-  padding-bottom: calc(var(--base) * 0.7);
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 1fr 1fr 0.8fr;
+  gap: calc(var(--base) * 1.0);
+  align-items: start;
 }
 .footer-brand-col { display: flex; flex-direction: column; gap: calc(var(--base) * 0.7); }
 .footer-brand-col .wordmark-slot { line-height: 0; }
@@ -818,28 +843,47 @@ main { flex: 1; width: 100%; }
 
 /* ── SHARED RESPONSIVE ──────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
+  .footer-row-main { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: calc(var(--base) * 0.7); }
 }
 @media (max-width: 980px) {
+  .footer-row-main { grid-template-columns: 1fr 1fr 1fr; gap: calc(var(--base) * 0.8); }
   .footer-brand-col { grid-column: 1 / -1; margin-bottom: calc(var(--base) * 0.5); }
   .footer-follow-col { grid-column: 1 / -1; margin-top: calc(var(--base) * 0.5); }
   .footer-follow-col .footer-social { flex-direction: row; gap: calc(var(--base) * 0.5); }
 }
 @media (max-width: 768px) {
   /* Header collapses to: [wordmark] ... [Cart] [Hamburger]. Desktop nav  */
-  /* and the COAs/Shop CTAs hide; both reappear inside the mobile drawer. */
+  /* and the COAs CTA hides; it reappears inside the mobile drawer. */
   /* .nav-right gets margin-left:auto since .site-nav (which previously   */
   /* held that auto margin) is now display:none and contributes no flex. */
   .site-header {
     padding: calc(var(--base) * 0.4) var(--section-pad-x);
+    /* Flush under the mobile bar. Bar height = 18*2 + 14 (font) = 50px exactly;
+       the old 0.74*base+16px (~40px) left the header 10px short, so it slid up
+       under the bar on the first bit of scroll. */
+    top: 50px;
   }
   .site-header .site-nav { display: none; }
   .site-header .nav-cta { display: none; }
   .site-header .nav-right { margin-left: auto; }
   .nav-hamburger { display: inline-flex; }
 
+  /* Announcement bar: legible on mobile (base*0.28 rendered a ~9px sliver).
+     padding-block 18px → 48px total height (1.5x the prior 32px). */
+  .announcement-bar {
+    padding-block: 18px;
+    padding-inline: 14px;
+  }
+  .announcement-bar-slide {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-row-main { grid-template-columns: 1fr 1fr 1fr; }
   .footer-legal { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 520px) {
+  .footer-row-main { grid-template-columns: 1fr 1fr 1fr; gap: calc(var(--base) * 0.4); }
   .footer-signup .signup-form { flex-direction: column; background: transparent; padding: 0; gap: 8px; }
   .footer-signup .signup-input { background: rgba(255,255,255,0.12); border-radius: 9999px; }
 }
@@ -923,7 +967,6 @@ main { flex: 1; width: 100%; }
   gap: calc(var(--base) * 0.3);
   justify-content: center;
   margin-bottom: calc(var(--base) * 0.7);
-  flex-wrap: wrap;
 }
 /* Buttons match the .btn family's typographic treatment (uppercase,
    tracked, weight 700) but are scoped to .age-gate-btn classes so they
@@ -974,12 +1017,12 @@ main { flex: 1; width: 100%; }
 .age-gate-btn:hover::before { clip-path: inset(0 0 0 0); }
 .age-gate-btn:not(.age-gate-btn-no-arrow):hover::after { animation: btn-arrow-dance 400ms ease-out; }
 .age-gate-btn-primary {
-  background: var(--near-black);
+  background: var(--tier-10);
   color: var(--cream);
-  border: 2px solid var(--near-black);
+  border: 2px solid var(--tier-10);
   min-width: calc(var(--base) * 4.0);
   --btn-wipe-fill: var(--cream);
-  --btn-hover-text: var(--near-black);
+  --btn-hover-text: var(--tier-10);
 }
 .age-gate-btn-secondary {
   background: transparent;
@@ -988,6 +1031,27 @@ main { flex: 1; width: 100%; }
   min-width: calc(var(--base) * 2.2);
   --btn-wipe-fill: var(--near-black);
   --btn-hover-text: var(--cream);
+}
+
+/* ── Touch = no hover: disable the button wipe gesture on mobile ──────────────
+   Phones can't hover, so the left-to-right fill wipe, the text color flip, and
+   the dancing arrow never make sense on tap. On mobile every button rests in
+   its base state instead. Re-pointing --btn-hover-text to each variant's OWN
+   base color makes the color flip a no-op; the wipe pseudo stays clipped and
+   the arrow stays put. Desktop hover behavior is untouched. */
+@media (max-width: 768px) {
+  .btn:hover::before { clip-path: inset(0 100% 0 0); }
+  .btn:hover::after { animation: none; }
+  .btn-primary        { --btn-hover-text: var(--btn-primary-color); }
+  .btn-secondary      { --btn-hover-text: var(--near-black); }
+  .btn-flavor         { --btn-hover-text: var(--cream); }
+  .btn-on-color       { --btn-hover-text: var(--on-color-text, var(--tier-10)); }
+  .btn-on-color-ghost { --btn-hover-text: var(--cream); }
+
+  .age-gate-btn:hover::before { clip-path: inset(0 100% 0 0); }
+  .age-gate-btn:not(.age-gate-btn-no-arrow):hover::after { animation: none; }
+  .age-gate-btn-primary   { --btn-hover-text: var(--cream); }
+  .age-gate-btn-secondary { --btn-hover-text: var(--near-black); }
 }
 
 .age-gate-divider {
@@ -1013,13 +1077,6 @@ main { flex: 1; width: 100%; }
   .age-gate-actions { gap: calc(var(--base) * 0.2); }
 }
 
-@media (max-width: 768px) {
-  /* The global mobile `p { font-size:16px }` rule also catches the age-gate
-     legal disclosure, blowing the fine print up to body size. Scope it back
-     down under .age-gate-card so it out-specifies that rule. */
-  .age-gate-card .age-gate-disclosure { font-size: 11px; line-height: 1.45; }
-}
-
 /* ── MOBILE BODY COPY SIZE ───────────────────────────────────────────────────
    All type derives from --base, which clamp-floors at 32px on phones, so body
    copy rendered ~11–13px across the site. Lift every paragraph to a readable
@@ -1028,6 +1085,47 @@ main { flex: 1; width: 100%; }
   p:not([class*="pagehero-title"]) {
     font-size: 16px;
     line-height: 1.6;
+  }
+}
+
+
+/* ── MOBILE: INTERIOR PAGE-HERO (S01) SIZE + S02 PADDING ─────────────────────
+   Make every interior page-hero match the shortened height, and give S02 (the
+   section right after S01) a uniform base*1.6 padding-block across all pages —
+   matching the home S02. PDPs have no -pagehero, so they are excluded. The
+   selector targets page-hero containers (…-pagehero) but not their children
+   (…-pagehero-title / -eyebrow). */
+@media (max-width: 768px) {
+  /* Nov 18 2026 (founder): shorter on phones — same breathing room above and
+     below the title as the home hero's wordmark (~34px), instead of a
+     22.5vh-tall band. Desktop unchanged. Was: min-height 22.5vh,
+     padding-block base*0.9. */
+  [class*="-pagehero"]:not([class*="-pagehero-"]) {
+    min-height: 0;
+    padding-block: 34px;
+  }
+  [class*="-pagehero"]:not([class*="-pagehero-"]) + section {
+    padding-block: calc(var(--base) * 1.6);
+  }
+}
+
+@media (max-width: 768px) {
+  /* The global mobile `p { font-size:16px }` rule above also catches the
+     age-gate legal disclosure, blowing the fine print up to body size. Scope it
+     back down under .age-gate-card so it out-specifies that rule. */
+  .age-gate-card .age-gate-disclosure { font-size: 11px; line-height: 1.45; }
+}
+
+@media (max-width: 768px) {
+  /* On-color ghost CTAs (.btn-on-color-ghost — "Read Our Story", "Find Near You")
+     rely on a hover wipe to fill, which never fires on touch, so they read as
+     empty outlines on mobile. Present the filled (hover) end-state by default:
+     complete the wipe layer and use the hover text color. Uses the button's own
+     tokens, so it stays context-correct wherever the class is used. */
+  .btn-on-color-ghost {
+    background: var(--cream);
+    border-color: transparent;
+    color: var(--on-color-text, var(--tier-10));
   }
 }
 
@@ -1045,4 +1143,38 @@ main { flex: 1; width: 100%; }
 }
 @media (max-width: 768px) {
   .announcement-bar-note { display: block; margin-top: 2px; }
+}
+
+/* Sale line (lib/sale.ts) is longer than the free-shipping line: on phones
+   it gets tighter tracking at a readable size, wrapping to two lines only if
+   it has to. Keyed to the slide, not the bar state, so the size doesn't jump
+   while the bar rotates. */
+@media (max-width: 768px) {
+  .announcement-bar-slide.is-sale-slide { letter-spacing: 0.05em; font-size: 12px; white-space: nowrap; line-height: 1.35; }
+  /* "HOLIDAY SALE:" on its own line, the deal on the second. */
+  .announcement-bar-slide.is-sale-slide .announcement-bar-name { display: block; }
+}
+@media (max-width: 360px) {
+  .announcement-bar-slide.is-sale-slide { font-size: 11px; letter-spacing: 0.03em; }
+}
+
+/* BLACK FRIDAY MEGA SALE slide (Nov 27, AnnouncementBar): one line on
+   desktop; on phones three short lines (name / deal / end) at the sale
+   slide's size, separators hidden. */
+@media (max-width: 768px) {
+  .announcement-bar-slide.is-sale-slide .announcement-bar-mega { display: block; white-space: normal; }
+  .announcement-bar-mega .announcement-bar-sep { display: none; }
+  .announcement-bar-mega .announcement-bar-mega-deal,
+  .announcement-bar-mega .announcement-bar-mega-end { display: block; }
+  .announcement-bar-mega .announcement-bar-mega-end { font-size: 0.85em; opacity: 0.85; margin-top: 1px; }
+}
+
+/* Nov 29: phones, Mega Sale rotation. The bar is as tall as the three-line
+   Mega slide, so the free-shipping slide stacks into two larger lines to fill
+   it, and the bar's padding is trimmed a little. Desktop unchanged. */
+@media (max-width: 768px) {
+  .announcement-bar:has(.announcement-bar-mega) { padding-block: 12px; }
+  .announcement-bar-ship { display: block; }
+  .announcement-bar-ship-top { display: block; font-size: 17px; font-weight: 800; letter-spacing: 0.1em; line-height: 1.2; }
+  .announcement-bar-ship-rest { display: block; margin-top: 3px; font-size: 13px; letter-spacing: 0.08em; line-height: 1.35; }
 }

@@ -21,10 +21,10 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { SiteHeader } from "../components/SiteHeader";
-import { SiteFooter } from "../components/SiteFooter";
-import { loadGoogleMaps, MAP_STYLE } from "../lib/googleMaps";
-import "./find.css";
+import { SiteHeader } from "@/legacy/components/SiteHeader";
+import { SiteFooter } from "@/legacy/components/SiteFooter";
+import { loadGoogleMaps, MAP_STYLE } from "@/legacy/lib/googleMaps";
+import "@/legacy/routes/find.css";
 
 export const Route = createFileRoute("/neverpull/find")({
   component: FindPage,

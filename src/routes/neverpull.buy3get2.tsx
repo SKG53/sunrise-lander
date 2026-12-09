@@ -7,7 +7,7 @@
 // code differ from /neverpull/buy1get2. TEST_MODE: writes nothing.
 
 import { createFileRoute } from "@tanstack/react-router";
-import { BuildYourBox } from "../components/BuildYourBox";
+import { BuildYourBox } from "@/legacy/components/BuildYourBox";
 
 export const Route = createFileRoute("/neverpull/buy3get2")({
   component: Buy3Get2Page,
